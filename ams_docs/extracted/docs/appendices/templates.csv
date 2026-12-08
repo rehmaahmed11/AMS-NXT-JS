@@ -1,0 +1,155 @@
+path,lines,historical,extends,blocks,form_count,script_count
+_EXTRA_2026-11-18/audit/extras/logs_ui_fix_preview.html,1898,True,,,0,0
+templates/_bill_sheet.html,17,False,,,0,0
+templates/_booking_edit_modal.html,138,False,,,1,0
+templates/_client_modals.html,82,False,,,1,0
+templates/_daily_recon_board.html,549,False,,,7,1
+templates/_direct_sale_edit_modal.html,382,False,,,1,0
+templates/_financial_tracker_matrix.html,254,False,,,1,0
+templates/_pending_bill_modals.html,132,False,,,1,0
+templates/_ui/data_table_card.html,23,False,,,0,0
+templates/_ui/filter_bar.html,21,False,,,1,0
+templates/_ui/kpi_tile.html,20,False,,,0,0
+templates/_ui/page_header.html,18,False,,,0,0
+templates/accounts/_acc_styles.html,62,False,,,0,0
+templates/accounts/_account_form_body.html,374,False,,,0,1
+templates/accounts/_account_form_styles.html,101,False,,,0,0
+templates/accounts/_client_payment_form.html,100,False,,,1,0
+templates/accounts/_entity_combobox.html,67,False,,,0,0
+templates/accounts/_kpi_cards.html,106,False,,,1,0
+templates/accounts/_supplier_payment_form.html,189,False,,,1,1
+templates/accounts/account_ledger.html,155,False,layout.html,content; title,2,0
+templates/accounts/add_account.html,82,False,layout.html,content; title,1,3
+templates/accounts/add_transfer.html,110,False,layout.html,content; title,1,1
+templates/accounts/audit.html,135,False,layout.html,content; title,2,0
+templates/accounts/client_payments.html,216,False,layout.html,content; title,2,1
+templates/accounts/dashboard.html,1702,False,layout.html,content; title,1,1
+templates/accounts/edit_account.html,169,False,layout.html,content; title,1,4
+templates/accounts/expenditures.html,97,False,layout.html,content; title,1,0
+templates/accounts/grn_payments.html,476,False,layout.html,content; title,5,2
+templates/accounts/kpi_bank_accounts.html,55,False,layout.html,content; title,0,0
+templates/accounts/kpi_cash_accounts.html,55,False,layout.html,content; title,0,0
+templates/accounts/kpi_cash_money.html,60,False,layout.html,content; title,0,0
+templates/accounts/kpi_client_payments.html,37,False,layout.html,content; title,0,0
+templates/accounts/kpi_company_money.html,69,False,layout.html,content; title,0,0
+templates/accounts/kpi_expenditures.html,58,False,layout.html,content; title,0,0
+templates/accounts/kpi_receipts.html,37,False,layout.html,content; title,0,0
+templates/accounts/kpi_supplier_payments.html,37,False,layout.html,content; title,0,0
+templates/accounts/loan_register.html,656,False,layout.html,content; title,8,1
+templates/accounts/manage_accounts.html,386,False,layout.html,content; title,3,1
+templates/accounts/manage_categories.html,233,False,layout.html,content; title,4,1
+templates/accounts/pay_grn.html,361,False,layout.html,content; title,3,1
+templates/accounts/purchase_payables.html,32,False,layout.html,content; title,0,0
+templates/accounts/receipts.html,87,False,layout.html,content; title,1,0
+templates/accounts/reconcile_account.html,123,False,layout.html,content; title,1,1
+templates/accounts/reconciliations.html,69,False,layout.html,content; title,1,0
+templates/accounts/register.html,287,False,layout.html,content; title,1,0
+templates/accounts/supplier_payments.html,234,False,layout.html,content; title,3,2
+templates/accounts/transfers.html,85,False,layout.html,content; title,2,0
+templates/activity_log.html,58,False,layout.html,content,1,0
+templates/admin_dashboard.html,64,False,layout.html,content,0,0
+templates/admin_modules.html,44,False,layout.html,content,0,0
+templates/basket_view.html,81,False,,,2,3
+templates/bill_collision_resolution.html,23,False,layout.html,content,0,0
+templates/bill_verify.html,157,False,,,0,1
+templates/bookings.html,702,False,layout.html,content,3,1
+templates/cash_flow.html,1629,False,layout.html,content,6,1
+templates/cash_flow_differences.html,159,False,layout.html,content,1,0
+templates/cash_flow_reconciliation_detail.html,166,False,layout.html,content,0,0
+templates/cement_conversion.html,370,False,layout.html,content,1,1
+templates/cement_conversion_detail.html,99,False,layout.html,content,1,0
+templates/client_categories.html,111,False,layout.html,content,4,0
+templates/client_clearance.html,80,False,,,0,1
+templates/client_followup.html,714,False,layout.html,content,0,1
+templates/client_full_history_pdf.html,296,False,,,0,0
+templates/client_ledger.html,2181,False,layout.html,content,11,5
+templates/client_ledger_print.html,386,False,layout.html,content,0,1
+templates/client_ledger_public.html,133,False,,,0,0
+templates/client_ledger_qr.html,105,False,,,5,0
+templates/client_ledger_qr_dialog_body.html,121,False,,,5,0
+templates/clients.html,441,False,layout.html,content,5,2
+templates/daily_backup_settings.html,263,False,layout.html,content,3,0
+templates/daily_reconciliation.html,4,False,layout.html,content,0,0
+templates/daily_reconciliation_differences.html,250,False,layout.html,content,3,1
+templates/daily_transactions.html,558,False,layout.html,content,4,1
+templates/data_lab.html,57,False,,,1,3
+templates/decision_ledger.html,410,False,layout.html,content,2,1
+templates/deliveries.html,155,False,layout.html,content,2,1
+templates/delivery_persons.html,110,False,layout.html,content,3,0
+templates/delivery_rents.html,439,False,layout.html,content,3,1
+templates/direct_sales.html,3237,False,layout.html,content,5,2
+templates/dispatching.html,148,False,layout.html,content,1,1
+templates/financial_details.html,160,False,layout.html,content,1,0
+templates/financial_ledger.html,810,False,layout.html,content,10,5
+templates/financial_ledger_print.html,2,False,,,0,1
+templates/financial_tracker.html,4,False,layout.html,content,0,0
+templates/full_raw_import_history.html,89,False,layout.html,content,2,0
+templates/grn.html,326,False,layout.html,content,2,1
+templates/grn_costs_tab.html,173,False,,,1,0
+templates/grn_wizard.html,1981,False,layout.html,content,5,5
+templates/import_export.html,260,False,layout.html,content,3,1
+templates/import_export_new.html,779,False,layout.html,content,5,1
+templates/import_jumble.html,150,False,layout.html,content,0,2
+templates/import_review.html,86,False,layout.html,content,1,1
+templates/index.html,182,False,layout.html,content,0,0
+templates/layout.html,2576,False,,content,2,15
+templates/ledger.html,364,False,layout.html,content,0,2
+templates/legacy_migration.html,7,False,layout.html,content,1,0
+templates/legacy_migration_preview.html,1,False,layout.html,content,2,0
+templates/login.html,126,False,,,1,3
+templates/login_sessions.html,78,False,layout.html,content,0,0
+templates/logs/_pager.html,28,False,,,0,0
+templates/logs/_tab_entries.html,182,False,,,0,0
+templates/logs/_tab_errors.html,113,False,,,0,0
+templates/logs/_tab_import_export.html,92,False,,,0,0
+templates/logs/_tab_server.html,147,False,,,1,0
+templates/logs/_tab_users.html,166,False,,,0,1
+templates/logs/_views_summary.html,50,False,,,0,0
+templates/logs/index.html,159,False,layout.html,content,0,0
+templates/lost_ledger.html,702,False,layout.html,content,3,1
+templates/material_ledger.html,59,False,layout.html,content,0,0
+templates/material_returns.html,567,False,layout.html,content,4,1
+templates/materials.html,380,False,layout.html,content,7,2
+templates/mixed_transactions.html,61,False,layout.html,content,0,0
+templates/notifications.html,213,False,layout.html,content,4,0
+templates/notifications_detail.html,281,False,layout.html,content,5,0
+templates/notifications_upcoming.html,99,False,layout.html,content,0,1
+templates/ops/_delivery_rent_group_rows.html,163,False,,,3,0
+templates/ops/_delivery_rent_macros.html,17,False,,,0,0
+templates/partials/_receipt_auto_print.html,40,False,,,0,1
+templates/partials/_receipt_print_css.html,145,False,,,0,0
+templates/partials/profit_cogs_bridge.html,47,False,,,0,0
+templates/partials/profit_loss_results.html,852,False,,,0,0
+templates/partials/urdu_terms_modal.html,399,False,,,0,1
+templates/pay_supplier.html,269,False,layout.html,content,1,1
+templates/payment_promises.html,30,False,layout.html,content,2,1
+templates/payment_receipt.html,372,False,layout.html,content,0,0
+templates/payments.html,875,False,layout.html,content,7,1
+templates/pdf_report.html,83,False,,,0,0
+templates/pending_bills.html,526,False,layout.html,content,4,1
+templates/profit_entries.html,103,False,layout.html,content,0,0
+templates/profit_report_pdf.html,168,False,,,0,0
+templates/profit_reports.html,280,False,layout.html,content,1,3
+templates/profit_transaction_detail.html,97,False,layout.html,content,0,0
+templates/receiving.html,69,False,layout.html,content,1,1
+templates/root_backup_settings.html,122,False,layout.html,content,3,0
+templates/root_recovery.html,90,False,,,1,3
+templates/root_recovery_codes.html,99,False,layout.html,content,2,0
+templates/services.html,329,False,layout.html,content,7,0
+templates/settings.html,718,False,layout.html,content,13,1
+templates/sidebar_settings.html,315,False,layout.html,content,0,2
+templates/stock_summary.html,443,False,layout.html,content,1,1
+templates/supplier_ledger.html,497,False,layout.html,content,5,1
+templates/supplier_ledger_print.html,296,False,layout.html,content,0,1
+templates/supplier_ledger_shift.html,232,False,layout.html,content,1,1
+templates/supplier_payment_receipt.html,268,False,layout.html,content,0,0
+templates/suppliers.html,947,False,layout.html,content,7,1
+templates/system_report.html,134,False,layout.html,content,0,0
+templates/tasker.html,1461,False,layout.html,content,0,1
+templates/tenant_backup_history.html,71,False,layout.html,content,1,0
+templates/tenants.html,384,False,layout.html,content,9,0
+templates/terms_conditions.html,105,False,layout.html,content,3,0
+templates/tracking.html,531,False,layout.html,content,6,1
+templates/unpaid_transactions.html,192,False,layout.html,content,1,1
+templates/urdu_terms_confirm.html,215,False,layout.html,content,1,0
+templates/view_bill.html,734,False,layout.html,content,0,0

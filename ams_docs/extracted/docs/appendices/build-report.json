@@ -1,0 +1,130 @@
+{
+  "date_utc": "2026-12-08",
+  "source_baseline": "812919194a1c8a521750973399089c5742cf2076",
+  "volumes": [
+    {
+      "volume": "01",
+      "documents": [
+        "00",
+        "29",
+        "01",
+        "02",
+        "03",
+        "26",
+        "23",
+        "28"
+      ],
+      "docx": {
+        "path": "docs/word/AMS_01_Product_Requirements.docx",
+        "bytes": 243930,
+        "sha256": "7f8adb22fe5f130075ed946b1a54f2fa01555552ccda42ce9a144d070e524e49",
+        "paragraphs": 993,
+        "tables": 21,
+        "images": 2,
+        "bookmarks": 8
+      },
+      "pdf": {
+        "path": "docs/pdf/AMS_01_Product_Requirements.pdf",
+        "bytes": 352768,
+        "sha256": "930e0ffeeaca80f2c6e1985b10e6a41bcfa4061c852722c4caa3e9729a33499c",
+        "pages": 34,
+        "landscape_pages": 0,
+        "minimum_page_text_characters": 258
+      }
+    },
+    {
+      "volume": "02",
+      "documents": [
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "25"
+      ],
+      "docx": {
+        "path": "docs/word/AMS_02_System_Design.docx",
+        "bytes": 299847,
+        "sha256": "0cfa314d380f6024e06c716a607b7c0183d56beb83535635b50aadf77d302e79",
+        "paragraphs": 904,
+        "tables": 17,
+        "images": 3,
+        "bookmarks": 7
+      },
+      "pdf": {
+        "path": "docs/pdf/AMS_02_System_Design.pdf",
+        "bytes": 414859,
+        "sha256": "a8c56bc344e2d1997e68ea66cdf668070d3ad14ab10d9de9596858d8897de956",
+        "pages": 34,
+        "landscape_pages": 0,
+        "minimum_page_text_characters": 483
+      }
+    },
+    {
+      "volume": "03",
+      "documents": [
+        "12",
+        "13",
+        "30",
+        "10",
+        "11",
+        "22",
+        "20",
+        "27"
+      ],
+      "docx": {
+        "path": "docs/word/AMS_03_SDLC_Quality.docx",
+        "bytes": 153660,
+        "sha256": "e20904ee236e7451bbf8a29efb25b646f55a392f9b5e82ceec547c4a974eb545",
+        "paragraphs": 1107,
+        "tables": 17,
+        "images": 1,
+        "bookmarks": 8
+      },
+      "pdf": {
+        "path": "docs/pdf/AMS_03_SDLC_Quality.pdf",
+        "bytes": 249796,
+        "sha256": "d212b660238c8f42605e1dfd3ca48ae38f4304c17995233e471b3dd3ebea5d7b",
+        "pages": 31,
+        "landscape_pages": 11,
+        "minimum_page_text_characters": 360
+      }
+    },
+    {
+      "volume": "04",
+      "documents": [
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "21",
+        "24",
+        "31"
+      ],
+      "docx": {
+        "path": "docs/word/AMS_04_Maintenance_Operations.docx",
+        "bytes": 82949,
+        "sha256": "9f985a5480dcdef89b6e61a73e944e099c7a5de53edeccf4a244d2302cab0e88",
+        "paragraphs": 844,
+        "tables": 17,
+        "images": 0,
+        "bookmarks": 9
+      },
+      "pdf": {
+        "path": "docs/pdf/AMS_04_Maintenance_Operations.pdf",
+        "bytes": 167700,
+        "sha256": "4b26733820d5fadce6e4cec0528b186ab488de01eddb9197f019b67c54d72310",
+        "pages": 33,
+        "landscape_pages": 0,
+        "minimum_page_text_characters": 439
+      }
+    }
+  ],
+  "markdown_documents": 32,
+  "diagram_pairs": 6,
+  "runtime_behavior_changes": false,
+  "publication_check": "documentation-validation.json"
+}

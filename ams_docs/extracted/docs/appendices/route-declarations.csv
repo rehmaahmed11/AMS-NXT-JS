@@ -1,0 +1,426 @@
+path,line,function,declaration,decorators
+app/blueprints/api.py,20,ui_theme_preference_api,"bp.route('/api/ui/theme', methods=['GET', 'POST'])","bp.route('/api/ui/theme', methods=['GET', 'POST'])"
+app/blueprints/api.py,36,api_client_booking_status,bp.route('/api/client_booking_status/<client_code>'),bp.route('/api/client_booking_status/<client_code>'); login_required
+app/blueprints/api.py,128,api_client_financial_summary,bp.route('/api/client_financial_summary/<client_code>'),bp.route('/api/client_financial_summary/<client_code>'); login_required
+app/blueprints/api.py,160,api_last_sold_price,bp.route('/api/last_sold_price'),bp.route('/api/last_sold_price'); login_required
+app/blueprints/api.py,180,api_material_next_code,bp.route('/api/material_next_code'),bp.route('/api/material_next_code'); login_required
+app/blueprints/api.py,203,api_client_next_code,bp.route('/api/client_next_code'),bp.route('/api/client_next_code'); login_required
+app/blueprints/api.py,212,api_notifications_contact_history,bp.route('/api/notifications/contact_history/<int:bill_id>'),bp.route('/api/notifications/contact_history/<int:bill_id>'); login_required
+app/blueprints/api.py,233,api_notifications_due,bp.route('/api/notifications/due'),bp.route('/api/notifications/due'); login_required
+app/blueprints/api.py,270,api_notifications_due_ack,"bp.route('/api/notifications/due/ack', methods=['POST'])","bp.route('/api/notifications/due/ack', methods=['POST']); login_required"
+app/blueprints/api.py,322,api_ledger_revision,bp.route('/api/ledger_revision'),bp.route('/api/ledger_revision'); login_required
+app/blueprints/api.py,335,api_grn_consumption,bp.route('/api/grn_consumption'),bp.route('/api/grn_consumption'); login_required
+app/blueprints/api.py,373,api_clients_search,bp.route('/api/clients/search'),bp.route('/api/clients/search'); login_required
+app/blueprints/api.py,386,api_suppliers_search,bp.route('/api/suppliers/search'),bp.route('/api/suppliers/search'); login_required
+app/blueprints/api.py,397,check_bill_api,bp.route('/api/check_bill/<path:bill_no>'),bp.route('/api/check_bill/<path:bill_no>'); login_required
+app/blueprints/api.py,467,api_supplier_balance,bp.route('/api/supplier_balance/<int:id>'),bp.route('/api/supplier_balance/<int:id>'); login_required
+app/blueprints/api.py,484,api_financial_integrity_audit,bp.route('/api/audit/financial-integrity'),bp.route('/api/audit/financial-integrity'); login_required
+app/blueprints/auth.py,21,login,"bp.route('/login', methods=['GET', 'POST'])","bp.route('/login', methods=['GET', 'POST'])"
+app/blueprints/auth.py,187,root_recovery,"bp.route('/root/recovery', methods=['GET', 'POST'])","bp.route('/root/recovery', methods=['GET', 'POST'])"
+app/blueprints/auth.py,230,root_recovery_codes,"bp.route('/root/recovery_codes', methods=['GET', 'POST'])","bp.route('/root/recovery_codes', methods=['GET', 'POST']); login_required"
+app/blueprints/auth.py,270,logout,"bp.route('/logout', methods=['POST'])","bp.route('/logout', methods=['POST']); login_required"
+app/blueprints/auth.py,281,root_backup_settings,bp.route('/root/backup-settings'),bp.route('/root/backup-settings'); login_required
+app/blueprints/auth.py,290,root_backup_settings_save,"bp.route('/root/backup-settings/save', methods=['POST'])","bp.route('/root/backup-settings/save', methods=['POST']); login_required"
+app/blueprints/auth.py,318,root_backup_settings_send_now,"bp.route('/root/backup-settings/send-now', methods=['POST'])","bp.route('/root/backup-settings/send-now', methods=['POST']); login_required"
+app/blueprints/auth.py,327,root_backup_settings_history_download,bp.route('/root/backup-settings/history/download/<int:history_id>'),bp.route('/root/backup-settings/history/download/<int:history_id>'); login_required
+app/blueprints/auth.py,360,root_backup_settings_history_clear,"bp.route('/root/backup-settings/history/clear', methods=['POST'])","bp.route('/root/backup-settings/history/clear', methods=['POST']); login_required"
+app/blueprints/core.py,20,index,bp.route('/'),bp.route('/'); login_required
+app/blueprints/ledgers/_client_client_ledger.py,6,client_ledger,bp.route('/client_ledger/<int:id>'),bp.route('/client_ledger/<int:id>'); login_required
+app/blueprints/ledgers/_client_client_toggle_active.py,7,client_toggle_active,"bp.route('/client_toggle_active/<int:client_id>', methods=['POST'])","bp.route('/client_toggle_active/<int:client_id>', methods=['POST']); login_required"
+app/blueprints/ledgers/_client_download_client_clearance.py,6,download_client_clearance,bp.route('/download_client_clearance/<int:id>'),bp.route('/download_client_clearance/<int:id>'); login_required
+app/blueprints/ledgers/_client_download_client_ledger.py,6,download_client_ledger,bp.route('/download_client_ledger/<int:id>'),bp.route('/download_client_ledger/<int:id>'); login_required
+app/blueprints/ledgers/_client_download_full_client_history.py,6,download_full_client_history,bp.route('/download_full_client_history/<int:id>'),bp.route('/download_full_client_history/<int:id>'); login_required
+app/blueprints/ledgers/_client_financial_ledger.py,494,financial_ledger,bp.route('/ledger/<int:client_id>'),bp.route('/ledger/<int:client_id>'); login_required
+app/blueprints/ledgers/_client_financial_ledger_details.py,6,financial_ledger_details,bp.route('/financial_ledger/<int:client_id>'),bp.route('/financial_ledger/<int:client_id>'); login_required
+app/blueprints/ledgers/_client_ledger_page.py,6,ledger_page,bp.route('/ledger'),bp.route('/ledger'); login_required
+app/blueprints/ledgers/_client_ledger_qr.py,203,client_ledger_qr_dialog,bp.route('/client_ledger_qr/<int:client_id>/dialog'),bp.route('/client_ledger_qr/<int:client_id>/dialog'); login_required
+app/blueprints/ledgers/_client_ledger_qr.py,262,client_ledger_qr,"bp.route('/client_ledger_qr/<int:client_id>', methods=['GET', 'POST'])","bp.route('/client_ledger_qr/<int:client_id>', methods=['GET', 'POST']); login_required"
+app/blueprints/ledgers/_client_ledger_qr.py,363,public_client_ledger,bp.route('/c/<token>'),bp.route('/c/<token>')
+app/blueprints/ledgers/booking_cancel.py,6,client_booking_cancel,"bp.route('/client_booking_cancel/<int:client_id>', methods=['POST'])","bp.route('/client_booking_cancel/<int:client_id>', methods=['POST']); login_required"
+app/blueprints/ledgers/booking_cancel.py,156,client_booking_cancel_revert,"bp.route('/client_booking_cancel_revert/<int:client_id>/<int:entry_id>', methods=['POST'])","bp.route('/client_booking_cancel_revert/<int:client_id>/<int:entry_id>', methods=['POST']); login_required"
+app/blueprints/ledgers/delivery_person.py,94,delivery_person_ledger,bp.route('/delivery_person_ledger/<int:id>'),bp.route('/delivery_person_ledger/<int:id>'); bp.route('/delivery_ledger/<int:id>'); login_required
+app/blueprints/ledgers/delivery_person.py,94,delivery_person_ledger,bp.route('/delivery_ledger/<int:id>'),bp.route('/delivery_person_ledger/<int:id>'); bp.route('/delivery_ledger/<int:id>'); login_required
+app/blueprints/ledgers/delivery_person.py,113,delivery_person_opening_balance,"bp.route('/delivery_person_opening_balance/<int:id>', methods=['POST'])","bp.route('/delivery_person_opening_balance/<int:id>', methods=['POST']); login_required"
+app/blueprints/ledgers/delivery_person.py,130,settle_delivery_person,"bp.route('/delivery_person_ledger/<int:id>/pay', methods=['POST'])","bp.route('/delivery_person_ledger/<int:id>/pay', methods=['POST']); login_required"
+app/blueprints/ledgers/delivery_person.py,174,edit_delivery_person_payment,"bp.route('/delivery_person_payments/<int:id>/edit', methods=['POST'])","bp.route('/delivery_person_payments/<int:id>/edit', methods=['POST']); login_required"
+app/blueprints/ledgers/delivery_person.py,212,void_delivery_person_payment,"bp.route('/delivery_person_payments/<int:id>/void', methods=['POST'])","bp.route('/delivery_person_payments/<int:id>/void', methods=['POST']); login_required"
+app/blueprints/ledgers/delivery_person.py,239,download_delivery_person_ledger,bp.route('/download_delivery_person_ledger/<int:id>'),bp.route('/download_delivery_person_ledger/<int:id>'); login_required
+app/blueprints/ledgers/delivery_person.py,277,delivery_person_search_api,bp.route('/api/delivery_persons/search'),bp.route('/api/delivery_persons/search'); login_required
+app/blueprints/ledgers/delivery_person.py,289,delivery_person_ledger_api,bp.route('/api/delivery_person_ledger/<int:id>'),bp.route('/api/delivery_person_ledger/<int:id>'); login_required
+app/blueprints/ledgers/other.py,245,decision_ledger,bp.route('/decision_ledger'),bp.route('/decision_ledger'); login_required
+app/blueprints/ledgers/other.py,373,material_ledger_page,bp.route('/material_ledger/<int:mat_id>'),bp.route('/material_ledger/<int:mat_id>'); login_required
+app/blueprints/masters/activate_all_clients.py,5,activate_all_clients,"bp.route('/clients/activate_all', methods=['POST'])","bp.route('/clients/activate_all', methods=['POST']); login_required"
+app/blueprints/masters/activate_all_materials.py,5,activate_all_materials,"bp.route('/materials/activate_all', methods=['POST'])","bp.route('/materials/activate_all', methods=['POST']); login_required"
+app/blueprints/masters/add_client.py,6,add_client,"bp.route('/add_client', methods=['POST'])","bp.route('/add_client', methods=['POST']); login_required"
+app/blueprints/masters/add_delivery_person.py,5,add_delivery_person,"bp.route('/delivery_persons/add', methods=['POST'])","bp.route('/delivery_persons/add', methods=['POST']); login_required"
+app/blueprints/masters/add_supplier.py,5,add_supplier,"bp.route('/add_supplier', methods=['POST'])","bp.route('/add_supplier', methods=['POST']); login_required"
+app/blueprints/masters/client_categories.py,59,manage_client_categories,"bp.route('/client-ledger/categories', methods=['GET'])","bp.route('/client-ledger/categories', methods=['GET']); login_required"
+app/blueprints/masters/client_categories.py,81,add_client_category,"bp.route('/client-ledger/categories', methods=['POST'])","bp.route('/client-ledger/categories', methods=['POST']); bp.route('/client-ledger/categories/add', methods=['POST']); login_required"
+app/blueprints/masters/client_categories.py,81,add_client_category,"bp.route('/client-ledger/categories/add', methods=['POST'])","bp.route('/client-ledger/categories', methods=['POST']); bp.route('/client-ledger/categories/add', methods=['POST']); login_required"
+app/blueprints/masters/client_categories.py,112,rename_client_category,"bp.route('/client-ledger/categories/<int:category_id>/rename', methods=['POST'])","bp.route('/client-ledger/categories/<int:category_id>/rename', methods=['POST']); login_required"
+app/blueprints/masters/client_categories.py,153,toggle_client_category,"bp.route('/client-ledger/categories/<int:category_id>/toggle', methods=['POST'])","bp.route('/client-ledger/categories/<int:category_id>/toggle', methods=['POST']); login_required"
+app/blueprints/masters/client_categories.py,189,delete_client_category,"bp.route('/client-ledger/categories/<int:category_id>/delete', methods=['POST'])","bp.route('/client-ledger/categories/<int:category_id>/delete', methods=['POST']); login_required"
+app/blueprints/masters/client_opening_balance.py,5,client_opening_balance,"bp.route('/client_opening_balance/<int:id>', methods=['POST'])","bp.route('/client_opening_balance/<int:id>', methods=['POST']); login_required"
+app/blueprints/masters/clients.py,5,clients,bp.route('/clients'),bp.route('/clients'); login_required
+app/blueprints/masters/clients.py,109,client_modals,bp.route('/clients/<int:client_id>/modals'),bp.route('/clients/<int:client_id>/modals'); login_required
+app/blueprints/masters/delete_client.py,5,delete_client,"bp.route('/delete_client/<int:id>', methods=['POST'])","bp.route('/delete_client/<int:id>', methods=['POST']); login_required"
+app/blueprints/masters/delete_supplier.py,7,delete_supplier,"bp.route('/delete_supplier/<int:id>', methods=['POST'])","bp.route('/delete_supplier/<int:id>', methods=['POST']); login_required"
+app/blueprints/masters/delete_supplier.py,64,hard_delete_supplier,"bp.route('/hard_delete_supplier/<int:id>', methods=['POST'])","bp.route('/hard_delete_supplier/<int:id>', methods=['POST']); login_required"
+app/blueprints/masters/delete_supplier.py,71,transfer_supplier,"bp.route('/transfer_supplier/<int:id>', methods=['POST'])","bp.route('/transfer_supplier/<int:id>', methods=['POST']); login_required"
+app/blueprints/masters/delete_supplier.py,106,shift_grn_supplier,"bp.route('/shift_grn_supplier/<int:id>', methods=['POST'])","bp.route('/shift_grn_supplier/<int:id>', methods=['POST']); login_required"
+app/blueprints/masters/delivery_persons_page.py,5,delivery_persons_page,bp.route('/delivery_persons'),bp.route('/delivery_persons'); login_required
+app/blueprints/masters/edit_client.py,6,edit_client,"bp.route('/edit_client/<int:id>', methods=['POST'])","bp.route('/edit_client/<int:id>', methods=['POST']); login_required"
+app/blueprints/masters/edit_delivery_person.py,5,edit_delivery_person,"bp.route('/delivery_persons/edit/<int:id>', methods=['POST'])","bp.route('/delivery_persons/edit/<int:id>', methods=['POST']); login_required"
+app/blueprints/masters/edit_supplier.py,6,edit_supplier,"bp.route('/edit_supplier/<int:id>', methods=['POST'])","bp.route('/edit_supplier/<int:id>', methods=['POST']); login_required"
+app/blueprints/masters/materials.py,5,materials,bp.route('/materials'),bp.route('/materials'); login_required
+app/blueprints/masters/reclaim_client.py,6,reclaim_client,"bp.route('/reclaim_client/<int:id>', methods=['POST'])","bp.route('/reclaim_client/<int:id>', methods=['POST']); login_required"
+app/blueprints/masters/rename_material_label.py,5,rename_material_label,"bp.route('/materials/rename_label', methods=['POST'])","bp.route('/materials/rename_label', methods=['POST']); login_required"
+app/blueprints/masters/services.py,99,services,bp.route('/services'),bp.route('/services'); login_required
+app/blueprints/masters/services.py,175,add_service,"bp.route('/services/add', methods=['POST'])","bp.route('/services/add', methods=['POST']); login_required"
+app/blueprints/masters/services.py,205,edit_service,"bp.route('/services/edit/<int:id>', methods=['POST'])","bp.route('/services/edit/<int:id>', methods=['POST']); login_required"
+app/blueprints/masters/services.py,247,toggle_service,"bp.route('/services/toggle/<int:id>', methods=['POST'])","bp.route('/services/toggle/<int:id>', methods=['POST']); login_required"
+app/blueprints/masters/services.py,266,delete_service,"bp.route('/services/delete/<int:id>', methods=['POST'])","bp.route('/services/delete/<int:id>', methods=['POST']); login_required"
+app/blueprints/masters/services.py,343,migrate_rent_to_services,"bp.route('/services/migrate', methods=['POST'])","bp.route('/services/migrate', methods=['POST']); login_required"
+app/blueprints/masters/services.py,445,merge_services,"bp.route('/services/merge', methods=['POST'])","bp.route('/services/merge', methods=['POST']); login_required"
+app/blueprints/masters/shift_supplier_ledger.py,77,supplier_ledger_shift_page,"bp.route('/supplier_ledger_shift/<int:id>', methods=['GET'])","bp.route('/supplier_ledger_shift/<int:id>', methods=['GET']); login_required"
+app/blueprints/masters/shift_supplier_ledger.py,117,api_supplier_ledger_shift_preview,"bp.route('/api/supplier_ledger_shift_preview/<int:id>', methods=['GET'])","bp.route('/api/supplier_ledger_shift_preview/<int:id>', methods=['GET']); login_required"
+app/blueprints/masters/shift_supplier_ledger.py,141,shift_supplier_ledger,"bp.route('/shift_supplier_ledger/<int:id>', methods=['POST'])","bp.route('/shift_supplier_ledger/<int:id>', methods=['POST']); login_required"
+app/blueprints/masters/shift_supplier_ledger.py,198,shift_supplier_payment,"bp.route('/shift_supplier_payment/<int:id>', methods=['POST'])","bp.route('/shift_supplier_payment/<int:id>', methods=['POST']); login_required"
+app/blueprints/masters/shift_supplier_ledger.py,242,reclaim_supplier_ledger,"bp.route('/reclaim_supplier_ledger/<int:id>', methods=['POST'])","bp.route('/reclaim_supplier_ledger/<int:id>', methods=['POST']); login_required"
+app/blueprints/masters/supplier_opening_balance.py,5,supplier_opening_balance,"bp.route('/supplier_opening_balance/<int:id>', methods=['POST'])","bp.route('/supplier_opening_balance/<int:id>', methods=['POST']); login_required"
+app/blueprints/masters/suppliers.py,113,suppliers,bp.route('/suppliers'),bp.route('/suppliers'); login_required
+app/blueprints/masters/toggle_delivery_person.py,5,toggle_delivery_person,"bp.route('/delivery_persons/toggle/<int:id>', methods=['POST'])","bp.route('/delivery_persons/toggle/<int:id>', methods=['POST']); login_required"
+app/blueprints/masters/transfer_client.py,6,transfer_client,"bp.route('/transfer_client/<int:id>', methods=['POST'])","bp.route('/transfer_client/<int:id>', methods=['POST']); login_required"
+app/blueprints/migration.py,15,dashboard,bp.route('/'),bp.route('/'); login_required
+app/blueprints/migration.py,21,download,bp.route('/template/<kind>'),bp.route('/template/<kind>'); login_required
+app/blueprints/migration.py,28,upload,"bp.route('/upload', methods=['POST'])","bp.route('/upload', methods=['POST']); login_required"
+app/blueprints/migration.py,38,preview,bp.route('/run/<int:run_id>'),bp.route('/run/<int:run_id>'); login_required
+app/blueprints/migration.py,43,dry_run,"bp.route('/run/<int:run_id>/dry-run', methods=['POST'])","bp.route('/run/<int:run_id>/dry-run', methods=['POST']); login_required"
+app/blueprints/migration.py,47,do_import,"bp.route('/run/<int:run_id>/import', methods=['POST'])","bp.route('/run/<int:run_id>/import', methods=['POST']); login_required"
+app/blueprints/migration.py,54,errors,bp.route('/run/<int:run_id>/errors.xlsx'),bp.route('/run/<int:run_id>/errors.xlsx'); login_required
+app/blueprints/misc/_wipe_admin_accounts_domain_wipe.py,6,admin_accounts_domain_wipe,"bp.route('/admin/accounts_domain_wipe', methods=['POST'])","bp.route('/admin/accounts_domain_wipe', methods=['POST']); login_required"
+app/blueprints/misc/_wipe_admin_rebuild_erp_consistency.py,6,admin_rebuild_erp_consistency,"bp.route('/admin/rebuild_erp_consistency', methods=['POST'])","bp.route('/admin/rebuild_erp_consistency', methods=['POST']); login_required"
+app/blueprints/misc/_wipe_data_wipe_preview.py,6,data_wipe_preview,"bp.route('/data_wipe_preview', methods=['POST'])","bp.route('/data_wipe_preview', methods=['POST']); login_required"
+app/blueprints/misc/_wipe_delete_selected_data.py,46,delete_selected_data,"bp.route('/delete_selected_data', methods=['POST'])","bp.route('/delete_selected_data', methods=['POST']); login_required"
+app/blueprints/misc/_wipe_reconcile_data.py,6,reconcile_data,"bp.route('/reconcile_data', methods=['POST'])","bp.route('/reconcile_data', methods=['POST']); login_required"
+app/blueprints/misc/_wipe_system_report.py,6,system_report,bp.route('/system_report'),bp.route('/system_report'); login_required
+app/blueprints/misc/extra.py,7,toggle_bill_paid,"bp.route('/toggle_bill_paid/<int:id>', methods=['POST'])","bp.route('/toggle_bill_paid/<int:id>', methods=['POST']); login_required"
+app/blueprints/misc/extra.py,31,export_unpaid_transactions,bp.route('/export_unpaid_transactions'),bp.route('/export_unpaid_transactions'); login_required
+app/blueprints/misc/extra.py,43,fix_system_issues,bp.route('/fix_system_issues'),bp.route('/fix_system_issues'); login_required
+app/blueprints/misc/extra.py,111,uploaded_file,bp.route('/uploads/<path:filename>'),bp.route('/uploads/<path:filename>'); login_required
+app/blueprints/misc/extra.py,127,change_password,"bp.route('/change_password', methods=['POST'])","bp.route('/change_password', methods=['POST']); login_required"
+app/blueprints/misc/extra.py,141,delete_all_data,"bp.route('/delete_all_data', methods=['POST'])","bp.route('/delete_all_data', methods=['POST']); login_required"
+app/blueprints/misc/extra.py,147,generate_dummy_data,bp.route('/generate_dummy_data'),bp.route('/generate_dummy_data'); login_required
+app/blueprints/misc/materials.py,6,merge_materials,"bp.route('/merge_materials', methods=['POST'])","bp.route('/merge_materials', methods=['POST']); login_required"
+app/blueprints/misc/materials.py,88,add_material,"bp.route('/add_material', methods=['POST'])","bp.route('/add_material', methods=['POST']); login_required"
+app/blueprints/misc/materials.py,175,edit_material,"bp.route('/edit_material/<int:id>', methods=['POST'])","bp.route('/edit_material/<int:id>', methods=['POST']); login_required"
+app/blueprints/misc/materials.py,289,bulk_update_material_unit,"bp.route('/bulk_update_material_unit', methods=['POST'])","bp.route('/bulk_update_material_unit', methods=['POST']); login_required"
+app/blueprints/misc/materials.py,309,add_material_category,"bp.route('/material_categories/add', methods=['POST'])","bp.route('/material_categories/add', methods=['POST']); login_required"
+app/blueprints/misc/materials.py,331,rename_material_category,"bp.route('/material_categories/<int:id>/rename', methods=['POST'])","bp.route('/material_categories/<int:id>/rename', methods=['POST']); login_required"
+app/blueprints/misc/materials.py,365,toggle_material_category,"bp.route('/material_categories/<int:id>/toggle', methods=['POST'])","bp.route('/material_categories/<int:id>/toggle', methods=['POST']); login_required"
+app/blueprints/misc/materials.py,389,delete_material,"bp.route('/delete_material/<int:id>', methods=['POST'])","bp.route('/delete_material/<int:id>', methods=['POST']); login_required"
+app/blueprints/misc/pending.py,8,add_pending_bill,"bp.route('/add_pending_bill', methods=['POST'])","bp.route('/add_pending_bill', methods=['POST']); login_required"
+app/blueprints/misc/pending.py,50,edit_pending_bill,"bp.route('/edit_pending_bill/<int:id>', methods=['POST'])","bp.route('/edit_pending_bill/<int:id>', methods=['POST']); login_required"
+app/blueprints/misc/pending.py,98,delete_pending_bill,"bp.route('/delete_pending_bill/<int:id>', methods=['POST'])","bp.route('/delete_pending_bill/<int:id>', methods=['POST']); login_required"
+app/blueprints/misc/pending.py,120,export_pending_bills,bp.route('/export_pending_bills'),bp.route('/export_pending_bills'); login_required
+app/blueprints/misc/pending.py,134,import_pending_bills,"bp.route('/import_pending_bills', methods=['GET', 'POST'])","bp.route('/import_pending_bills', methods=['GET', 'POST']); login_required"
+app/blueprints/misc/pending.py,187,edit_grn,"bp.route('/edit_grn/<int:id>', methods=['GET', 'POST'])","bp.route('/edit_grn/<int:id>', methods=['GET', 'POST']); login_required"
+app/blueprints/misc/pending.py,540,export_grn,bp.route('/export_grn'),bp.route('/export_grn'); login_required
+app/blueprints/misc/suppliers.py,6,pay_supplier_page,"bp.route('/pay_supplier', methods=['GET'])","bp.route('/pay_supplier', methods=['GET']); login_required"
+app/blueprints/misc/suppliers.py,12,supplier_ledger,bp.route('/supplier_ledger/<int:id>'),bp.route('/supplier_ledger/<int:id>'); login_required
+app/blueprints/misc/suppliers.py,86,download_supplier_ledger,bp.route('/download_supplier_ledger/<int:id>'),bp.route('/download_supplier_ledger/<int:id>'); login_required
+app/blueprints/misc/suppliers.py,192,download_supplier_payment,bp.route('/download_supplier_payment/<int:payment_id>'),bp.route('/download_supplier_payment/<int:payment_id>'); login_required
+app/blueprints/misc/suppliers.py,278,add_supplier_payment,"bp.route('/add_supplier_payment', methods=['POST'])","bp.route('/add_supplier_payment', methods=['POST']); login_required"
+app/blueprints/misc/suppliers.py,316,edit_supplier_payment,"bp.route('/edit_supplier_payment/<int:id>', methods=['POST'])","bp.route('/edit_supplier_payment/<int:id>', methods=['POST']); login_required"
+app/blueprints/misc/suppliers.py,350,delete_supplier_payment,"bp.route('/delete_supplier_payment/<int:id>', methods=['POST'])","bp.route('/delete_supplier_payment/<int:id>', methods=['POST']); login_required"
+app/blueprints/misc/suppliers.py,376,party_ledger,bp.route('/party_ledger/<int:id>'),bp.route('/party_ledger/<int:id>'); login_required
+app/blueprints/misc/terms.py,12,terms_conditions,"bp.route('/settings/terms-conditions', methods=['GET', 'POST'])","bp.route('/settings/terms-conditions', methods=['GET', 'POST']); login_required"
+app/blueprints/misc/terms.py,51,toggle_term,"bp.route('/settings/terms-conditions/<int:id>/toggle', methods=['POST'])","bp.route('/settings/terms-conditions/<int:id>/toggle', methods=['POST']); login_required"
+app/blueprints/misc/terms.py,72,delete_term,"bp.route('/settings/terms-conditions/<int:id>/delete', methods=['POST'])","bp.route('/settings/terms-conditions/<int:id>/delete', methods=['POST']); login_required"
+app/blueprints/misc/users_settings.py,7,export_clients,bp.route('/export_clients'),bp.route('/export_clients'); login_required
+app/blueprints/misc/users_settings.py,61,add_user,"bp.route('/add_user', methods=['POST'])","bp.route('/add_user', methods=['POST']); login_required"
+app/blueprints/misc/users_settings.py,107,edit_user_permissions,"bp.route('/edit_user_permissions/<int:id>', methods=['POST'])","bp.route('/edit_user_permissions/<int:id>', methods=['POST']); login_required"
+app/blueprints/misc/users_settings.py,137,delete_user,"bp.route('/delete_user/<int:id>', methods=['POST'])","bp.route('/delete_user/<int:id>', methods=['POST']); login_required"
+app/blueprints/misc/users_settings.py,157,toggle_user_status,"bp.route('/toggle_user_status/<int:id>', methods=['POST'])","bp.route('/toggle_user_status/<int:id>', methods=['POST']); login_required"
+app/blueprints/misc/users_settings.py,176,update_settings,"bp.route('/update_settings', methods=['POST'])","bp.route('/update_settings', methods=['POST']); login_required"
+app/blueprints/ops/_dispatch_add_record.py,6,add_record,"bp.route('/add_record', methods=['POST'])","bp.route('/add_record', methods=['POST']); login_required"
+app/blueprints/ops/_dispatch_delete_entry.py,10,delete_entry,"bp.route('/delete_entry/<int:id>', methods=['POST'])","bp.route('/delete_entry/<int:id>', methods=['POST']); login_required"
+app/blueprints/ops/_dispatch_dispatching.py,6,dispatching,bp.route('/dispatching'),bp.route('/dispatching'); login_required
+app/blueprints/ops/_dispatch_edit_entry.py,10,edit_entry,"bp.route('/edit_entry/<int:id>', methods=['POST'])","bp.route('/edit_entry/<int:id>', methods=['POST']); login_required"
+app/blueprints/ops/_dispatch_import_dispatch_data.py,6,import_dispatch_data,"bp.route('/import_dispatch_data', methods=['POST'])","bp.route('/import_dispatch_data', methods=['POST']); login_required"
+app/blueprints/ops/_dispatch_tracking.py,6,tracking,bp.route('/tracking'),bp.route('/tracking'); login_required
+app/blueprints/ops/delivery.py,60,delivery_rents_page,bp.route('/delivery_rents'),bp.route('/delivery_rents'); login_required
+app/blueprints/ops/delivery.py,110,delivery_rent_group,bp.route('/delivery_rents/group/<path:group_key>'),bp.route('/delivery_rents/group/<path:group_key>'); login_required
+app/blueprints/ops/delivery.py,141,void_delivery_rent,"bp.route('/delivery_rents/void/<int:id>', methods=['POST'])","bp.route('/delivery_rents/void/<int:id>', methods=['POST']); login_required"
+app/blueprints/ops/delivery.py,161,pay_delivery_rent,"bp.route('/delivery_rents/pay/<int:alloc_id>', methods=['POST'])","bp.route('/delivery_rents/pay/<int:alloc_id>', methods=['POST']); login_required"
+app/blueprints/ops/delivery.py,205,pay_delivery_person_rent,"bp.route('/delivery_rents/pay_driver/<int:person_id>', methods=['POST'])","bp.route('/delivery_rents/pay_driver/<int:person_id>', methods=['POST']); login_required"
+app/blueprints/ops/grn.py,97,grn,"bp.route('/grn', methods=['GET', 'POST'])","bp.route('/grn', methods=['GET', 'POST']); login_required"
+app/blueprints/reports/_profit_daily_transactions_redirect.py,6,daily_transactions_redirect,bp.route('/daily_transactions'),bp.route('/daily_transactions'); login_required
+app/blueprints/reports/_profit_financial_details.py,6,financial_details,bp.route('/financial_details'),bp.route('/financial_details'); login_required
+app/blueprints/reports/_profit_profit_reports.py,150,profit_reports,bp.route('/profit_reports'),bp.route('/profit_reports'); login_required; _profit_permission
+app/blueprints/reports/_profit_profit_reports.py,182,profit_transaction_detail,bp.route('/profit_reports/transaction/<string:document_type>/<int:document_id>'),bp.route('/profit_reports/transaction/<string:document_type>/<int:document_id>'); login_required; _profit_permission
+app/blueprints/reports/_profit_profit_reports.py,201,profit_report_pdf,bp.route('/profit_reports/export/pdf'),bp.route('/profit_reports/export/pdf'); login_required; _profit_permission
+app/blueprints/reports/_profit_profit_reports.py,231,profit_report_excel,bp.route('/profit_reports/export/excel'),bp.route('/profit_reports/export/excel'); login_required; _profit_permission
+app/blueprints/reports/_profit_stock_summary_redirect.py,6,stock_summary_redirect,bp.route('/stock_summary'),bp.route('/stock_summary'); login_required
+app/blueprints/reports/_profit_stock_summary_redirect.py,12,lost_ledger_redirect,bp.route('/lost_ledger'),bp.route('/lost_ledger'); login_required
+app/blueprints/reports/_profit_unpaid_transactions_page.py,83,unpaid_transactions_page,bp.route('/unpaid_transactions'),bp.route('/unpaid_transactions'); bp.route('/current_payables'); login_required
+app/blueprints/reports/_profit_unpaid_transactions_page.py,83,unpaid_transactions_page,bp.route('/current_payables'),bp.route('/unpaid_transactions'); bp.route('/current_payables'); login_required
+app/blueprints/reports/_profit_unpaid_transactions_page.py,117,current_payables_api,bp.route('/api/current_payables'),bp.route('/api/current_payables'); login_required
+app/blueprints/reports/_profit_unpaid_transactions_page.py,139,current_payable_detail_api,bp.route('/api/current_payables/<int:client_id>'),bp.route('/api/current_payables/<int:client_id>'); login_required
+app/blueprints/reports/_profit_unpaid_transactions_page.py,173,export_current_payables,bp.route('/export_current_payables'),bp.route('/export_current_payables'); login_required
+app/blueprints/reports/cash.py,101,cash_flow_categories_meta,"bp.route('/cash_flow/meta/categories', methods=['GET', 'POST'])","bp.route('/cash_flow/meta/categories', methods=['GET', 'POST']); login_required"
+app/blueprints/reports/cash.py,145,cash_flow_subcategories_meta,"bp.route('/cash_flow/meta/subcategories', methods=['GET', 'POST'])","bp.route('/cash_flow/meta/subcategories', methods=['GET', 'POST']); login_required"
+app/blueprints/reports/cash.py,196,cash_flow_parties_meta,"bp.route('/cash_flow/meta/parties', methods=['GET', 'POST'])","bp.route('/cash_flow/meta/parties', methods=['GET', 'POST']); login_required"
+app/blueprints/reports/cash.py,236,cash_flow_entry_json,bp.route('/cash_flow/entry/<int:entry_id>.json'),bp.route('/cash_flow/entry/<int:entry_id>.json'); login_required
+app/blueprints/reports/cash.py,278,cash_flow,"bp.route('/cash_flow', methods=['GET', 'POST'])","bp.route('/cash_flow', methods=['GET', 'POST']); login_required"
+app/blueprints/reports/cash.py,1071,cash_flow_differences,bp.route('/cash_flow_differences'),bp.route('/cash_flow_differences'); login_required
+app/blueprints/reports/cash.py,1276,daily_reconciliation,"bp.route('/daily_reconciliation', methods=['GET', 'POST'])","bp.route('/daily_reconciliation', methods=['GET', 'POST']); login_required"
+app/blueprints/reports/cash.py,1393,daily_reconciliation_resolve_difference,"bp.route('/daily_reconciliation/differences/<int:difference_id>/resolve', methods=['POST'])","bp.route('/daily_reconciliation/differences/<int:difference_id>/resolve', methods=['POST']); login_required"
+app/blueprints/reports/cash.py,1407,daily_reconciliation_differences,"bp.route('/daily_reconciliation/differences', methods=['GET', 'POST'])","bp.route('/daily_reconciliation/differences', methods=['GET', 'POST']); login_required"
+app/blueprints/reports/cash.py,1928,financial_tracker,"bp.route('/financial_tracker', methods=['GET'])","bp.route('/financial_tracker', methods=['GET']); login_required"
+app/blueprints/reports/cash.py,1960,cash_flow_reconciliation_detail,bp.route('/cash_flow_differences/<int:rec_id>'),bp.route('/cash_flow_differences/<int:rec_id>'); login_required
+app/blueprints/sales/_bills_delete_bill.py,6,delete_bill,"bp.route('/delete_bill/<string:type>/<int:id>', methods=['POST'])","bp.route('/delete_bill/<string:type>/<int:id>', methods=['POST']); login_required"
+app/blueprints/sales/_bills_download_invoice.py,741,download_invoice,bp.route('/download_invoice/<path:bill_no>'),bp.route('/download_invoice/<path:bill_no>'); login_required
+app/blueprints/sales/_bills_edit_ledger_transaction.py,6,edit_ledger_transaction,"bp.route('/edit_ledger_transaction/<string:trans_type>/<int:trans_id>', methods=['POST'])","bp.route('/edit_ledger_transaction/<string:trans_type>/<int:trans_id>', methods=['POST']); login_required"
+app/blueprints/sales/_bills_mixed_transactions.py,6,mixed_transactions,bp.route('/mixed_transactions'),bp.route('/mixed_transactions'); login_required
+app/blueprints/sales/_bills_pending_bills.py,6,pending_bills,bp.route('/pending_bills'),bp.route('/pending_bills'); login_required
+app/blueprints/sales/_bills_pending_bills.py,80,pending_bill_modals,bp.route('/pending_bills/<int:bill_id>/modals'),bp.route('/pending_bills/<int:bill_id>/modals'); login_required
+app/blueprints/sales/_bills_verify.py,30,verify_bill_short,bp.route('/b/<token>'),bp.route('/b/<token>')
+app/blueprints/sales/_bills_verify.py,36,verify_bill,bp.route('/verify/bill/<token>'),bp.route('/verify/bill/<token>')
+app/blueprints/sales/_bills_verify.py,66,verify_bill_pdf,bp.route('/b/<token>.pdf'),bp.route('/b/<token>.pdf'); bp.route('/verify/bill/<token>.pdf')
+app/blueprints/sales/_bills_verify.py,66,verify_bill_pdf,bp.route('/verify/bill/<token>.pdf'),bp.route('/b/<token>.pdf'); bp.route('/verify/bill/<token>.pdf')
+app/blueprints/sales/_bills_view_bill.py,7,view_bill,bp.route('/view_bill/<path:bill_no>'),bp.route('/view_bill/<path:bill_no>'); login_required
+app/blueprints/sales/_bills_view_bill_detail.py,7,view_bill_detail,bp.route('/view_bill_detail/<string:type>/<int:id>'),bp.route('/view_bill_detail/<string:type>/<int:id>'); login_required
+app/blueprints/sales/_bills_void_transaction.py,28,void_transaction,"bp.route('/void_transaction/<string:type>/<int:id>', methods=['POST'])","bp.route('/void_transaction/<string:type>/<int:id>', methods=['POST']); login_required"
+app/blueprints/sales/_bills_void_transaction.py,79,delete_transaction,"bp.route('/delete_transaction/<string:type>/<int:id>', methods=['POST'])","bp.route('/delete_transaction/<string:type>/<int:id>', methods=['POST']); login_required"
+app/blueprints/sales/_direct_sales_add_direct_sale.py,76,add_direct_sale,"bp.route('/add_direct_sale', methods=['POST'])","bp.route('/add_direct_sale', methods=['POST']); login_required"
+app/blueprints/sales/_direct_sales_add_sale.py,6,add_sale,"bp.route('/add_sale', methods=['POST'])","bp.route('/add_sale', methods=['POST']); login_required"
+app/blueprints/sales/_direct_sales_delete_direct_sale_draft.py,6,delete_direct_sale_draft,"bp.route('/direct_sales/hold/<int:draft_id>/delete', methods=['POST'])","bp.route('/direct_sales/hold/<int:draft_id>/delete', methods=['POST']); login_required"
+app/blueprints/sales/_direct_sales_direct_sales_edit_modal.py,7,direct_sale_edit_modal,bp.route('/direct_sales/<int:sale_id>/edit-modal'),bp.route('/direct_sales/<int:sale_id>/edit-modal'); login_required
+app/blueprints/sales/_direct_sales_direct_sales_page.py,113,direct_sales_page,bp.route('/direct_sales'),bp.route('/direct_sales'); login_required
+app/blueprints/sales/_direct_sales_edit_direct_sale.py,7,edit_direct_sale,"bp.route('/edit_bill/DirectSale/<int:id>', methods=['POST'])","bp.route('/edit_bill/DirectSale/<int:id>', methods=['POST']); login_required"
+app/blueprints/sales/_direct_sales_hold_direct_sale.py,6,hold_direct_sale,"bp.route('/direct_sales/hold', methods=['POST'])","bp.route('/direct_sales/hold', methods=['POST']); login_required"
+app/blueprints/sales/_direct_sales_resume_direct_sale_draft.py,6,resume_direct_sale_draft,"bp.route('/direct_sales/hold/<int:draft_id>/resume', methods=['POST'])","bp.route('/direct_sales/hold/<int:draft_id>/resume', methods=['POST']); login_required"
+app/blueprints/sales/bookings.py,245,bookings_page,bp.route('/bookings'),bp.route('/bookings'); login_required
+app/blueprints/sales/bookings.py,315,booking_edit_modal,bp.route('/bookings/<int:booking_id>/edit-modal'),bp.route('/bookings/<int:booking_id>/edit-modal'); login_required
+app/blueprints/sales/bookings.py,345,add_booking,"bp.route('/add_booking', methods=['POST'])","bp.route('/add_booking', methods=['POST']); login_required"
+app/blueprints/sales/bookings.py,497,edit_booking,"bp.route('/edit_bill/Booking/<int:id>', methods=['POST'])","bp.route('/edit_bill/Booking/<int:id>', methods=['POST']); login_required"
+app/blueprints/sales/payments.py,6,payments_page,bp.route('/payments'),bp.route('/payments'); login_required
+app/blueprints/sales/payments.py,122,add_payment,"bp.route('/add_payment', methods=['POST'])","bp.route('/add_payment', methods=['POST']); login_required"
+app/blueprints/sales/payments.py,166,edit_payment,"bp.route('/edit_bill/Payment/<int:id>', methods=['POST'])","bp.route('/edit_bill/Payment/<int:id>', methods=['POST']); login_required"
+app/blueprints/sales/returns.py,116,material_returns_page,bp.route('/material_returns'),bp.route('/material_returns'); login_required
+app/blueprints/sales/returns.py,221,add_material_return,"bp.route('/add_material_return', methods=['POST'])","bp.route('/add_material_return', methods=['POST']); login_required"
+app/blueprints/sales/returns.py,448,edit_material_return,"bp.route('/edit_material_return/<int:id>', methods=['POST'])","bp.route('/edit_material_return/<int:id>', methods=['POST']); login_required"
+app/blueprints/system/daily_backup.py,30,daily_backup_settings,bp.route('/settings/daily-backup'),bp.route('/settings/daily-backup'); login_required
+app/blueprints/system/daily_backup.py,53,daily_backup_settings_save,"bp.route('/settings/daily-backup/save', methods=['POST'])","bp.route('/settings/daily-backup/save', methods=['POST']); login_required"
+app/blueprints/system/daily_backup.py,114,daily_backup_run_now,"bp.route('/settings/daily-backup/run-now', methods=['POST'])","bp.route('/settings/daily-backup/run-now', methods=['POST']); login_required"
+app/blueprints/system/daily_backup.py,126,daily_backup_test_email,"bp.route('/settings/daily-backup/test-email', methods=['POST'])","bp.route('/settings/daily-backup/test-email', methods=['POST']); login_required"
+app/blueprints/system/daily_backup.py,137,daily_backup_download,bp.route('/settings/daily-backup/download'),bp.route('/settings/daily-backup/download'); login_required
+app/blueprints/system/extra.py,14,recent_errors_feed,bp.route('/debug/recent_errors'),bp.route('/debug/recent_errors'); login_required
+app/blueprints/system/logs.py,139,logs_index,bp.route('/logs'),bp.route('/logs'); bp.route('/logs/'); login_required
+app/blueprints/system/logs.py,139,logs_index,bp.route('/logs/'),bp.route('/logs'); bp.route('/logs/'); login_required
+app/blueprints/system/logs.py,207,logs_page,bp.route('/logs/<tab>'),bp.route('/logs/<tab>'); login_required
+app/blueprints/system/logs.py,346,logs_download,bp.route('/logs/server/download/<path:filename>'),bp.route('/logs/server/download/<path:filename>'); login_required
+app/blueprints/system/logs.py,365,activity_heartbeat,"bp.route('/api/activity/heartbeat', methods=['POST'])","bp.route('/api/activity/heartbeat', methods=['POST']); login_required"
+app/blueprints/system/logs.py,386,activity_state,bp.route('/api/activity/state'),bp.route('/api/activity/state'); login_required
+app/blueprints/system/notifications.py,6,notifications_page,bp.route('/notifications'),bp.route('/notifications'); login_required
+app/blueprints/system/notifications.py,78,notifications_upcoming,bp.route('/notifications/upcoming'),bp.route('/notifications/upcoming'); login_required
+app/blueprints/system/notifications.py,90,notifications_add_email,"bp.route('/notifications/add_email', methods=['POST'])","bp.route('/notifications/add_email', methods=['POST']); login_required"
+app/blueprints/system/notifications.py,107,notifications_toggle_email,"bp.route('/notifications/toggle_email/<int:id>', methods=['POST'])","bp.route('/notifications/toggle_email/<int:id>', methods=['POST']); login_required"
+app/blueprints/system/notifications.py,117,notifications_delete_email,"bp.route('/notifications/delete_email/<int:id>', methods=['POST'])","bp.route('/notifications/delete_email/<int:id>', methods=['POST']); login_required"
+app/blueprints/system/notifications.py,127,notifications_set_reminder,"bp.route('/notifications/set_reminder/<int:bill_id>', methods=['POST'])","bp.route('/notifications/set_reminder/<int:bill_id>', methods=['POST']); login_required"
+app/blueprints/system/notifications.py,155,notifications_log_contact,"bp.route('/notifications/log_contact/<int:bill_id>', methods=['POST'])","bp.route('/notifications/log_contact/<int:bill_id>', methods=['POST']); login_required"
+app/blueprints/system/notifications.py,192,notifications_close_reminder,"bp.route('/notifications/close_reminder/<int:id>', methods=['POST'])","bp.route('/notifications/close_reminder/<int:id>', methods=['POST']); login_required"
+app/blueprints/system/notifications.py,216,notifications_set_severity,"bp.route('/notifications/set_severity/<int:bill_id>', methods=['POST'])","bp.route('/notifications/set_severity/<int:bill_id>', methods=['POST']); login_required"
+app/blueprints/system/notifications.py,236,notifications_bill_detail,bp.route('/notifications/bill/<int:bill_id>'),bp.route('/notifications/bill/<int:bill_id>'); login_required
+app/blueprints/system/notifications.py,335,notifications_mark_paid,"bp.route('/notifications/mark_paid/<int:bill_id>', methods=['POST'])","bp.route('/notifications/mark_paid/<int:bill_id>', methods=['POST']); login_required"
+app/blueprints/system/notifications.py,361,notifications_resolve_due,"bp.route('/notifications/resolve_due/<int:id>', methods=['POST'])","bp.route('/notifications/resolve_due/<int:id>', methods=['POST']); login_required"
+app/blueprints/system/notifications.py,430,notifications_ack_reminder,"bp.route('/notifications/ack_reminder/<int:id>', methods=['POST'])","bp.route('/notifications/ack_reminder/<int:id>', methods=['POST']); login_required"
+app/blueprints/system/settings.py,7,debug_db,bp.route('/debug/db'),bp.route('/debug/db'); login_required
+app/blueprints/system/settings.py,26,settings,bp.route('/settings'),bp.route('/settings'); login_required
+app/blueprints/system/settings.py,73,activity_log_page,bp.route('/settings/activity'),bp.route('/settings/activity'); login_required
+app/blueprints/system/settings.py,92,login_sessions_page,bp.route('/settings/sessions'),bp.route('/settings/sessions'); login_required
+app/blueprints/system/sidebar.py,26,sidebar_settings_page,bp.route('/settings/sidebar'),bp.route('/settings/sidebar'); login_required
+app/blueprints/system/sidebar.py,54,sidebar_settings_save,"bp.route('/settings/sidebar/save', methods=['POST'])","bp.route('/settings/sidebar/save', methods=['POST']); login_required"
+app/blueprints/system/sidebar.py,85,sidebar_settings_reset,"bp.route('/settings/sidebar/reset', methods=['POST'])","bp.route('/settings/sidebar/reset', methods=['POST']); login_required"
+app/blueprints/system/tenants.py,6,tenants_dashboard,bp.route('/tenants'),bp.route('/tenants'); login_required
+app/blueprints/system/tenants.py,55,tenants_create,"bp.route('/tenants/create', methods=['POST'])","bp.route('/tenants/create', methods=['POST']); login_required"
+app/blueprints/system/tenants.py,107,tenants_reset_admin,"bp.route('/tenants/<tenant_id>/reset_admin', methods=['POST'])","bp.route('/tenants/<tenant_id>/reset_admin', methods=['POST']); login_required"
+app/blueprints/system/tenants.py,141,tenants_reset_missing_passwords,"bp.route('/tenants/<tenant_id>/reset_missing_passwords', methods=['POST'])","bp.route('/tenants/<tenant_id>/reset_missing_passwords', methods=['POST']); login_required"
+app/blueprints/system/tenants.py,172,tenants_update_status,"bp.route('/tenants/<tenant_id>/status', methods=['POST'])","bp.route('/tenants/<tenant_id>/status', methods=['POST']); login_required"
+app/blueprints/system/tenants.py,191,tenants_update,"bp.route('/tenants/<tenant_id>/update', methods=['POST'])","bp.route('/tenants/<tenant_id>/update', methods=['POST']); login_required"
+app/blueprints/system/tenants.py,238,tenants_backup_history,bp.route('/tenants/<tenant_id>/backup_history'),bp.route('/tenants/<tenant_id>/backup_history'); login_required
+app/blueprints/system/tenants.py,250,tenants_backup_history_download,bp.route('/tenants/backup_history/download/<int:history_id>'),bp.route('/tenants/backup_history/download/<int:history_id>'); login_required
+app/blueprints/system/tenants.py,271,tenants_backup_history_restore,"bp.route('/tenants/backup_history/restore/<int:history_id>', methods=['POST'])","bp.route('/tenants/backup_history/restore/<int:history_id>', methods=['POST']); login_required"
+app/blueprints/system/tenants.py,314,tenants_delete,"bp.route('/tenants/<tenant_id>/delete', methods=['POST'])","bp.route('/tenants/<tenant_id>/delete', methods=['POST']); login_required"
+app/services/import_jobs.py,107,import_upload_file,app.post('/import_export/upload'),app.post('/import_export/upload'); login_required
+app/services/import_jobs.py,136,import_list_uploads,app.get('/import_export/uploads'),app.get('/import_export/uploads'); login_required
+app/services/import_jobs.py,148,import_get_upload,app.get('/import_export/uploads/<upload_id>'),app.get('/import_export/uploads/<upload_id>'); login_required
+app/services/import_jobs.py,156,import_delete_upload,app.delete('/import_export/uploads/<upload_id>'),app.delete('/import_export/uploads/<upload_id>'); login_required
+app/services/import_jobs.py,171,import_start_job,app.post('/import_export/uploads/<upload_id>/start'),app.post('/import_export/uploads/<upload_id>/start'); login_required
+app/services/import_jobs.py,243,import_job_progress,app.get('/import_export/jobs/<int:job_id>/progress'),app.get('/import_export/jobs/<int:job_id>/progress'); login_required
+app/services/import_jobs.py,270,import_job_history,app.get('/import_export/jobs/<int:job_id>/history'),app.get('/import_export/jobs/<int:job_id>/history'); login_required
+app/services/import_jobs.py,290,import_browse_history,app.get('/import_export/history'),app.get('/import_export/history'); login_required
+app/services/import_jobs.py,313,import_cancel_job,app.post('/import_export/jobs/<int:job_id>/cancel'),app.post('/import_export/jobs/<int:job_id>/cancel'); login_required
+blueprints/accounts/accounts_crud.py,26,manage_accounts,accounts_bp.route('/accounts'),accounts_bp.route('/accounts'); login_required
+blueprints/accounts/accounts_crud.py,61,add_account_category,"accounts_bp.route('/categories/add', methods=['POST'])","accounts_bp.route('/categories/add', methods=['POST']); login_required"
+blueprints/accounts/accounts_crud.py,87,add_account,"accounts_bp.route('/accounts/add', methods=['GET', 'POST'])","accounts_bp.route('/accounts/add', methods=['GET', 'POST']); login_required"
+blueprints/accounts/accounts_crud.py,192,account_ledger,accounts_bp.route('/ledger/<int:account_id>'),accounts_bp.route('/ledger/<int:account_id>'); login_required
+blueprints/accounts/accounts_crud.py,280,account_data,accounts_bp.route('/<int:account_id>/data'),accounts_bp.route('/<int:account_id>/data'); login_required
+blueprints/accounts/accounts_crud.py,318,edit_account,"accounts_bp.route('/<int:account_id>/edit', methods=['GET', 'POST'])","accounts_bp.route('/<int:account_id>/edit', methods=['GET', 'POST']); login_required"
+blueprints/accounts/accounts_crud.py,597,toggle_account,"accounts_bp.route('/<int:account_id>/toggle', methods=['POST'])","accounts_bp.route('/<int:account_id>/toggle', methods=['POST']); login_required"
+blueprints/accounts/accounts_crud.py,624,delete_account,"accounts_bp.route('/<int:account_id>/delete', methods=['POST'])","accounts_bp.route('/<int:account_id>/delete', methods=['POST']); login_required"
+blueprints/accounts/accounts_crud.py,687,reconciliations,accounts_bp.route('/reconciliations'),accounts_bp.route('/reconciliations'); login_required
+blueprints/accounts/accounts_crud.py,723,reconcile_account,"accounts_bp.route('/<int:account_id>/reconcile', methods=['GET', 'POST'])","accounts_bp.route('/<int:account_id>/reconcile', methods=['GET', 'POST']); login_required"
+blueprints/accounts/accounts_crud.py,779,manage_categories,"accounts_bp.route('/categories', methods=['GET', 'POST'])","accounts_bp.route('/categories', methods=['GET', 'POST']); login_required"
+blueprints/accounts/accounts_crud.py,836,edit_account_category_route,"accounts_bp.route('/categories/<int:category_id>/edit', methods=['POST'])","accounts_bp.route('/categories/<int:category_id>/edit', methods=['POST']); login_required"
+blueprints/accounts/accounts_crud.py,871,toggle_account_category_route,"accounts_bp.route('/categories/<int:category_id>/toggle', methods=['POST'])","accounts_bp.route('/categories/<int:category_id>/toggle', methods=['POST']); login_required"
+blueprints/accounts/accounts_crud.py,884,delete_account_category_route,"accounts_bp.route('/categories/<int:category_id>/delete', methods=['POST'])","accounts_bp.route('/categories/<int:category_id>/delete', methods=['POST']); login_required"
+blueprints/accounts/accounts_crud.py,905,api_add_account_category,"accounts_bp.route('/api/categories/add', methods=['POST'])","accounts_bp.route('/api/categories/add', methods=['POST']); login_required"
+blueprints/accounts/dashboard.py,18,dashboard,accounts_bp.route('/'),accounts_bp.route('/'); login_required
+blueprints/accounts/extra.py,24,audit_trail,accounts_bp.route('/audit'),accounts_bp.route('/audit'); login_required
+blueprints/accounts/grn_payments.py,135,grn_payments,"accounts_bp.route('/grn_payments', methods=['GET'])","accounts_bp.route('/grn_payments', methods=['GET']); login_required"
+blueprints/accounts/grn_payments.py,223,grn_payment_save,"accounts_bp.route('/grn_payments/save', methods=['POST'])","accounts_bp.route('/grn_payments/save', methods=['POST']); login_required"
+blueprints/accounts/grn_payments.py,302,grn_payment_void,"accounts_bp.route('/grn_payments/<int:payment_id>/void', methods=['POST'])","accounts_bp.route('/grn_payments/<int:payment_id>/void', methods=['POST']); login_required"
+blueprints/accounts/grn_payments.py,322,grn_obligations_api,accounts_bp.route('/api/grn_obligations/<int:grn_id>'),accounts_bp.route('/api/grn_obligations/<int:grn_id>'); login_required
+blueprints/accounts/grn_payments.py,342,grn_expense_payments_api,accounts_bp.route('/api/grn_expense_payments/<int:grn_id>'),accounts_bp.route('/api/grn_expense_payments/<int:grn_id>'); login_required
+blueprints/accounts/grn_payments.py,376,grn_expenses_pay_from_modal,"accounts_bp.route('/grn_expenses/pay', methods=['POST'])","accounts_bp.route('/grn_expenses/pay', methods=['POST']); login_required"
+blueprints/accounts/grn_payments.py,457,supplier_open_obligations_api,accounts_bp.route('/api/supplier_open_obligations/<int:supplier_id>'),accounts_bp.route('/api/supplier_open_obligations/<int:supplier_id>'); login_required
+blueprints/accounts/grn_payments.py,468,purchase_payables,accounts_bp.route('/purchase_payables'),accounts_bp.route('/purchase_payables'); login_required
+blueprints/accounts/grn_payments.py,514,pay_grn,"accounts_bp.route('/pay_grn', methods=['GET'])","accounts_bp.route('/pay_grn', methods=['GET']); login_required"
+blueprints/accounts/grn_payments.py,562,pay_grn_save,"accounts_bp.route('/pay_grn/save', methods=['POST'])","accounts_bp.route('/pay_grn/save', methods=['POST']); login_required"
+blueprints/accounts/grn_payments.py,622,pay_grn_api,accounts_bp.route('/api/pay_grn/<int:grn_id>'),accounts_bp.route('/api/pay_grn/<int:grn_id>'); login_required
+blueprints/accounts/kpis.py,6,api_client_payments_today,accounts_bp.route('/api/kpi/client_payments'),accounts_bp.route('/api/kpi/client_payments'); login_required
+blueprints/accounts/kpis.py,30,api_supplier_payments_today,accounts_bp.route('/api/kpi/supplier_payments'),accounts_bp.route('/api/kpi/supplier_payments'); login_required
+blueprints/accounts/kpis.py,104,api_expenditures_today,accounts_bp.route('/api/kpi/expenditures'),accounts_bp.route('/api/kpi/expenditures'); login_required
+blueprints/accounts/kpis.py,162,api_receipts_today,accounts_bp.route('/api/kpi/receipts'),accounts_bp.route('/api/kpi/receipts'); login_required
+blueprints/accounts/kpis.py,226,api_company_money,accounts_bp.route('/api/kpi/company_money'),accounts_bp.route('/api/kpi/company_money'); login_required
+blueprints/accounts/kpis.py,240,kpi_client_payments,accounts_bp.route('/kpi/client_payments'),accounts_bp.route('/kpi/client_payments'); login_required
+blueprints/accounts/kpis.py,322,kpi_supplier_payments,accounts_bp.route('/kpi/supplier_payments'),accounts_bp.route('/kpi/supplier_payments'); login_required
+blueprints/accounts/kpis.py,421,kpi_expenditures,accounts_bp.route('/kpi/expenditures'),accounts_bp.route('/kpi/expenditures'); login_required
+blueprints/accounts/kpis.py,520,kpi_receipts,accounts_bp.route('/kpi/receipts'),accounts_bp.route('/kpi/receipts'); login_required
+blueprints/accounts/kpis.py,609,kpi_company_money,accounts_bp.route('/kpi/company_money'),accounts_bp.route('/kpi/company_money'); login_required
+blueprints/accounts/kpis.py,631,kpi_cash_money,accounts_bp.route('/kpi/cash_money'),accounts_bp.route('/kpi/cash_money'); login_required
+blueprints/accounts/kpis.py,659,kpi_cash_accounts,accounts_bp.route('/kpi/cash_accounts'),accounts_bp.route('/kpi/cash_accounts'); login_required
+blueprints/accounts/kpis.py,681,kpi_bank_accounts,accounts_bp.route('/kpi/bank_accounts'),accounts_bp.route('/kpi/bank_accounts'); login_required
+blueprints/accounts/loans.py,45,loan_register,accounts_bp.route('/loans'),accounts_bp.route('/loans'); login_required
+blueprints/accounts/loans.py,111,add_loan_party,"accounts_bp.route('/loans/parties/add', methods=['POST'])","accounts_bp.route('/loans/parties/add', methods=['POST']); login_required"
+blueprints/accounts/loans.py,147,edit_loan_party,"accounts_bp.route('/loans/parties/<int:party_id>/edit', methods=['POST'])","accounts_bp.route('/loans/parties/<int:party_id>/edit', methods=['POST']); login_required"
+blueprints/accounts/loans.py,186,toggle_loan_party_route,"accounts_bp.route('/loans/parties/<int:party_id>/toggle', methods=['POST'])","accounts_bp.route('/loans/parties/<int:party_id>/toggle', methods=['POST']); login_required"
+blueprints/accounts/loans.py,206,delete_loan_party_route,"accounts_bp.route('/loans/parties/<int:party_id>/delete', methods=['POST'])","accounts_bp.route('/loans/parties/<int:party_id>/delete', methods=['POST']); login_required"
+blueprints/accounts/loans.py,227,add_loan_movement,"accounts_bp.route('/loans/movements/add', methods=['POST'])","accounts_bp.route('/loans/movements/add', methods=['POST']); login_required"
+blueprints/accounts/loans.py,257,edit_loan_movement,"accounts_bp.route('/loans/movements/<int:movement_id>/edit', methods=['POST'])","accounts_bp.route('/loans/movements/<int:movement_id>/edit', methods=['POST']); login_required"
+blueprints/accounts/loans.py,299,delete_loan_movement,"accounts_bp.route('/loans/movements/<int:movement_id>/delete', methods=['POST'])","accounts_bp.route('/loans/movements/<int:movement_id>/delete', methods=['POST']); login_required"
+blueprints/accounts/payments.py,64,client_payments,accounts_bp.route('/payments/clients'),accounts_bp.route('/payments/clients'); login_required
+blueprints/accounts/payments.py,162,supplier_payments,accounts_bp.route('/payments/suppliers'),accounts_bp.route('/payments/suppliers'); login_required
+blueprints/accounts/payments.py,249,client_payment_void,"accounts_bp.route('/payments/clients/void/<int:id>', methods=['POST'])","accounts_bp.route('/payments/clients/void/<int:id>', methods=['POST']); login_required"
+blueprints/accounts/payments.py,276,expenditures,accounts_bp.route('/expenditures'),accounts_bp.route('/expenditures'); login_required
+blueprints/accounts/payments.py,476,receipts,accounts_bp.route('/receipts'),accounts_bp.route('/receipts'); login_required
+blueprints/accounts/payments.py,514,client_payment_save,"accounts_bp.route('/payments/clients/save', methods=['POST'])","accounts_bp.route('/payments/clients/save', methods=['POST']); login_required"
+blueprints/accounts/payments.py,562,client_payment_data,accounts_bp.route('/payments/clients/<int:id>/data'),accounts_bp.route('/payments/clients/<int:id>/data'); login_required
+blueprints/accounts/payments.py,605,supplier_payment_save,"accounts_bp.route('/payments/suppliers/save', methods=['POST'])","accounts_bp.route('/payments/suppliers/save', methods=['POST']); login_required"
+blueprints/accounts/payments.py,675,supplier_payment_data,accounts_bp.route('/payments/suppliers/<int:id>/data'),accounts_bp.route('/payments/suppliers/<int:id>/data'); login_required
+blueprints/accounts/payments.py,708,supplier_payment_delete,"accounts_bp.route('/payments/suppliers/<int:id>/delete', methods=['POST'])","accounts_bp.route('/payments/suppliers/<int:id>/delete', methods=['POST']); login_required"
+blueprints/accounts/register.py,80,all_entries_register,accounts_bp.route('/register'),accounts_bp.route('/register'); login_required
+blueprints/accounts/register.py,114,all_entries_register_csv,accounts_bp.route('/register/export.csv'),accounts_bp.route('/register/export.csv'); login_required
+blueprints/accounts/transactions.py,27,transfers,accounts_bp.route('/transfers'),accounts_bp.route('/transfers'); login_required
+blueprints/accounts/transactions.py,55,void_transaction,"accounts_bp.route('/transactions/<int:tx_id>/void', methods=['POST'])","accounts_bp.route('/transactions/<int:tx_id>/void', methods=['POST']); login_required"
+blueprints/accounts/transactions.py,62,delete_account_transaction,"accounts_bp.route('/transactions/<int:tx_id>/delete', methods=['POST'])","accounts_bp.route('/transactions/<int:tx_id>/delete', methods=['POST']); login_required"
+blueprints/accounts/transactions.py,146,edit_account_transaction,"accounts_bp.route('/transactions/<int:tx_id>/edit', methods=['POST'])","accounts_bp.route('/transactions/<int:tx_id>/edit', methods=['POST']); login_required"
+blueprints/accounts/transactions.py,246,add_transaction,"accounts_bp.route('/transactions/new', methods=['POST'])","accounts_bp.route('/transactions/new', methods=['POST']); login_required"
+blueprints/accounts/transactions.py,598,add_transfer,"accounts_bp.route('/transfers/add', methods=['GET', 'POST'])","accounts_bp.route('/transfers/add', methods=['GET', 'POST']); login_required"
+blueprints/admin.py,45,dashboard,admin_bp.route('/'),admin_bp.route('/'); login_required
+blueprints/admin.py,63,modules_list,admin_bp.route('/modules'),admin_bp.route('/modules'); login_required
+blueprints/admin.py,81,api_get_modules,admin_bp.route('/api/modules'),admin_bp.route('/api/modules'); login_required
+blueprints/admin.py,104,api_health_check,admin_bp.route('/api/health'),admin_bp.route('/api/health'); login_required
+blueprints/client_followup/api.py,97,api_tabs_list,"client_followup_bp.route('/api/tabs', methods=['GET'])","client_followup_bp.route('/api/tabs', methods=['GET']); login_required"
+blueprints/client_followup/api.py,112,api_tabs_create,"client_followup_bp.route('/api/tabs', methods=['POST'])","client_followup_bp.route('/api/tabs', methods=['POST']); login_required"
+blueprints/client_followup/api.py,163,api_tabs_update,"client_followup_bp.route('/api/tabs/<int:tab_id>/update', methods=['POST'])","client_followup_bp.route('/api/tabs/<int:tab_id>/update', methods=['POST']); login_required"
+blueprints/client_followup/api.py,219,api_tabs_delete,"client_followup_bp.route('/api/tabs/<int:tab_id>/delete', methods=['POST'])","client_followup_bp.route('/api/tabs/<int:tab_id>/delete', methods=['POST']); login_required"
+blueprints/client_followup/api.py,266,api_board,client_followup_bp.route('/api/board'),client_followup_bp.route('/api/board'); login_required
+blueprints/client_followup/api.py,353,api_alarm_state,client_followup_bp.route('/api/alarm_state'),client_followup_bp.route('/api/alarm_state'); login_required
+blueprints/client_followup/api.py,402,api_clients_search,client_followup_bp.route('/api/clients/search'),client_followup_bp.route('/api/clients/search'); login_required
+blueprints/client_followup/api.py,415,api_create,"client_followup_bp.route('/api/notes', methods=['POST'])","client_followup_bp.route('/api/notes', methods=['POST']); login_required"
+blueprints/client_followup/api.py,473,api_snooze,"client_followup_bp.route('/api/notes/<int:note_id>/snooze', methods=['POST'])","client_followup_bp.route('/api/notes/<int:note_id>/snooze', methods=['POST']); login_required"
+blueprints/client_followup/api.py,506,api_done,"client_followup_bp.route('/api/notes/<int:note_id>/done', methods=['POST'])","client_followup_bp.route('/api/notes/<int:note_id>/done', methods=['POST']); login_required"
+blueprints/client_followup/api.py,529,api_reopen,"client_followup_bp.route('/api/notes/<int:note_id>/reopen', methods=['POST'])","client_followup_bp.route('/api/notes/<int:note_id>/reopen', methods=['POST']); login_required"
+blueprints/client_followup/api.py,555,api_delete,"client_followup_bp.route('/api/notes/<int:note_id>/delete', methods=['POST'])","client_followup_bp.route('/api/notes/<int:note_id>/delete', methods=['POST']); login_required"
+blueprints/client_followup/api.py,573,api_missed,"client_followup_bp.route('/api/notes/<int:note_id>/missed', methods=['POST'])","client_followup_bp.route('/api/notes/<int:note_id>/missed', methods=['POST']); login_required"
+blueprints/client_followup/views.py,12,board,"client_followup_bp.route('/', strict_slashes=False)","client_followup_bp.route('/', strict_slashes=False); login_required"
+blueprints/data_lab.py,67,upload,"bp.route('/', methods=['GET', 'POST'])","bp.route('/', methods=['GET', 'POST']); login_required"
+blueprints/data_lab.py,219,view_basket,bp.route('/basket'),bp.route('/basket'); login_required
+blueprints/data_lab.py,230,correct_bill,"bp.route('/correct_bill', methods=['POST'])","bp.route('/correct_bill', methods=['POST']); login_required"
+blueprints/data_lab.py,249,legacy_import,"bp.route('/legacy_import', methods=['POST'])","bp.route('/legacy_import', methods=['POST']); login_required"
+blueprints/import_export/_pages_email_file.py,6,email_file,"import_export_bp.route('/email_file', methods=['POST'])","import_export_bp.route('/email_file', methods=['POST']); login_required"
+blueprints/import_export/_pages_execute_import.py,6,execute_import,"import_export_bp.route('/execute_import', methods=['POST'])","import_export_bp.route('/execute_import', methods=['POST']); login_required"
+blueprints/import_export/_pages_export_data.py,10,export_data,"import_export_bp.route('/export', methods=['GET'])","import_export_bp.route('/export', methods=['GET']); login_required"
+blueprints/import_export/_pages_full_db.py,160,full_db_import_status,"import_export_bp.route('/full_db_import_status', methods=['GET'])","import_export_bp.route('/full_db_import_status', methods=['GET']); login_required"
+blueprints/import_export/_pages_full_db.py,202,full_db_export,"import_export_bp.route('/full_db_export', methods=['GET'])","import_export_bp.route('/full_db_export', methods=['GET']); login_required"
+blueprints/import_export/_pages_full_db.py,254,full_db_import,"import_export_bp.route('/full_db_import', methods=['POST'])","import_export_bp.route('/full_db_import', methods=['POST']); login_required"
+blueprints/import_export/_pages_full_db.py,573,full_db_import_report,"import_export_bp.route('/full_db_import_report/<report_name>', methods=['GET'])","import_export_bp.route('/full_db_import_report/<report_name>', methods=['GET']); login_required"
+blueprints/import_export/_pages_full_raw_export.py,6,full_raw_export,import_export_bp.route('/full_raw_export'),import_export_bp.route('/full_raw_export'); login_required
+blueprints/import_export/_pages_full_raw_import.py,6,full_raw_import,"import_export_bp.route('/full_raw_import', methods=['POST'])","import_export_bp.route('/full_raw_import', methods=['POST']); login_required"
+blueprints/import_export/_pages_full_raw_import_history.py,6,full_raw_import_history,"import_export_bp.route('/full_raw_import_history', methods=['GET', 'POST'])","import_export_bp.route('/full_raw_import_history', methods=['GET', 'POST']); login_required"
+blueprints/import_export/_pages_get_template.py,6,get_template,import_export_bp.route('/template/<dataset>'),import_export_bp.route('/template/<dataset>'); login_required
+blueprints/import_export/_pages_import_export_page.py,6,import_export_page,import_export_bp.route('/'),import_export_bp.route('/'); login_required
+blueprints/import_export/_pages_preview_import.py,6,preview_import,"import_export_bp.route('/preview', methods=['POST'])","import_export_bp.route('/preview', methods=['POST']); login_required"
+blueprints/import_export/_pages_tenant_db_export.py,6,tenant_db_export,import_export_bp.route('/tenant_db_export'),import_export_bp.route('/tenant_db_export'); login_required
+blueprints/import_export/_pages_transfer_import.py,79,transfer_import,"import_export_bp.route('/transfer/import', methods=['POST'])","import_export_bp.route('/transfer/import', methods=['POST']); login_required"
+blueprints/import_export/hash_io.py,296,export_excel_all,import_export_bp.route('/export_excel_all'),import_export_bp.route('/export_excel_all'); login_required
+blueprints/import_export/misc_helpers.py,167,transfer_export,"import_export_bp.route('/transfer/export', methods=['POST'])","import_export_bp.route('/transfer/export', methods=['POST']); login_required"
+blueprints/import_export/misc_helpers.py,224,export_master,import_export_bp.route('/master/export'),import_export_bp.route('/master/export'); login_required
+blueprints/import_export/misc_helpers.py,284,master_import_start,"import_export_bp.route('/master/import/start', methods=['POST'])","import_export_bp.route('/master/import/start', methods=['POST']); login_required"
+blueprints/import_export/misc_helpers.py,337,import_master,"import_export_bp.route('/master/import', methods=['POST'])","import_export_bp.route('/master/import', methods=['POST']); login_required"
+blueprints/import_export/progress.py,20,full_raw_import_history_export,import_export_bp.route('/full_raw_import_history_export'),import_export_bp.route('/full_raw_import_history_export'); login_required
+blueprints/import_export/progress.py,58,master_import_status,"import_export_bp.route('/master/import/status/<job_id>', methods=['GET'])","import_export_bp.route('/master/import/status/<job_id>', methods=['GET']); login_required"
+blueprints/import_export/scope.py,99,tenant_db_restore,"import_export_bp.route('/tenant_db_restore', methods=['POST'])","import_export_bp.route('/tenant_db_restore', methods=['POST']); login_required"
+blueprints/import_export/triage.py,81,full_raw_import_report,import_export_bp.route('/full_raw_import_report/<report_name>'),import_export_bp.route('/full_raw_import_report/<report_name>'); login_required
+blueprints/inventory/cement_conversion.py,85,cement_conversion,inventory_bp.route('/cement_conversion'),inventory_bp.route('/cement_conversion'); login_required
+blueprints/inventory/cement_conversion.py,119,cement_conversion_export,inventory_bp.route('/cement_conversion/export'),inventory_bp.route('/cement_conversion/export'); login_required
+blueprints/inventory/cement_conversion.py,163,cement_conversion_linked_open,inventory_bp.route('/cement_conversion/linked_open'),inventory_bp.route('/cement_conversion/linked_open'); login_required
+blueprints/inventory/cement_conversion.py,180,cement_conversion_preview,inventory_bp.route('/cement_conversion/preview'),inventory_bp.route('/cement_conversion/preview'); login_required
+blueprints/inventory/cement_conversion.py,220,cement_conversion_save,"inventory_bp.route('/cement_conversion/save', methods=['POST'])","inventory_bp.route('/cement_conversion/save', methods=['POST']); login_required"
+blueprints/inventory/cement_conversion.py,302,cement_conversion_detail,inventory_bp.route('/cement_conversion/<int:conversion_id>'),inventory_bp.route('/cement_conversion/<int:conversion_id>'); login_required
+blueprints/inventory/cement_conversion.py,314,cement_conversion_reverse,"inventory_bp.route('/cement_conversion/<int:conversion_id>/reverse', methods=['POST'])","inventory_bp.route('/cement_conversion/<int:conversion_id>/reverse', methods=['POST']); login_required"
+blueprints/inventory/daily.py,6,daily_transactions,inventory_bp.route('/daily_transactions'),inventory_bp.route('/daily_transactions'); login_required
+blueprints/inventory/daily.py,335,inventory_log,inventory_bp.route('/inventory_log'),inventory_bp.route('/inventory_log'); login_required
+blueprints/inventory/lost_ledger.py,135,lost_ledger,inventory_bp.route('/lost_ledger'),inventory_bp.route('/lost_ledger'); login_required
+blueprints/inventory/lost_ledger.py,310,lost_ledger_material_info,inventory_bp.route('/lost_ledger/material_info'),inventory_bp.route('/lost_ledger/material_info'); login_required
+blueprints/inventory/lost_ledger.py,354,lost_ledger_add,"inventory_bp.route('/lost_ledger/add', methods=['POST'])","inventory_bp.route('/lost_ledger/add', methods=['POST']); login_required"
+blueprints/inventory/lost_ledger.py,439,lost_ledger_edit,"inventory_bp.route('/lost_ledger/edit/<int:adj_id>', methods=['POST'])","inventory_bp.route('/lost_ledger/edit/<int:adj_id>', methods=['POST']); login_required"
+blueprints/inventory/lost_ledger.py,514,lost_ledger_delete,"inventory_bp.route('/lost_ledger/delete/<int:adj_id>', methods=['POST'])","inventory_bp.route('/lost_ledger/delete/<int:adj_id>', methods=['POST']); login_required"
+blueprints/inventory/lost_ledger.py,555,lost_ledger_export,inventory_bp.route('/lost_ledger/export'),inventory_bp.route('/lost_ledger/export'); login_required
+blueprints/inventory/stock.py,12,stock_summary,inventory_bp.route('/stock_summary'),inventory_bp.route('/stock_summary'); login_required
+blueprints/inventory/stock.py,239,stock_summary_save_physical,"inventory_bp.route('/stock_summary/save_physical', methods=['POST'])","inventory_bp.route('/stock_summary/save_physical', methods=['POST']); login_required"
+blueprints/module_template.py,60,dashboard,"template_bp.route('/', methods=['GET'])","template_bp.route('/', methods=['GET']); login_required"
+blueprints/module_template.py,68,view_item,"template_bp.route('/view/<int:item_id>', methods=['GET'])","template_bp.route('/view/<int:item_id>', methods=['GET']); login_required"
+blueprints/module_template.py,80,create_item,"template_bp.route('/create', methods=['GET', 'POST'])","template_bp.route('/create', methods=['GET', 'POST']); login_required"
+blueprints/module_template.py,95,edit_item,"template_bp.route('/edit/<int:item_id>', methods=['GET', 'POST'])","template_bp.route('/edit/<int:item_id>', methods=['GET', 'POST']); login_required"
+blueprints/module_template.py,112,delete_item,"template_bp.route('/delete/<int:item_id>', methods=['POST'])","template_bp.route('/delete/<int:item_id>', methods=['POST']); login_required"
+blueprints/module_template.py,127,api_get_data,"template_bp.route('/api/data', methods=['GET'])","template_bp.route('/api/data', methods=['GET']); login_required"
+blueprints/module_template.py,136,api_search,"template_bp.route('/api/search', methods=['GET'])","template_bp.route('/api/search', methods=['GET']); login_required"
+blueprints/module_template.py,149,export_data,"template_bp.route('/export', methods=['GET'])","template_bp.route('/export', methods=['GET']); login_required"
+blueprints/module_template.py,160,import_data,"template_bp.route('/import', methods=['GET', 'POST'])","template_bp.route('/import', methods=['GET', 'POST']); login_required"
+blueprints/payment_promises.py,56,board,"payment_promises_bp.route('/', strict_slashes=False)","payment_promises_bp.route('/', strict_slashes=False); login_required"
+blueprints/payment_promises.py,62,api_board,payment_promises_bp.route('/api/board'),payment_promises_bp.route('/api/board'); login_required
+blueprints/payment_promises.py,109,parties_search,payment_promises_bp.route('/api/parties/search'),payment_promises_bp.route('/api/parties/search'); login_required
+blueprints/payment_promises.py,183,alarm_state,payment_promises_bp.route('/api/alarm_state'),payment_promises_bp.route('/api/alarm_state'); login_required
+blueprints/payment_promises.py,192,create,"payment_promises_bp.route('/api/promises', methods=['POST'])","payment_promises_bp.route('/api/promises', methods=['POST']); login_required"
+blueprints/payment_promises.py,218,complete,"payment_promises_bp.route('/api/promises/<int:id>/complete', methods=['POST'])","payment_promises_bp.route('/api/promises/<int:id>/complete', methods=['POST']); login_required"
+blueprints/payment_promises.py,232,reset,"payment_promises_bp.route('/api/promises/<int:id>/reset', methods=['POST'])","payment_promises_bp.route('/api/promises/<int:id>/reset', methods=['POST']); login_required"
+blueprints/payment_promises.py,256,delete,"payment_promises_bp.route('/api/promises/<int:id>/delete', methods=['POST'])","payment_promises_bp.route('/api/promises/<int:id>/delete', methods=['POST']); login_required"
+blueprints/tasker/api.py,78,api_board,tasker_bp.route('/api/board'),tasker_bp.route('/api/board'); login_required
+blueprints/tasker/api.py,203,api_task_open_sale,"tasker_bp.route('/api/tasks/<int:task_id>/open_sale', methods=['POST'])","tasker_bp.route('/api/tasks/<int:task_id>/open_sale', methods=['POST']); login_required"
+blueprints/tasker/api.py,249,api_alarm_state,tasker_bp.route('/api/alarm_state'),tasker_bp.route('/api/alarm_state'); login_required
+blueprints/tasker/api.py,287,api_task_detail,tasker_bp.route('/api/tasks/<int:task_id>'),tasker_bp.route('/api/tasks/<int:task_id>'); login_required
+blueprints/tasker/api.py,300,api_clients_search,tasker_bp.route('/api/clients/search'),tasker_bp.route('/api/clients/search'); login_required
+blueprints/tasker/api.py,306,api_materials_search,tasker_bp.route('/api/materials/search'),tasker_bp.route('/api/materials/search'); login_required
+blueprints/tasker/api.py,326,api_create_task,"tasker_bp.route('/api/tasks', methods=['POST'])","tasker_bp.route('/api/tasks', methods=['POST']); login_required"
+blueprints/tasker/api.py,414,api_task_action,"tasker_bp.route('/api/tasks/<int:task_id>/action', methods=['POST'])","tasker_bp.route('/api/tasks/<int:task_id>/action', methods=['POST']); login_required"
+blueprints/tasker/api.py,483,api_task_reset_deadline,"tasker_bp.route('/api/tasks/<int:task_id>/reset_deadline', methods=['POST'])","tasker_bp.route('/api/tasks/<int:task_id>/reset_deadline', methods=['POST']); login_required"
+blueprints/tasker/api.py,549,api_get_settings,"tasker_bp.route('/api/settings', methods=['GET'])","tasker_bp.route('/api/settings', methods=['GET']); login_required"
+blueprints/tasker/api.py,569,api_save_settings,"tasker_bp.route('/api/settings', methods=['POST'])","tasker_bp.route('/api/settings', methods=['POST']); login_required"
+blueprints/tasker/api.py,601,api_task_delete,"tasker_bp.route('/api/tasks/<int:task_id>/delete', methods=['POST'])","tasker_bp.route('/api/tasks/<int:task_id>/delete', methods=['POST']); login_required"
+blueprints/tasker/api.py,623,api_tasks_bulk_delete,"tasker_bp.route('/api/tasks/bulk_delete', methods=['POST'])","tasker_bp.route('/api/tasks/bulk_delete', methods=['POST']); login_required"
+blueprints/tasker/api.py,665,api_cleanup,"tasker_bp.route('/api/cleanup', methods=['POST'])","tasker_bp.route('/api/cleanup', methods=['POST']); login_required"
+blueprints/tasker/views.py,12,board,"tasker_bp.route('/', strict_slashes=False)","tasker_bp.route('/', strict_slashes=False); login_required"

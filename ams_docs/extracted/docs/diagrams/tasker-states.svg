@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="Tasker workflow stays separate from Sales">
+<rect width="100%" height="100%" fill="white"/>
+<rect x="0" y="0" width="1600" height="13" rx="0" fill="#087e8b" stroke="#087e8b" stroke-width="2"/>
+<text x="65" y="98" fill="#142a46" font-family="DejaVu Sans,sans-serif" font-size="46" font-weight="700" text-anchor="start">Tasker workflow stays separate from Sales</text>
+<text x="65" y="143" fill="#53677e" font-family="DejaVu Sans,sans-serif" font-size="25" font-weight="400" text-anchor="start">Stage completion and opening a sale are tracking actions, not posted inventory or money.</text>
+<text x="65" y="872" fill="#53677e" font-family="DejaVu Sans,sans-serif" font-size="20" font-weight="400" text-anchor="start">AMS v6  /  source-grounded design baseline  /  08 DEC 2026  /  INTERNAL</text>
+<rect x="55" y="270" width="275" height="155" rx="18" fill="#edf3f8" stroke="#ccdae6" stroke-width="2"/>
+<rect x="55" y="270" width="7" height="155" rx="3" fill="#2563b6" stroke="#2563b6" stroke-width="2"/>
+<text x="78" y="319" fill="#2563b6" font-family="DejaVu Sans,sans-serif" font-size="28" font-weight="700" text-anchor="start">NEW</text>
+<text x="78" y="358" fill="#142a46" font-family="DejaVu Sans,sans-serif" font-size="23" font-weight="400" text-anchor="start">Created by admin</text>
+<polyline points="330,347 360,347" fill="none" stroke="#53677e" stroke-width="4"/>
+<polygon points="360,347 346,338 346,356" fill="#53677e"/>
+<rect x="360" y="270" width="275" height="155" rx="18" fill="#edf3f8" stroke="#ccdae6" stroke-width="2"/>
+<rect x="360" y="270" width="7" height="155" rx="3" fill="#2563b6" stroke="#2563b6" stroke-width="2"/>
+<text x="383" y="319" fill="#2563b6" font-family="DejaVu Sans,sans-serif" font-size="28" font-weight="700" text-anchor="start">NOTED</text>
+<text x="383" y="354" fill="#142a46" font-family="DejaVu Sans,sans-serif" font-size="19" font-weight="400" text-anchor="start">Request acknowledged</text>
+<polyline points="635,347 665,347" fill="none" stroke="#53677e" stroke-width="4"/>
+<polygon points="665,347 651,338 651,356" fill="#53677e"/>
+<rect x="665" y="270" width="275" height="155" rx="18" fill="#edf3f8" stroke="#ccdae6" stroke-width="2"/>
+<rect x="665" y="270" width="7" height="155" rx="3" fill="#2563b6" stroke="#2563b6" stroke-width="2"/>
+<text x="688" y="319" fill="#2563b6" font-family="DejaVu Sans,sans-serif" font-size="28" font-weight="700" text-anchor="start">LOADED</text>
+<text x="688" y="358" fill="#142a46" font-family="DejaVu Sans,sans-serif" font-size="23" font-weight="400" text-anchor="start">Goods prepared</text>
+<polyline points="940,347 970,347" fill="none" stroke="#53677e" stroke-width="4"/>
+<polygon points="970,347 956,338 956,356" fill="#53677e"/>
+<rect x="970" y="270" width="275" height="155" rx="18" fill="#edf3f8" stroke="#ccdae6" stroke-width="2"/>
+<rect x="970" y="270" width="7" height="155" rx="3" fill="#2563b6" stroke="#2563b6" stroke-width="2"/>
+<text x="993" y="319" fill="#2563b6" font-family="DejaVu Sans,sans-serif" font-size="28" font-weight="700" text-anchor="start">DISPATCHED</text>
+<text x="993" y="358" fill="#142a46" font-family="DejaVu Sans,sans-serif" font-size="23" font-weight="400" text-anchor="start">Delivery underway</text>
+<polyline points="1245,347 1275,347" fill="none" stroke="#53677e" stroke-width="4"/>
+<polygon points="1275,347 1261,338 1261,356" fill="#53677e"/>
+<rect x="1275" y="270" width="275" height="155" rx="18" fill="#edf3f8" stroke="#ccdae6" stroke-width="2"/>
+<rect x="1275" y="270" width="7" height="155" rx="3" fill="#087e8b" stroke="#087e8b" stroke-width="2"/>
+<text x="1298" y="319" fill="#087e8b" font-family="DejaVu Sans,sans-serif" font-size="28" font-weight="700" text-anchor="start">DELIVERED</text>
+<text x="1298" y="354" fill="#142a46" font-family="DejaVu Sans,sans-serif" font-size="19" font-weight="400" text-anchor="start">Operational completion</text>
+<rect x="90" y="570" width="615" height="160" rx="18" fill="#edf3f8" stroke="#ccdae6" stroke-width="2"/>
+<rect x="90" y="570" width="7" height="160" rx="3" fill="#a96c13" stroke="#a96c13" stroke-width="2"/>
+<text x="113" y="619" fill="#a96c13" font-family="DejaVu Sans,sans-serif" font-size="28" font-weight="700" text-anchor="start">Administrative lifecycle</text>
+<text x="113" y="658" fill="#142a46" font-family="DejaVu Sans,sans-serif" font-size="23" font-weight="400" text-anchor="start">Cancel / reopen to saved previous stage</text>
+<text x="113" y="692" fill="#142a46" font-family="DejaVu Sans,sans-serif" font-size="23" font-weight="400" text-anchor="start">Deadline resets / cleanup / deletion evidence</text>
+<rect x="855" y="570" width="650" height="160" rx="18" fill="#edf3f8" stroke="#ccdae6" stroke-width="2"/>
+<rect x="855" y="570" width="7" height="160" rx="3" fill="#087e8b" stroke="#087e8b" stroke-width="2"/>
+<text x="878" y="619" fill="#087e8b" font-family="DejaVu Sans,sans-serif" font-size="28" font-weight="700" text-anchor="start">Delivered + Sales permission</text>
+<text x="878" y="658" fill="#142a46" font-family="DejaVu Sans,sans-serif" font-size="23" font-weight="400" text-anchor="start">Open in Sale -&gt; prefilled existing sale screen</text>
+<text x="878" y="692" fill="#142a46" font-family="DejaVu Sans,sans-serif" font-size="23" font-weight="400" text-anchor="start">Only actual Sale Save posts trading effects</text>
+<polyline points="1410,425 1410,570" fill="none" stroke="#087e8b" stroke-width="4"/>
+<polygon points="1410,570 1401,556 1419,556" fill="#087e8b"/>
+<text x="100" y="495" fill="#53677e" font-family="DejaVu Sans,sans-serif" font-size="25" font-weight="400" text-anchor="start">Forward stages: signed-in user, valid next transition only. Two manual deadlines drive alarms.</text>
+</svg>

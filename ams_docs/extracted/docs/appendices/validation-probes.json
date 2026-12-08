@@ -1,0 +1,43 @@
+[
+  {
+    "id": "VAL-BOOT",
+    "scope": "Disposable non-TESTING factory and selected empty-state pages only",
+    "integrity_check": "ok",
+    "initial_journal_mode": "wal",
+    "migration_history_rows": 18,
+    "login_get": 200,
+    "csrf_missing_token": 400,
+    "login_with_csrf": 302,
+    "page_statuses": {
+      "/": 200,
+      "/settings": 200,
+      "/accounts/": 200,
+      "/inventory/stock_summary": 200,
+      "/direct_sales": 200,
+      "/bookings": 200,
+      "/grn": 200,
+      "/system_report": 200,
+      "/root/recovery": 404,
+      "/tenants": 404
+    },
+    "bootstrap_error": false
+  },
+  {
+    "id": "VAL-JOURNAL",
+    "scope": "Reuse existing disposable WAL database with SQLITE_JOURNAL_MODE=DELETE",
+    "configured_mode": "DELETE",
+    "actual_mode": "wal",
+    "matches": false
+  },
+  {
+    "id": "VAL-FOLLOWUP",
+    "scope": "Pure predicate only, not user provisioning",
+    "allowlisted_non_admin_role_is_allowed": true
+  },
+  {
+    "id": "VAL-MAINTENANCE-CLI",
+    "command": "python tools/maintenance.py --help",
+    "returncode": 1,
+    "last_error_line": "NameError: name 'os' is not defined"
+  }
+]

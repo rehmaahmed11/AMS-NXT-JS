@@ -1,0 +1,28 @@
+[
+  {
+    "path": "amsv6.zip",
+    "member_count": 728,
+    "total_uncompressed_bytes": 23028652,
+    "suffix_counts": {
+      ".md": 32,
+      ".py": 364,
+      ".txt": 24,
+      ".ini": 1,
+      ".json": 11,
+      "[no extension]": 2,
+      ".csv": 21,
+      ".html": 148,
+      ".sh": 2,
+      ".patch": 1,
+      ".log": 13,
+      ".sql": 17,
+      ".js": 18,
+      ".ttf": 8,
+      ".css": 7,
+      ".woff": 1,
+      ".woff2": 1
+    },
+    "database_member_count": 0,
+    "review": "central-directory metadata only; not extracted or treated as active source"
+  }
+]

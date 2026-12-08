@@ -1,0 +1,40 @@
+{
+  "scan_date_utc": "2026-12-08",
+  "baseline_commit": "812919194a1c8a521750973399089c5742cf2076",
+  "branch": "arena/2d46d9bb-amsv6",
+  "scope": "Tracked application baseline, excluding docs/ and documentation tooling; installed dependencies and .git excluded",
+  "counts": {
+    "tracked_files": 748,
+    "total_bytes": 47369545,
+    "text_files": 721,
+    "text_lines": 217402,
+    "python_files_attempted": 403,
+    "python_files": 401,
+    "python_lines": 118290,
+    "html_files": 154,
+    "runtime_python_files": 303,
+    "runtime_python_lines": 99354,
+    "test_files": 23
+  },
+  "unique_environment_variables": 78,
+  "test_functions": 240,
+  "static_route_declarations": 425,
+  "ast_parse_errors": [
+    {
+      "path": "_EXTRA_2026-11-18/audit/r2/tools/s7_recon.py",
+      "line": 204,
+      "message": "f-string expression part cannot include a backslash"
+    },
+    {
+      "path": "_EXTRA_2026-11-18/audit/r3/tools/s7_recon.py",
+      "line": 204,
+      "message": "f-string expression part cannot include a backslash"
+    }
+  ],
+  "limitations": [
+    "Static indexing is not proof of semantic correctness or vulnerability absence.",
+    "Archived ZIP members are metadata-only, not individually reviewed source.",
+    "Historical database contents are not reproduced; counts and integrity checks only.",
+    "No production, browser, SMTP, proxy or concurrency validation is performed by this script."
+  ]
+}

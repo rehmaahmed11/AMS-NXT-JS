@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="2" time="10.373" timestamp="2026-12-08T11:54:54.264959+00:00"><testcase classname="tests.test_client_followup" name="test_save_in_tab_chooser_auto_updates_in_dom" time="5.213" /><testcase classname="tests.test_full_db_import_dialog" name="test_import_dialog_uses_measured_progress" time="4.727" /></testsuite></testsuites>

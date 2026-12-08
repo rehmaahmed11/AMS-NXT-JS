@@ -1,0 +1,104 @@
+variable,path,line,operation,default_expression
+ALLOW_DB_DROP,app/services/constants.py,108,os.environ.get,'0'
+ALLOW_EMPTY_DB,app/services/constants.py,106,os.environ.get,'1'
+ALLOW_EMPTY_DB,wsgi.py,18,os.environ.setdefault,'1'
+ALLOW_OPEN_CORS,app/hooks.py,174,os.environ.get,''
+AMS_ALLOW_IFRAME,app/hooks.py,175,os.environ.get,not specified
+AMS_AUDIT_RETENTION_DAYS,app/services/schema.py,828,os.environ.get,not specified
+AMS_AUTO_PICK_ACCOUNT,app/services/edit_policy.py,239,environ.get,not specified
+AMS_BACKDATE_DAYS,app/services/edit_policy.py,56,os.environ.get,not specified
+AMS_BACKDATE_LIMIT,app/services/edit_policy.py,70,os.environ.get,not specified
+AMS_BACKUP_ENCRYPTION_ENABLED,app/services/backup_crypto.py,61,os.environ.get,not specified
+AMS_BACKUP_ENCRYPTION_PASSWORD,app/services/backup_crypto.py,65,os.environ.get,[REDACTED / supply securely]
+AMS_BACKUP_ENCRYPTION_PASSWORD,tools/restore_drill.py,45,os.environ.get,[REDACTED / supply securely]
+AMS_BACKUP_SMTP_PASSWORD,app/services/daily_backup.py,141,os.environ.get,[REDACTED / supply securely]
+AMS_BUSY_RETRY,app/services/db_busy.py,180,_env_flag,'1'
+AMS_BUSY_RETRY,app/services/db_busy.py,227,_env_flag,'1'
+AMS_BUSY_RETRY_BUDGET_SECONDS,app/services/db_busy.py,91,os.environ.get,not specified
+AMS_BUSY_RETRY_SKIP,app/services/db_busy.py,97,os.environ.get,not specified
+AMS_DAILY_BACKUP_SCHEDULER,app/__init__.py,180,os.environ.get,'1'
+AMS_DB_RETRY,app/services/errors.py,595,os.environ.get,not specified
+AMS_DEBUG,main.py,28,os.environ.get,not specified
+AMS_ENABLE_BACKGROUND_WORKERS,app/__init__.py,197,os.environ.get,''
+AMS_ENABLE_BACKGROUND_WORKERS,app/services/constants.py,86,os.environ.get,''
+AMS_ENABLE_BACKGROUND_WORKERS,app/services/daily_backup.py,56,os.environ.get,not specified
+AMS_ENABLE_BACKGROUND_WORKERS,main.py,15,os.environ.setdefault,'1'
+AMS_FONT_CACHE_DIR,app/services/bilingual.py,111,os.environ.get,not specified
+AMS_HTTPS,app/__init__.py,90,os.environ.get,not specified
+AMS_LOGIN_THROTTLE,app/services/login_throttle.py,36,os.environ.get,not specified
+AMS_LOG_BACKUP_COUNT,app/__init__.py,667,os.environ.get,"os.environ.get('ERROR_LOG_BACKUP_COUNT', '3')"
+AMS_LOG_MAX_BYTES,app/__init__.py,666,os.environ.get,"os.environ.get('ERROR_LOG_MAX_BYTES', str(2 * 1024 * 1024))"
+AMS_LOG_RETENTION_DAYS,tools/maintenance.py,59,os.environ.get,'365'
+AMS_LOG_SESSION_RETENTION_DAYS,tools/maintenance.py,61,os.environ.get,'90'
+AMS_LOG_VIEW_RETENTION_DAYS,tools/maintenance.py,60,os.environ.get,'30'
+AMS_PURGE_PASSWORD_PLAIN,app/services/schema.py,866,os.environ.get,[REDACTED / supply securely]
+AMS_SCHEMA_VERSION,app/__init__.py,36,os.environ.get,not specified
+AMS_SCHEMA_VERSION,wsgi.py,13,os.environ.setdefault,'v44'
+AMS_WRITE_LOCK_BUDGET_SECONDS,app/services/errors.py,180,os.environ.get,not specified
+APP_DB_PATH,app/__init__.py,43,os.environ.get,not specified
+APP_DB_PATH,app/services/constants.py,631,os.environ.get,not specified
+APP_DB_PATH,tools/data_status.py,83,os.environ.get,not specified
+APP_DB_PATH,wsgi.py,17,os.environ.setdefault,DB_PATH
+AUTO_RECONCILE_BACKUP_KEEP,utils/reconciliation.py,457,os.environ.get,'3'
+AUTO_RECONCILE_DB_BACKUP,utils/reconciliation.py,456,os.environ.get,'1'
+AUTO_RECONCILE_ENABLED,app/services/constants.py,94,os.environ.get,'1'
+AUTO_RECONCILE_FIX,app/services/constants.py,96,os.environ.get,'1'
+AUTO_RECONCILE_INTERVAL_SEC,app/services/constants.py,98,os.environ.get,'600'
+AUTO_RECONCILE_TOL,app/services/constants.py,100,os.environ.get,'0.01'
+BACKUP_DIR,app/__init__.py,178,os.environ.get,str(root / 'backups' / 'db')
+BACKUP_EMBEDDED_SCHEDULER,app/__init__.py,191,os.environ.get,'0'
+BACKUP_INTERVAL_SECONDS,app/__init__.py,184,os.environ.get,'3600'
+BACKUP_LOCK_STALE_SECONDS,app/__init__.py,186,os.environ.get,'7200'
+BACKUP_RETENTION,app/__init__.py,185,os.environ.get,'3'
+DB_HEALTH_DROP_MIN,app/services/constants.py,112,os.environ.get,'50'
+DB_HEALTH_DROP_RATIO,app/services/constants.py,110,os.environ.get,'0.8'
+DB_HEALTH_MIN_BYTES,app/services/constants.py,114,os.environ.get,'4096'
+DB_HEALTH_SNAPSHOT_PATH,app/__init__.py,72,os.environ.get,not specified
+DB_HEALTH_SNAPSHOT_PATH,app/services/constants.py,632,os.environ.get,not specified
+DB_POOL_RECYCLE_SECONDS,app/__init__.py,142,os.environ.get,'1800'
+DEFAULT_ADMIN_PASSWORD,app/__init__.py,386,os.environ.get,[REDACTED / supply securely]
+DEFAULT_ADMIN_PASSWORD,app/services/schema.py,1260,os.environ.get,[REDACTED / supply securely]
+DEFAULT_ADMIN_USER,app/__init__.py,385,os.environ.get,not specified
+DEFAULT_ADMIN_USER,app/services/schema.py,1259,os.environ.get,not specified
+DEFAULT_TENANT_ADMIN_PASSWORD,app/blueprints/system/tenants.py,88,os.environ.get,[REDACTED / supply securely]
+DEFAULT_TENANT_ADMIN_PASSWORD,app/blueprints/system/tenants.py,115,os.environ.get,[REDACTED / supply securely]
+DEFAULT_TENANT_ADMIN_PASSWORD,app/blueprints/system/tenants.py,149,os.environ.get,[REDACTED / supply securely]
+DEFAULT_TENANT_ADMIN_USERNAME,app/blueprints/system/tenants.py,87,os.environ.get,'admin'
+DEFAULT_TENANT_ADMIN_USERNAME,app/blueprints/system/tenants.py,114,os.environ.get,'admin'
+DEFAULT_TENANT_USER_PASSWORD,app/blueprints/misc/users_settings.py,68,os.environ.get,[REDACTED / supply securely]
+DEFAULT_TENANT_USER_PASSWORD,app/blueprints/system/tenants.py,148,os.environ.get,[REDACTED / supply securely]
+E2E_BASE,tools/e2e_client.py,23,os.environ.get,'http://127.0.0.1:5001'
+E2E_OPENING_CASH,tools/e2e_run_funded.py,17,os.environ.get,'200000'
+E2E_VARIANT,tools/e2e_run_funded.py,20,os.environ.get,'A'
+ERROR_LOG_BACKUP_COUNT,app/__init__.py,667,os.environ.get,'3'
+ERROR_LOG_MAX_BYTES,app/__init__.py,666,os.environ.get,str(2 * 1024 * 1024)
+FULL_DB_SYNC_ENABLED,blueprints/import_export/_pages_full_db.py,46,os.environ.get,"str(current_app.config.get('FULL_DB_SYNC_ENABLED', '1'))"
+FULL_DB_SYNC_ENABLED,blueprints/import_export/_pages_import_export_page.py,23,os.environ.get,"current_app.config.get('FULL_DB_SYNC_ENABLED', '1')"
+FULL_RAW_IMPORT_ENABLED,blueprints/import_export/_pages_import_export_page.py,11,os.environ.get,"current_app.config.get('FULL_RAW_IMPORT_ENABLED', '0')"
+FULL_RAW_IMPORT_ENABLED,blueprints/import_export/misc_helpers.py,139,os.environ.get,"current_app.config.get('FULL_RAW_IMPORT_ENABLED', '0')"
+IMPORT_ARTIFACT_RETENTION_SECONDS,app/__init__.py,167,os.environ.get,str(7 * 24 * 3600)
+MAINTENANCE_TEMP_DIR,app/__init__.py,183,os.environ.get,str(instance_dir / 'storage' / 'temp')
+MAX_UPLOAD_MB,app/__init__.py,59,os.environ.get,'64'
+MAX_UPLOAD_MB,app/services/constants.py,633,os.environ.get,'64'
+MIGRATIONS_ALLOW_DESTRUCTIVE,app/__init__.py,206,os.environ.get,not specified
+MIGRATIONS_DIR,app/__init__.py,202,os.environ.get,str(Path(app.root_path) / 'migrations')
+MIN_FREE_DISK_BYTES,app/__init__.py,188,os.environ.get,str(100 * 1024 * 1024)
+PORT,main.py,32,os.environ.get,'5000'
+PUBLIC_BASE_URL,app/__init__.py,173,os.environ.get,[source-specific host omitted; configure explicitly]
+PUBLIC_BASE_URL,app/__init__.py,174,os.environ.get,[source-specific host omitted; configure explicitly]
+PUBLIC_BASE_URL,wsgi.py,19,os.environ.setdefault,[source-specific host omitted; configure explicitly]
+REQUEST_METHOD,app/services/errors.py,543,environ.get,not specified
+ROOT_USERNAME,app/blueprints/auth.py,189,os.environ.get,'root'
+ROOT_USERNAME,app/blueprints/auth.py,232,os.environ.get,'root'
+ROOT_USERNAME,app/blueprints/system/tenants.py,32,os.environ.get,'root'
+SECRET_KEY,app/__init__.py,77,os.environ.get,[REDACTED / supply securely]
+SESSION_COOKIE_SAMESITE,app/__init__.py,89,os.environ.get,not specified
+SESSION_COOKIE_SECURE,app/__init__.py,88,os.environ.get,not specified
+SQLITE_JOURNAL_MODE,app/__init__.py,547,os.environ.get,not specified
+SQLITE_JOURNAL_MODE,wsgi.py,37,os.environ.setdefault,'DELETE'
+TEMP_RETENTION_SECONDS,app/__init__.py,187,os.environ.get,'86400'
+UPLOAD_DIR,app/__init__.py,175,os.environ.get,str(root / 'static' / 'uploads')
+WIPE_ACTIVE_IMPORT_WINDOW,app/services/full_wipe.py,93,os.environ.get,'600'
+WIPE_BUSY_TIMEOUT_MS,app/services/full_wipe.py,98,os.environ.get,'15000'
+WIPE_LOCK_RETRIES,app/services/full_wipe.py,96,os.environ.get,'4'
+WIPE_LOCK_RETRY_DELAY,app/services/full_wipe.py,97,os.environ.get,'1.5'

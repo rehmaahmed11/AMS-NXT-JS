@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="Selected physical data relationships">
+<rect width="100%" height="100%" fill="white"/>
+<rect x="0" y="0" width="1600" height="13" rx="0" fill="#087e8b" stroke="#087e8b" stroke-width="2"/>
+<text x="65" y="98" fill="#142a46" font-family="DejaVu Sans,sans-serif" font-size="46" font-weight="700" text-anchor="start">Selected physical data relationships</text>
+<text x="65" y="143" fill="#53677e" font-family="DejaVu Sans,sans-serif" font-size="25" font-weight="400" text-anchor="start">Arrows show referenced parent -&gt; child; legacy client/name associations are not all declared FKs.</text>
+<text x="65" y="872" fill="#53677e" font-family="DejaVu Sans,sans-serif" font-size="20" font-weight="400" text-anchor="start">AMS v6  /  source-grounded design baseline  /  08 DEC 2026  /  INTERNAL</text>
+<rect x="60" y="210" width="275" height="105" rx="18" fill="#edf3f8" stroke="#ccdae6" stroke-width="2"/>
+<rect x="60" y="210" width="7" height="105" rx="3" fill="#2563b6" stroke="#2563b6" stroke-width="2"/>
+<text x="83" y="259" fill="#2563b6" font-family="DejaVu Sans,sans-serif" font-size="28" font-weight="700" text-anchor="start">Supplier</text>
+<rect x="430" y="210" width="275" height="105" rx="18" fill="#edf3f8" stroke="#ccdae6" stroke-width="2"/>
+<rect x="430" y="210" width="7" height="105" rx="3" fill="#2563b6" stroke="#2563b6" stroke-width="2"/>
+<text x="453" y="259" fill="#2563b6" font-family="DejaVu Sans,sans-serif" font-size="28" font-weight="700" text-anchor="start">GRN</text>
+<rect x="800" y="210" width="300" height="105" rx="18" fill="#edf3f8" stroke="#ccdae6" stroke-width="2"/>
+<rect x="800" y="210" width="7" height="105" rx="3" fill="#2563b6" stroke="#2563b6" stroke-width="2"/>
+<text x="823" y="259" fill="#2563b6" font-family="DejaVu Sans,sans-serif" font-size="28" font-weight="700" text-anchor="start">GRN item / lot</text>
+<rect x="1205" y="210" width="335" height="105" rx="18" fill="#edf3f8" stroke="#ccdae6" stroke-width="2"/>
+<rect x="1205" y="210" width="7" height="105" rx="3" fill="#087e8b" stroke="#087e8b" stroke-width="2"/>
+<text x="1228" y="259" fill="#087e8b" font-family="DejaVu Sans,sans-serif" font-size="28" font-weight="700" text-anchor="start">GRN allocation</text>
+<rect x="60" y="445" width="275" height="105" rx="18" fill="#edf3f8" stroke="#ccdae6" stroke-width="2"/>
+<rect x="60" y="445" width="7" height="105" rx="3" fill="#2563b6" stroke="#2563b6" stroke-width="2"/>
+<text x="83" y="494" fill="#2563b6" font-family="DejaVu Sans,sans-serif" font-size="28" font-weight="700" text-anchor="start">Direct sale</text>
+<rect x="430" y="445" width="275" height="105" rx="18" fill="#edf3f8" stroke="#ccdae6" stroke-width="2"/>
+<rect x="430" y="445" width="7" height="105" rx="3" fill="#2563b6" stroke="#2563b6" stroke-width="2"/>
+<text x="453" y="494" fill="#2563b6" font-family="DejaVu Sans,sans-serif" font-size="28" font-weight="700" text-anchor="start">Sale item</text>
+<rect x="800" y="445" width="300" height="105" rx="18" fill="#edf3f8" stroke="#ccdae6" stroke-width="2"/>
+<rect x="800" y="445" width="7" height="105" rx="3" fill="#087e8b" stroke="#087e8b" stroke-width="2"/>
+<text x="823" y="490" fill="#087e8b" font-family="DejaVu Sans,sans-serif" font-size="24" font-weight="700" text-anchor="start">Booking allocation</text>
+<rect x="1205" y="445" width="335" height="105" rx="18" fill="#edf3f8" stroke="#ccdae6" stroke-width="2"/>
+<rect x="1205" y="445" width="7" height="105" rx="3" fill="#2563b6" stroke="#2563b6" stroke-width="2"/>
+<text x="1228" y="494" fill="#2563b6" font-family="DejaVu Sans,sans-serif" font-size="28" font-weight="700" text-anchor="start">Booking item</text>
+<rect x="1205" y="680" width="335" height="105" rx="18" fill="#edf3f8" stroke="#ccdae6" stroke-width="2"/>
+<rect x="1205" y="680" width="7" height="105" rx="3" fill="#2563b6" stroke="#2563b6" stroke-width="2"/>
+<text x="1228" y="729" fill="#2563b6" font-family="DejaVu Sans,sans-serif" font-size="28" font-weight="700" text-anchor="start">Booking</text>
+<polyline points="335,262 430,262" fill="none" stroke="#53677e" stroke-width="4"/>
+<polygon points="430,262 416,253 416,271" fill="#53677e"/>
+<polyline points="705,262 800,262" fill="none" stroke="#53677e" stroke-width="4"/>
+<polygon points="800,262 786,253 786,271" fill="#53677e"/>
+<polyline points="1100,262 1205,262" fill="none" stroke="#53677e" stroke-width="4"/>
+<polygon points="1205,262 1191,253 1191,271" fill="#53677e"/>
+<polyline points="335,497 430,497" fill="none" stroke="#53677e" stroke-width="4"/>
+<polygon points="430,497 416,488 416,506" fill="#53677e"/>
+<polyline points="705,497 800,497" fill="none" stroke="#087e8b" stroke-width="4"/>
+<polygon points="800,497 786,488 786,506" fill="#087e8b"/>
+<polyline points="1205,497 1100,497" fill="none" stroke="#087e8b" stroke-width="4"/>
+<polygon points="1100,497 1114,488 1114,506" fill="#087e8b"/>
+<polyline points="1372,680 1372,550" fill="none" stroke="#53677e" stroke-width="4"/>
+<polygon points="1372,550 1363,564 1381,564" fill="#53677e"/>
+<polyline points="567,445 567,370 1372,370 1372,315" fill="none" stroke="#087e8b" stroke-width="4"/>
+<polygon points="1372,315 1363,329 1381,329" fill="#087e8b"/>
+<text x="75" y="685" fill="#142a46" font-family="DejaVu Sans,sans-serif" font-size="30" font-weight="700" text-anchor="start">98 ORM tables / 1,327 columns</text>
+<text x="75" y="728" fill="#53677e" font-family="DejaVu Sans,sans-serif" font-size="23" font-weight="400" text-anchor="start">Full constraints and columns: entities.csv + data-dictionary.csv</text>
+<text x="75" y="768" fill="#53677e" font-family="DejaVu Sans,sans-serif" font-size="23" font-weight="400" text-anchor="start">Diagram is intentionally selected, not a complete ER model.</text>
+</svg>

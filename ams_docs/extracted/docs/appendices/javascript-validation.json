@@ -1,0 +1,33 @@
+{
+  "date_utc": "2026-12-08",
+  "command": "node --check <each first-party tracked .js>",
+  "files": [
+    "static/account_form.js",
+    "static/client_followup.js",
+    "static/delivery_rents.js",
+    "static/discount_panel.js",
+    "static/driver_ledger.js",
+    "static/grn_charges.js",
+    "static/grn_consumption.js",
+    "static/grn_expense_payments.js",
+    "static/grn_payments.js",
+    "static/lazy_modal_loader.js",
+    "static/ledger_live.js",
+    "static/pan_view.js",
+    "static/pay_grn.js",
+    "static/payment_promises.js",
+    "static/profit_report.js",
+    "static/sidebar_settings.js",
+    "static/tasker.js",
+    "static/tasker_alarm.js",
+    "static/tasker_siren.js",
+    "static/theme.js",
+    "static/ui.js",
+    "tests/js/client_followup_save_tab.js",
+    "tests/js/full_db_import_dialog.js",
+    "tests/test_payment_promises_siren.js"
+  ],
+  "count": 24,
+  "passed": true,
+  "scope": "Syntax only, not browser execution; vendor excluded"
+}

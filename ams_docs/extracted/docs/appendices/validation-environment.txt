@@ -1,0 +1,64 @@
+AMS isolated validation environment, recorded 2026-12-08 UTC
+Source baseline: 812919194a1c8a521750973399089c5742cf2076
+Python: 3.11.2
+Node: v22.22.3
+SQLite (Python stdlib): 3.40.1
+
+Installed packages (developer/test and initial documentation dependencies; not a production lock):
+arabic-reshaper==3.1.0
+blinker==1.9.0
+brotli==1.2.1
+cffi==2.1.1
+charset-normalizer==3.5.3
+click==8.5.1
+cssselect2==0.10.1
+et_xmlfile==2.0.0
+Flask==3.1.3
+Flask-Login==0.6.3
+Flask-SQLAlchemy==3.1.1
+Flask-WeasyPrint==0.6
+flatbuffers==25.12.19
+fonttools==4.69.1
+iniconfig==2.3.1
+itsdangerous==2.2.0
+Jinja2==3.1.6
+lxml==6.2.1
+Markdown==3.11.4
+MarkupSafe==3.0.4
+networkx==3.6.1
+numpy==2.4.6
+onnxruntime==1.32.0
+openpyxl==3.1.5
+packaging==26.4
+pandas==2.3.3
+pillow==13.0.0
+pluggy==1.7.0
+protobuf==7.36.2
+psutil==7.2.2
+pycparser==3.12
+pydyf==0.13.0
+Pygments==2.21.0
+pymupdf==2.2
+pymupdf4llm==2.2
+pymupdf_layout==2.2
+pypdf==5.9.0
+pyphen==0.19.0
+pytest==8.4.2
+python-bidi==0.6.12
+python-dateutil==4.0.0
+python-docx==1.2.0
+pytz==2026.6
+PyYAML==6.0.4
+reportlab==4.5.1
+segno==1.6.6
+SQLAlchemy==2.1.10
+tabulate==0.10.0
+tinycss2==1.5.1
+tinyhtml5==2.1.0
+typing_extensions==4.16.0
+tzdata==2026.6
+uharfbuzz==0.57.0
+weasyprint==70.0
+webencodings==0.6.1
+Werkzeug==3.1.9
+zopfli==0.4.3

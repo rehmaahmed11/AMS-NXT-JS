@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="Risk-based delivery lifecycle">
+<rect width="100%" height="100%" fill="white"/>
+<rect x="0" y="0" width="1600" height="13" rx="0" fill="#087e8b" stroke="#087e8b" stroke-width="2"/>
+<text x="65" y="98" fill="#142a46" font-family="DejaVu Sans,sans-serif" font-size="46" font-weight="700" text-anchor="start">Risk-based delivery lifecycle</text>
+<text x="65" y="143" fill="#53677e" font-family="DejaVu Sans,sans-serif" font-size="25" font-weight="400" text-anchor="start">Every change carries requirements, validation and recoverability evidence appropriate to its risk.</text>
+<text x="65" y="872" fill="#53677e" font-family="DejaVu Sans,sans-serif" font-size="20" font-weight="400" text-anchor="start">AMS v6  /  source-grounded design baseline  /  08 DEC 2026  /  INTERNAL</text>
+<rect x="65" y="230" width="455" height="170" rx="18" fill="#edf3f8" stroke="#ccdae6" stroke-width="2"/>
+<rect x="65" y="230" width="7" height="170" rx="3" fill="#2563b6" stroke="#2563b6" stroke-width="2"/>
+<text x="88" y="279" fill="#2563b6" font-family="DejaVu Sans,sans-serif" font-size="28" font-weight="700" text-anchor="start">01  Discover</text>
+<text x="88" y="318" fill="#142a46" font-family="DejaVu Sans,sans-serif" font-size="23" font-weight="400" text-anchor="start">PRD / charter / business rules</text>
+<text x="88" y="352" fill="#142a46" font-family="DejaVu Sans,sans-serif" font-size="23" font-weight="400" text-anchor="start">Named owners + constraints</text>
+<rect x="570" y="230" width="455" height="170" rx="18" fill="#edf3f8" stroke="#ccdae6" stroke-width="2"/>
+<rect x="570" y="230" width="7" height="170" rx="3" fill="#2563b6" stroke="#2563b6" stroke-width="2"/>
+<text x="593" y="279" fill="#2563b6" font-family="DejaVu Sans,sans-serif" font-size="28" font-weight="700" text-anchor="start">02  Specify + design</text>
+<text x="593" y="318" fill="#142a46" font-family="DejaVu Sans,sans-serif" font-size="23" font-weight="400" text-anchor="start">SRS / HLD / LLD / threat model</text>
+<text x="593" y="352" fill="#142a46" font-family="DejaVu Sans,sans-serif" font-size="23" font-weight="400" text-anchor="start">Testable acceptance + impact</text>
+<rect x="1075" y="230" width="455" height="170" rx="18" fill="#edf3f8" stroke="#ccdae6" stroke-width="2"/>
+<rect x="1075" y="230" width="7" height="170" rx="3" fill="#2563b6" stroke="#2563b6" stroke-width="2"/>
+<text x="1098" y="279" fill="#2563b6" font-family="DejaVu Sans,sans-serif" font-size="28" font-weight="700" text-anchor="start">03  Implement + verify</text>
+<text x="1098" y="318" fill="#142a46" font-family="DejaVu Sans,sans-serif" font-size="23" font-weight="400" text-anchor="start">Reviewed change + regressions</text>
+<text x="1098" y="352" fill="#142a46" font-family="DejaVu Sans,sans-serif" font-size="23" font-weight="400" text-anchor="start">Source / stock / money invariants</text>
+<rect x="1075" y="550" width="455" height="170" rx="18" fill="#edf3f8" stroke="#ccdae6" stroke-width="2"/>
+<rect x="1075" y="550" width="7" height="170" rx="3" fill="#087e8b" stroke="#087e8b" stroke-width="2"/>
+<text x="1098" y="599" fill="#087e8b" font-family="DejaVu Sans,sans-serif" font-size="28" font-weight="700" text-anchor="start">04  Validate + release</text>
+<text x="1098" y="638" fill="#142a46" font-family="DejaVu Sans,sans-serif" font-size="23" font-weight="400" text-anchor="start">Finance UAT + go/no-go</text>
+<text x="1098" y="672" fill="#142a46" font-family="DejaVu Sans,sans-serif" font-size="23" font-weight="400" text-anchor="start">Backup / rollback / staging</text>
+<rect x="570" y="550" width="455" height="170" rx="18" fill="#edf3f8" stroke="#ccdae6" stroke-width="2"/>
+<rect x="570" y="550" width="7" height="170" rx="3" fill="#087e8b" stroke="#087e8b" stroke-width="2"/>
+<text x="593" y="599" fill="#087e8b" font-family="DejaVu Sans,sans-serif" font-size="28" font-weight="700" text-anchor="start">05  Operate + maintain</text>
+<text x="593" y="638" fill="#142a46" font-family="DejaVu Sans,sans-serif" font-size="23" font-weight="400" text-anchor="start">Monitoring / support / recovery</text>
+<text x="593" y="672" fill="#142a46" font-family="DejaVu Sans,sans-serif" font-size="23" font-weight="400" text-anchor="start">Incidents / retention / drills</text>
+<rect x="65" y="550" width="455" height="170" rx="18" fill="#edf3f8" stroke="#ccdae6" stroke-width="2"/>
+<rect x="65" y="550" width="7" height="170" rx="3" fill="#2563b6" stroke="#2563b6" stroke-width="2"/>
+<text x="88" y="599" fill="#2563b6" font-family="DejaVu Sans,sans-serif" font-size="28" font-weight="700" text-anchor="start">06  Learn + improve</text>
+<text x="88" y="638" fill="#142a46" font-family="DejaVu Sans,sans-serif" font-size="23" font-weight="400" text-anchor="start">Root cause / risk / ADR update</text>
+<text x="88" y="672" fill="#142a46" font-family="DejaVu Sans,sans-serif" font-size="23" font-weight="400" text-anchor="start">Refresh tests + documentation</text>
+<polyline points="520,315 570,315" fill="none" stroke="#53677e" stroke-width="4"/>
+<polygon points="570,315 556,306 556,324" fill="#53677e"/>
+<polyline points="1025,315 1075,315" fill="none" stroke="#53677e" stroke-width="4"/>
+<polygon points="1075,315 1061,306 1061,324" fill="#53677e"/>
+<polyline points="1302,400 1302,550" fill="none" stroke="#087e8b" stroke-width="4"/>
+<polygon points="1302,550 1293,536 1311,536" fill="#087e8b"/>
+<polyline points="1075,635 1025,635" fill="none" stroke="#087e8b" stroke-width="4"/>
+<polygon points="1025,635 1039,626 1039,644" fill="#087e8b"/>
+<polyline points="570,635 520,635" fill="none" stroke="#087e8b" stroke-width="4"/>
+<polygon points="520,635 534,626 534,644" fill="#087e8b"/>
+<polyline points="292,550 292,400" fill="none" stroke="#a96c13" stroke-width="4"/>
+<polygon points="292,400 283,414 301,414" fill="#a96c13"/>
+<text x="85" y="794" fill="#53677e" font-family="DejaVu Sans,sans-serif" font-size="24" font-weight="400" text-anchor="start">Gates are proposed governance; no team approval, service SLA or production go-live is implied.</text>
+</svg>

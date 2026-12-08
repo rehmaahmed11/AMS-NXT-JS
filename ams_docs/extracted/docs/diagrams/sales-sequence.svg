@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="Controlled posting and failure boundary">
+<rect width="100%" height="100%" fill="white"/>
+<rect x="0" y="0" width="1600" height="13" rx="0" fill="#087e8b" stroke="#087e8b" stroke-width="2"/>
+<text x="65" y="98" fill="#142a46" font-family="DejaVu Sans,sans-serif" font-size="46" font-weight="700" text-anchor="start">Controlled posting and failure boundary</text>
+<text x="65" y="143" fill="#53677e" font-family="DejaVu Sans,sans-serif" font-size="25" font-weight="400" text-anchor="start">Representative sequence; individual legacy handlers and transaction boundaries differ.</text>
+<text x="65" y="872" fill="#53677e" font-family="DejaVu Sans,sans-serif" font-size="20" font-weight="400" text-anchor="start">AMS v6  /  source-grounded design baseline  /  08 DEC 2026  /  INTERNAL</text>
+<rect x="50" y="205" width="290" height="90" rx="18" fill="#edf3f8" stroke="#ccdae6" stroke-width="2"/>
+<rect x="50" y="205" width="7" height="90" rx="3" fill="#2563b6" stroke="#2563b6" stroke-width="2"/>
+<text x="73" y="254" fill="#2563b6" font-family="DejaVu Sans,sans-serif" font-size="28" font-weight="700" text-anchor="start">Staff browser</text>
+<line x1="195" y1="300" x2="195" y2="770" stroke="#ccdae6" stroke-width="3" stroke-dasharray="8 6"/>
+<rect x="445" y="205" width="290" height="90" rx="18" fill="#edf3f8" stroke="#ccdae6" stroke-width="2"/>
+<rect x="445" y="205" width="7" height="90" rx="3" fill="#2563b6" stroke="#2563b6" stroke-width="2"/>
+<text x="468" y="253" fill="#2563b6" font-family="DejaVu Sans,sans-serif" font-size="27" font-weight="700" text-anchor="start">Hooks + guards</text>
+<line x1="590" y1="300" x2="590" y2="770" stroke="#ccdae6" stroke-width="3" stroke-dasharray="8 6"/>
+<rect x="855" y="205" width="290" height="90" rx="18" fill="#edf3f8" stroke="#ccdae6" stroke-width="2"/>
+<rect x="855" y="205" width="7" height="90" rx="3" fill="#2563b6" stroke="#2563b6" stroke-width="2"/>
+<text x="878" y="254" fill="#2563b6" font-family="DejaVu Sans,sans-serif" font-size="28" font-weight="700" text-anchor="start">Domain service</text>
+<line x1="1000" y1="300" x2="1000" y2="770" stroke="#ccdae6" stroke-width="3" stroke-dasharray="8 6"/>
+<rect x="1260" y="205" width="290" height="90" rx="18" fill="#edf3f8" stroke="#ccdae6" stroke-width="2"/>
+<rect x="1260" y="205" width="7" height="90" rx="3" fill="#2563b6" stroke="#2563b6" stroke-width="2"/>
+<text x="1283" y="254" fill="#2563b6" font-family="DejaVu Sans,sans-serif" font-size="28" font-weight="700" text-anchor="start">SQLite</text>
+<line x1="1405" y1="300" x2="1405" y2="770" stroke="#ccdae6" stroke-width="3" stroke-dasharray="8 6"/>
+<polyline points="195,360 590,360" fill="none" stroke="#2563b6" stroke-width="4"/>
+<polygon points="590,360 576,351 576,369" fill="#2563b6"/>
+<text x="207" y="348" fill="#142a46" font-family="DejaVu Sans,sans-serif" font-size="22" font-weight="400" text-anchor="start">Session + CSRF + input</text>
+<polyline points="590,435 1000,435" fill="none" stroke="#2563b6" stroke-width="4"/>
+<polygon points="1000,435 986,426 986,444" fill="#2563b6"/>
+<text x="602" y="423" fill="#142a46" font-family="DejaVu Sans,sans-serif" font-size="22" font-weight="400" text-anchor="start">Permission / local policy</text>
+<polyline points="1000,510 1405,510" fill="none" stroke="#2563b6" stroke-width="4"/>
+<polygon points="1405,510 1391,501 1391,519" fill="#2563b6"/>
+<text x="1012" y="498" fill="#142a46" font-family="DejaVu Sans,sans-serif" font-size="22" font-weight="400" text-anchor="start">Write boundary; validate source/stock</text>
+<polyline points="1000,595 1405,595" fill="none" stroke="#2563b6" stroke-width="4"/>
+<polygon points="1405,595 1391,586 1391,604" fill="#2563b6"/>
+<text x="1012" y="583" fill="#142a46" font-family="DejaVu Sans,sans-serif" font-size="22" font-weight="400" text-anchor="start">Save source + linked effects</text>
+<polyline points="1405,680 1000,680" fill="none" stroke="#087e8b" stroke-width="4"/>
+<polygon points="1000,680 1014,671 1014,689" fill="#087e8b"/>
+<text x="1012" y="668" fill="#142a46" font-family="DejaVu Sans,sans-serif" font-size="22" font-weight="400" text-anchor="start">Commit OR rollback</text>
+<polyline points="1000,755 195,755" fill="none" stroke="#087e8b" stroke-width="4"/>
+<polygon points="195,755 209,746 209,764" fill="#087e8b"/>
+<text x="207" y="743" fill="#142a46" font-family="DejaVu Sans,sans-serif" font-size="22" font-weight="400" text-anchor="start">Safe result + saved reference / error</text>
+</svg>

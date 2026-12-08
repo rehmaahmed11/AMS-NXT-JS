@@ -1,0 +1,667 @@
+rule,methods,endpoint,source,line,mapped_permission
+/,GET,core.index,app/blueprints/core.py,18,can_view_dashboard
+/,GET,index,app/blueprints/core.py,18,can_view_dashboard
+/accounts/,GET,accounts.dashboard,blueprints/accounts/dashboard.py,16,can_manage_accounts OR can_manage_payments
+/accounts/<int:account_id>/data,GET,accounts.account_data,blueprints/accounts/accounts_crud.py,278,can_manage_accounts OR can_manage_payments
+/accounts/<int:account_id>/delete,POST,accounts.delete_account,blueprints/accounts/accounts_crud.py,622,can_manage_accounts OR can_manage_payments
+/accounts/<int:account_id>/edit,"GET,POST",accounts.edit_account,blueprints/accounts/accounts_crud.py,316,can_manage_accounts OR can_manage_payments
+/accounts/<int:account_id>/reconcile,"GET,POST",accounts.reconcile_account,blueprints/accounts/accounts_crud.py,721,can_manage_accounts OR can_manage_payments
+/accounts/<int:account_id>/toggle,POST,accounts.toggle_account,blueprints/accounts/accounts_crud.py,595,can_manage_accounts OR can_manage_payments
+/accounts/accounts,GET,accounts.manage_accounts,blueprints/accounts/accounts_crud.py,24,can_manage_accounts OR can_manage_payments
+/accounts/accounts/add,"GET,POST",accounts.add_account,blueprints/accounts/accounts_crud.py,85,can_manage_accounts OR can_manage_payments
+/accounts/api/categories/add,POST,accounts.api_add_account_category,blueprints/accounts/accounts_crud.py,903,can_manage_accounts OR can_manage_payments
+/accounts/api/grn_expense_payments/<int:grn_id>,GET,accounts.grn_expense_payments_api,blueprints/accounts/grn_payments.py,340,can_view_cash_flow
+/accounts/api/grn_obligations/<int:grn_id>,GET,accounts.grn_obligations_api,blueprints/accounts/grn_payments.py,320,can_view_cash_flow
+/accounts/api/kpi/client_payments,GET,accounts.api_client_payments_today,blueprints/accounts/kpis.py,4,can_manage_accounts OR can_manage_payments
+/accounts/api/kpi/company_money,GET,accounts.api_company_money,blueprints/accounts/kpis.py,224,can_manage_accounts OR can_manage_payments
+/accounts/api/kpi/expenditures,GET,accounts.api_expenditures_today,blueprints/accounts/kpis.py,102,can_manage_accounts OR can_manage_payments
+/accounts/api/kpi/receipts,GET,accounts.api_receipts_today,blueprints/accounts/kpis.py,160,can_manage_accounts OR can_manage_payments
+/accounts/api/kpi/supplier_payments,GET,accounts.api_supplier_payments_today,blueprints/accounts/kpis.py,28,can_manage_accounts OR can_manage_payments
+/accounts/api/pay_grn/<int:grn_id>,GET,accounts.pay_grn_api,blueprints/accounts/grn_payments.py,620,can_manage_accounts OR can_manage_payments
+/accounts/api/supplier_open_obligations/<int:supplier_id>,GET,accounts.supplier_open_obligations_api,blueprints/accounts/grn_payments.py,455,can_manage_accounts OR can_manage_payments
+/accounts/audit,GET,accounts.audit_trail,blueprints/accounts/extra.py,22,can_manage_accounts OR can_manage_payments
+/accounts/categories,"GET,POST",accounts.manage_categories,blueprints/accounts/accounts_crud.py,777,can_manage_accounts OR can_manage_payments
+/accounts/categories/<int:category_id>/delete,POST,accounts.delete_account_category_route,blueprints/accounts/accounts_crud.py,882,can_manage_accounts OR can_manage_payments
+/accounts/categories/<int:category_id>/edit,POST,accounts.edit_account_category_route,blueprints/accounts/accounts_crud.py,834,can_manage_accounts OR can_manage_payments
+/accounts/categories/<int:category_id>/toggle,POST,accounts.toggle_account_category_route,blueprints/accounts/accounts_crud.py,869,can_manage_accounts OR can_manage_payments
+/accounts/categories/add,POST,accounts.add_account_category,blueprints/accounts/accounts_crud.py,59,can_manage_accounts OR can_manage_payments
+/accounts/expenditures,GET,accounts.expenditures,blueprints/accounts/payments.py,274,can_manage_accounts OR can_manage_payments
+/accounts/grn_expenses/pay,POST,accounts.grn_expenses_pay_from_modal,blueprints/accounts/grn_payments.py,374,can_manage_payments
+/accounts/grn_payments,GET,accounts.grn_payments,blueprints/accounts/grn_payments.py,133,can_manage_payments
+/accounts/grn_payments/<int:payment_id>/void,POST,accounts.grn_payment_void,blueprints/accounts/grn_payments.py,300,can_manage_payments
+/accounts/grn_payments/save,POST,accounts.grn_payment_save,blueprints/accounts/grn_payments.py,221,can_manage_payments
+/accounts/kpi/bank_accounts,GET,accounts.kpi_bank_accounts,blueprints/accounts/kpis.py,679,can_manage_accounts OR can_manage_payments
+/accounts/kpi/cash_accounts,GET,accounts.kpi_cash_accounts,blueprints/accounts/kpis.py,657,can_manage_accounts OR can_manage_payments
+/accounts/kpi/cash_money,GET,accounts.kpi_cash_money,blueprints/accounts/kpis.py,629,can_manage_accounts OR can_manage_payments
+/accounts/kpi/client_payments,GET,accounts.kpi_client_payments,blueprints/accounts/kpis.py,238,can_manage_accounts OR can_manage_payments
+/accounts/kpi/company_money,GET,accounts.kpi_company_money,blueprints/accounts/kpis.py,607,can_manage_accounts OR can_manage_payments
+/accounts/kpi/expenditures,GET,accounts.kpi_expenditures,blueprints/accounts/kpis.py,419,can_manage_accounts OR can_manage_payments
+/accounts/kpi/receipts,GET,accounts.kpi_receipts,blueprints/accounts/kpis.py,518,can_manage_accounts OR can_manage_payments
+/accounts/kpi/supplier_payments,GET,accounts.kpi_supplier_payments,blueprints/accounts/kpis.py,320,can_manage_accounts OR can_manage_payments
+/accounts/ledger/<int:account_id>,GET,accounts.account_ledger,blueprints/accounts/accounts_crud.py,190,can_manage_accounts OR can_manage_payments
+/accounts/loans,GET,accounts.loan_register,blueprints/accounts/loans.py,43,can_manage_accounts OR can_manage_payments
+/accounts/loans/movements/<int:movement_id>/delete,POST,accounts.delete_loan_movement,blueprints/accounts/loans.py,297,can_manage_accounts OR can_manage_payments
+/accounts/loans/movements/<int:movement_id>/edit,POST,accounts.edit_loan_movement,blueprints/accounts/loans.py,255,can_manage_accounts OR can_manage_payments
+/accounts/loans/movements/add,POST,accounts.add_loan_movement,blueprints/accounts/loans.py,225,can_manage_accounts OR can_manage_payments
+/accounts/loans/parties/<int:party_id>/delete,POST,accounts.delete_loan_party_route,blueprints/accounts/loans.py,204,can_manage_accounts OR can_manage_payments
+/accounts/loans/parties/<int:party_id>/edit,POST,accounts.edit_loan_party,blueprints/accounts/loans.py,145,can_manage_accounts OR can_manage_payments
+/accounts/loans/parties/<int:party_id>/toggle,POST,accounts.toggle_loan_party_route,blueprints/accounts/loans.py,184,can_manage_accounts OR can_manage_payments
+/accounts/loans/parties/add,POST,accounts.add_loan_party,blueprints/accounts/loans.py,109,can_manage_accounts OR can_manage_payments
+/accounts/pay_grn,GET,accounts.pay_grn,blueprints/accounts/grn_payments.py,512,can_manage_accounts OR can_manage_payments
+/accounts/pay_grn/save,POST,accounts.pay_grn_save,blueprints/accounts/grn_payments.py,560,can_manage_accounts OR can_manage_payments
+/accounts/payments/clients,GET,accounts.client_payments,blueprints/accounts/payments.py,62,can_manage_accounts OR can_manage_payments
+/accounts/payments/clients/<int:id>/data,GET,accounts.client_payment_data,blueprints/accounts/payments.py,560,can_manage_accounts OR can_manage_payments
+/accounts/payments/clients/save,POST,accounts.client_payment_save,blueprints/accounts/payments.py,512,can_manage_accounts OR can_manage_payments
+/accounts/payments/clients/void/<int:id>,POST,accounts.client_payment_void,blueprints/accounts/payments.py,247,can_manage_accounts OR can_manage_payments
+/accounts/payments/suppliers,GET,accounts.supplier_payments,blueprints/accounts/payments.py,160,can_manage_accounts OR can_manage_payments
+/accounts/payments/suppliers/<int:id>/data,GET,accounts.supplier_payment_data,blueprints/accounts/payments.py,673,can_manage_accounts OR can_manage_payments
+/accounts/payments/suppliers/<int:id>/delete,POST,accounts.supplier_payment_delete,blueprints/accounts/payments.py,706,can_manage_accounts OR can_manage_payments
+/accounts/payments/suppliers/save,POST,accounts.supplier_payment_save,blueprints/accounts/payments.py,603,can_manage_accounts OR can_manage_payments
+/accounts/purchase_payables,GET,accounts.purchase_payables,blueprints/accounts/grn_payments.py,466,can_view_cash_flow
+/accounts/receipts,GET,accounts.receipts,blueprints/accounts/payments.py,474,can_manage_accounts OR can_manage_payments
+/accounts/reconciliations,GET,accounts.reconciliations,blueprints/accounts/accounts_crud.py,685,can_manage_accounts OR can_manage_payments
+/accounts/register,GET,accounts.all_entries_register,blueprints/accounts/register.py,78,can_manage_accounts OR can_manage_payments
+/accounts/register/export.csv,GET,accounts.all_entries_register_csv,blueprints/accounts/register.py,112,can_manage_accounts OR can_manage_payments
+/accounts/transactions/<int:tx_id>/delete,POST,accounts.delete_account_transaction,blueprints/accounts/transactions.py,60,can_manage_accounts OR can_manage_payments
+/accounts/transactions/<int:tx_id>/edit,POST,accounts.edit_account_transaction,blueprints/accounts/transactions.py,144,can_manage_accounts OR can_manage_payments
+/accounts/transactions/<int:tx_id>/void,POST,accounts.void_transaction,blueprints/accounts/transactions.py,53,can_manage_sales
+/accounts/transactions/new,POST,accounts.add_transaction,blueprints/accounts/transactions.py,244,can_manage_accounts OR can_manage_payments
+/accounts/transfers,GET,accounts.transfers,blueprints/accounts/transactions.py,25,can_manage_accounts OR can_manage_payments
+/accounts/transfers/add,"GET,POST",accounts.add_transfer,blueprints/accounts/transactions.py,596,can_manage_accounts OR can_manage_payments
+/add_booking,POST,add_booking,app/blueprints/sales/bookings.py,343,can_manage_bookings
+/add_booking,POST,sales.add_booking,app/blueprints/sales/bookings.py,343,can_manage_bookings
+/add_client,POST,add_client,app/blueprints/masters/add_client.py,4,can_manage_clients
+/add_client,POST,masters.add_client,app/blueprints/masters/add_client.py,4,can_manage_clients
+/add_direct_sale,POST,add_direct_sale,app/blueprints/sales/_direct_sales_add_direct_sale.py,74,can_manage_sales
+/add_direct_sale,POST,sales.add_direct_sale,app/blueprints/sales/_direct_sales_add_direct_sale.py,74,can_manage_sales
+/add_material,POST,add_material,app/blueprints/misc/materials.py,86,can_manage_materials
+/add_material,POST,misc.add_material,app/blueprints/misc/materials.py,86,can_manage_materials
+/add_material_return,POST,add_material_return,app/blueprints/sales/returns.py,219,can_manage_sales
+/add_material_return,POST,sales.add_material_return,app/blueprints/sales/returns.py,219,can_manage_sales
+/add_payment,POST,add_payment,app/blueprints/sales/payments.py,120,can_manage_payments
+/add_payment,POST,sales.add_payment,app/blueprints/sales/payments.py,120,can_manage_payments
+/add_pending_bill,POST,add_pending_bill,app/blueprints/misc/pending.py,6,can_manage_pending_bills
+/add_pending_bill,POST,misc.add_pending_bill,app/blueprints/misc/pending.py,6,can_manage_pending_bills
+/add_record,POST,add_record,app/blueprints/ops/_dispatch_add_record.py,4,can_view_daily
+/add_record,POST,ops.add_record,app/blueprints/ops/_dispatch_add_record.py,4,can_view_daily
+/add_sale,POST,add_sale,app/blueprints/sales/_direct_sales_add_sale.py,4,can_manage_sales
+/add_sale,POST,sales.add_sale,app/blueprints/sales/_direct_sales_add_sale.py,4,can_manage_sales
+/add_supplier,POST,add_supplier,app/blueprints/masters/add_supplier.py,3,can_manage_suppliers
+/add_supplier,POST,masters.add_supplier,app/blueprints/masters/add_supplier.py,3,can_manage_suppliers
+/add_supplier_payment,POST,add_supplier_payment,app/blueprints/misc/suppliers.py,276,can_manage_suppliers
+/add_supplier_payment,POST,misc.add_supplier_payment,app/blueprints/misc/suppliers.py,276,can_manage_suppliers
+/add_user,POST,add_user,app/blueprints/misc/users_settings.py,59,[no central mapping; inspect local guards]
+/add_user,POST,misc.add_user,app/blueprints/misc/users_settings.py,59,[no central mapping; inspect local guards]
+/admin/,GET,admin.dashboard,blueprints/admin.py,43,[no central mapping; inspect local guards]
+/admin/accounts_domain_wipe,POST,admin_accounts_domain_wipe,app/blueprints/misc/_wipe_admin_accounts_domain_wipe.py,4,[no central mapping; inspect local guards]
+/admin/accounts_domain_wipe,POST,misc.admin_accounts_domain_wipe,app/blueprints/misc/_wipe_admin_accounts_domain_wipe.py,4,[no central mapping; inspect local guards]
+/admin/api/health,GET,admin.api_health_check,blueprints/admin.py,102,[no central mapping; inspect local guards]
+/admin/api/modules,GET,admin.api_get_modules,blueprints/admin.py,79,[no central mapping; inspect local guards]
+/admin/modules,GET,admin.modules_list,blueprints/admin.py,61,[no central mapping; inspect local guards]
+/admin/rebuild_erp_consistency,POST,admin_rebuild_erp_consistency,app/blueprints/misc/_wipe_admin_rebuild_erp_consistency.py,4,[no central mapping; inspect local guards]
+/admin/rebuild_erp_consistency,POST,misc.admin_rebuild_erp_consistency,app/blueprints/misc/_wipe_admin_rebuild_erp_consistency.py,4,[no central mapping; inspect local guards]
+/api/activity/heartbeat,POST,activity_heartbeat,app/blueprints/system/logs.py,363,[no central mapping; inspect local guards]
+/api/activity/heartbeat,POST,system.activity_heartbeat,app/blueprints/system/logs.py,363,[no central mapping; inspect local guards]
+/api/activity/state,GET,activity_state,app/blueprints/system/logs.py,384,[no central mapping; inspect local guards]
+/api/activity/state,GET,system.activity_state,app/blueprints/system/logs.py,384,can_access_settings
+/api/audit/financial-integrity,GET,api.api_financial_integrity_audit,app/blueprints/api.py,482,can_access_settings OR can_view_reports
+/api/audit/financial-integrity,GET,api_financial_integrity_audit,app/blueprints/api.py,482,can_access_settings
+/api/check_bill/<path:bill_no>,GET,api.check_bill_api,app/blueprints/api.py,395,can_manage_sales OR can_manage_bookings OR can_manage_pending_bills OR can_view_history OR can_view_reports
+/api/check_bill/<path:bill_no>,GET,check_bill_api,app/blueprints/api.py,395,can_manage_sales OR can_manage_bookings OR can_manage_pending_bills OR can_view_history OR can_view_reports
+/api/client_booking_status/<client_code>,GET,api.api_client_booking_status,app/blueprints/api.py,34,can_manage_bookings OR can_manage_sales
+/api/client_booking_status/<client_code>,GET,api_client_booking_status,app/blueprints/api.py,34,can_manage_bookings OR can_manage_sales
+/api/client_financial_summary/<client_code>,GET,api.api_client_financial_summary,app/blueprints/api.py,126,can_view_client_ledger OR can_manage_payments OR can_view_reports
+/api/client_financial_summary/<client_code>,GET,api_client_financial_summary,app/blueprints/api.py,126,can_view_client_ledger
+/api/client_next_code,GET,api.api_client_next_code,app/blueprints/api.py,201,can_manage_clients OR can_manage_sales OR can_manage_bookings
+/api/client_next_code,GET,api_client_next_code,app/blueprints/api.py,201,can_manage_clients OR can_manage_sales OR can_manage_bookings
+/api/clients/search,GET,api.api_clients_search,app/blueprints/api.py,371,can_view_dashboard OR can_manage_grn OR can_view_stock OR can_view_daily OR can_view_history OR can_manage_bookings OR can_manage_payments OR can_manage_sales OR can_view_delivery_rent OR can_view_client_ledger OR can_view_supplier_ledger OR can_view_decision_ledger OR can_manage_pending_bills OR can_view_reports OR can_manage_notifications OR can_import_export OR can_manage_clients OR can_manage_suppliers OR can_manage_materials OR can_manage_delivery_persons OR can_manage_accounts OR can_view_cash_flow OR can_access_settings
+/api/clients/search,GET,api_clients_search,app/blueprints/api.py,371,can_view_dashboard OR can_manage_grn OR can_view_stock OR can_view_daily OR can_view_history OR can_manage_bookings OR can_manage_payments OR can_manage_sales OR can_view_delivery_rent OR can_view_client_ledger OR can_view_supplier_ledger OR can_view_decision_ledger OR can_manage_pending_bills OR can_view_reports OR can_manage_notifications OR can_import_export OR can_manage_clients OR can_manage_suppliers OR can_manage_materials OR can_manage_delivery_persons OR can_manage_accounts OR can_view_cash_flow OR can_access_settings
+/api/current_payables,GET,current_payables_api,app/blueprints/reports/_profit_unpaid_transactions_page.py,115,can_view_cash_flow
+/api/current_payables,GET,reports.current_payables_api,app/blueprints/reports/_profit_unpaid_transactions_page.py,115,can_view_cash_flow OR can_view_reports
+/api/current_payables/<int:client_id>,GET,current_payable_detail_api,app/blueprints/reports/_profit_unpaid_transactions_page.py,137,can_view_cash_flow
+/api/current_payables/<int:client_id>,GET,reports.current_payable_detail_api,app/blueprints/reports/_profit_unpaid_transactions_page.py,137,can_view_cash_flow OR can_view_reports
+/api/delivery_person_ledger/<int:id>,GET,delivery_person_ledger_api,app/blueprints/ledgers/delivery_person.py,287,can_view_delivery_rent OR can_view_client_ledger
+/api/delivery_person_ledger/<int:id>,GET,ledgers.delivery_person_ledger_api,app/blueprints/ledgers/delivery_person.py,287,can_view_delivery_rent OR can_manage_payments
+/api/delivery_persons/search,GET,delivery_person_search_api,app/blueprints/ledgers/delivery_person.py,275,can_view_delivery_rent OR can_view_client_ledger
+/api/delivery_persons/search,GET,ledgers.delivery_person_search_api,app/blueprints/ledgers/delivery_person.py,275,can_view_delivery_rent OR can_manage_bookings OR can_manage_payments
+/api/grn_consumption,GET,api.api_grn_consumption,app/blueprints/api.py,333,can_manage_grn OR can_view_stock OR can_view_daily
+/api/grn_consumption,GET,api_grn_consumption,app/blueprints/api.py,333,can_manage_grn OR can_view_stock OR can_view_daily
+/api/last_sold_price,GET,api.api_last_sold_price,app/blueprints/api.py,158,can_manage_sales OR can_manage_bookings OR can_view_stock
+/api/last_sold_price,GET,api_last_sold_price,app/blueprints/api.py,158,can_manage_sales OR can_manage_bookings OR can_view_stock
+/api/ledger_revision,GET,api.api_ledger_revision,app/blueprints/api.py,320,can_view_dashboard OR can_manage_grn OR can_view_stock OR can_view_daily OR can_view_history OR can_manage_bookings OR can_manage_payments OR can_manage_sales OR can_view_delivery_rent OR can_view_client_ledger OR can_view_supplier_ledger OR can_view_decision_ledger OR can_manage_pending_bills OR can_view_reports OR can_manage_notifications OR can_import_export OR can_manage_clients OR can_manage_suppliers OR can_manage_materials OR can_manage_delivery_persons OR can_manage_accounts OR can_view_cash_flow OR can_access_settings
+/api/ledger_revision,GET,api_ledger_revision,app/blueprints/api.py,320,can_view_dashboard OR can_manage_grn OR can_view_stock OR can_view_daily OR can_view_history OR can_manage_bookings OR can_manage_payments OR can_manage_sales OR can_view_delivery_rent OR can_view_client_ledger OR can_view_supplier_ledger OR can_view_decision_ledger OR can_manage_pending_bills OR can_view_reports OR can_manage_notifications OR can_import_export OR can_manage_clients OR can_manage_suppliers OR can_manage_materials OR can_manage_delivery_persons OR can_manage_accounts OR can_view_cash_flow OR can_access_settings
+/api/material_next_code,GET,api.api_material_next_code,app/blueprints/api.py,178,can_manage_materials
+/api/material_next_code,GET,api_material_next_code,app/blueprints/api.py,178,can_manage_materials
+/api/notifications/contact_history/<int:bill_id>,GET,api.api_notifications_contact_history,app/blueprints/api.py,210,can_manage_notifications OR can_view_client_ledger
+/api/notifications/contact_history/<int:bill_id>,GET,api_notifications_contact_history,app/blueprints/api.py,210,can_manage_notifications
+/api/notifications/due,GET,api.api_notifications_due,app/blueprints/api.py,231,can_manage_notifications OR can_view_dashboard
+/api/notifications/due,GET,api_notifications_due,app/blueprints/api.py,231,can_manage_notifications
+/api/notifications/due/ack,POST,api.api_notifications_due_ack,app/blueprints/api.py,268,can_manage_notifications OR can_view_dashboard
+/api/notifications/due/ack,POST,api_notifications_due_ack,app/blueprints/api.py,268,can_manage_notifications OR can_view_dashboard
+/api/supplier_balance/<int:id>,GET,api.api_supplier_balance,app/blueprints/api.py,465,can_view_supplier_ledger OR can_manage_payments OR can_manage_grn
+/api/supplier_balance/<int:id>,GET,api_supplier_balance,app/blueprints/api.py,465,can_view_supplier_ledger OR can_manage_payments OR can_manage_grn
+/api/supplier_ledger_shift_preview/<int:id>,GET,api_supplier_ledger_shift_preview,app/blueprints/masters/shift_supplier_ledger.py,115,can_view_supplier_ledger OR can_manage_payments OR can_manage_grn
+/api/supplier_ledger_shift_preview/<int:id>,GET,masters.api_supplier_ledger_shift_preview,app/blueprints/masters/shift_supplier_ledger.py,115,can_view_supplier_ledger OR can_manage_payments OR can_manage_grn
+/api/suppliers/search,GET,api.api_suppliers_search,app/blueprints/api.py,384,can_view_dashboard OR can_manage_grn OR can_view_stock OR can_view_daily OR can_view_history OR can_manage_bookings OR can_manage_payments OR can_manage_sales OR can_view_delivery_rent OR can_view_client_ledger OR can_view_supplier_ledger OR can_view_decision_ledger OR can_manage_pending_bills OR can_view_reports OR can_manage_notifications OR can_import_export OR can_manage_clients OR can_manage_suppliers OR can_manage_materials OR can_manage_delivery_persons OR can_manage_accounts OR can_view_cash_flow OR can_access_settings
+/api/suppliers/search,GET,api_suppliers_search,app/blueprints/api.py,384,can_view_dashboard OR can_manage_grn OR can_view_stock OR can_view_daily OR can_view_history OR can_manage_bookings OR can_manage_payments OR can_manage_sales OR can_view_delivery_rent OR can_view_client_ledger OR can_view_supplier_ledger OR can_view_decision_ledger OR can_manage_pending_bills OR can_view_reports OR can_manage_notifications OR can_import_export OR can_manage_clients OR can_manage_suppliers OR can_manage_materials OR can_manage_delivery_persons OR can_manage_accounts OR can_view_cash_flow OR can_access_settings
+/api/ui/theme,"GET,POST",api.ui_theme_preference_api,app/blueprints/api.py,19,can_view_dashboard OR can_manage_grn OR can_view_stock OR can_view_daily OR can_view_history OR can_manage_bookings OR can_manage_payments OR can_manage_sales OR can_view_delivery_rent OR can_view_client_ledger OR can_view_supplier_ledger OR can_view_decision_ledger OR can_manage_pending_bills OR can_view_reports OR can_manage_notifications OR can_import_export OR can_manage_clients OR can_manage_suppliers OR can_manage_materials OR can_manage_delivery_persons OR can_manage_accounts OR can_view_cash_flow OR can_access_settings
+/api/ui/theme,"GET,POST",ui_theme_preference_api,app/blueprints/api.py,19,[no central mapping; inspect local guards]
+/b/<token>,GET,sales.verify_bill_short,app/blueprints/sales/_bills_verify.py,29,[no central mapping; inspect local guards]
+/b/<token>,GET,verify_bill_short,app/blueprints/sales/_bills_verify.py,29,[no central mapping; inspect local guards]
+/b/<token>.pdf,GET,sales.verify_bill_pdf,app/blueprints/sales/_bills_verify.py,64,[no central mapping; inspect local guards]
+/bookings,GET,bookings_page,app/blueprints/sales/bookings.py,243,can_manage_bookings
+/bookings,GET,sales.bookings_page,app/blueprints/sales/bookings.py,243,can_manage_bookings
+/bookings/<int:booking_id>/edit-modal,GET,booking_edit_modal,app/blueprints/sales/bookings.py,313,can_manage_bookings
+/bookings/<int:booking_id>/edit-modal,GET,sales.booking_edit_modal,app/blueprints/sales/bookings.py,313,can_manage_bookings
+/bulk_update_material_unit,POST,bulk_update_material_unit,app/blueprints/misc/materials.py,287,can_manage_materials
+/bulk_update_material_unit,POST,misc.bulk_update_material_unit,app/blueprints/misc/materials.py,287,can_manage_materials
+/c/<token>,GET,ledgers.public_client_ledger,app/blueprints/ledgers/_client_ledger_qr.py,362,[no central mapping; inspect local guards]
+/c/<token>,GET,public_client_ledger,app/blueprints/ledgers/_client_ledger_qr.py,362,[no central mapping; inspect local guards]
+/cash_flow,"GET,POST",cash_flow,app/blueprints/reports/cash.py,276,can_view_cash_flow
+/cash_flow,"GET,POST",reports.cash_flow,app/blueprints/reports/cash.py,276,can_view_cash_flow
+/cash_flow/entry/<int:entry_id>.json,GET,cash_flow_entry_json,app/blueprints/reports/cash.py,234,can_view_cash_flow
+/cash_flow/entry/<int:entry_id>.json,GET,reports.cash_flow_entry_json,app/blueprints/reports/cash.py,234,can_view_cash_flow
+/cash_flow/meta/categories,"GET,POST",cash_flow_categories_meta,app/blueprints/reports/cash.py,99,can_view_cash_flow
+/cash_flow/meta/categories,"GET,POST",reports.cash_flow_categories_meta,app/blueprints/reports/cash.py,99,can_view_cash_flow
+/cash_flow/meta/parties,"GET,POST",cash_flow_parties_meta,app/blueprints/reports/cash.py,194,can_view_cash_flow
+/cash_flow/meta/parties,"GET,POST",reports.cash_flow_parties_meta,app/blueprints/reports/cash.py,194,can_view_cash_flow
+/cash_flow/meta/subcategories,"GET,POST",cash_flow_subcategories_meta,app/blueprints/reports/cash.py,143,can_view_cash_flow
+/cash_flow/meta/subcategories,"GET,POST",reports.cash_flow_subcategories_meta,app/blueprints/reports/cash.py,143,can_view_cash_flow
+/cash_flow_differences,GET,cash_flow_differences,app/blueprints/reports/cash.py,1069,can_view_cash_flow
+/cash_flow_differences,GET,reports.cash_flow_differences,app/blueprints/reports/cash.py,1069,can_view_cash_flow
+/cash_flow_differences/<int:rec_id>,GET,cash_flow_reconciliation_detail,app/blueprints/reports/cash.py,1958,can_view_cash_flow
+/cash_flow_differences/<int:rec_id>,GET,reports.cash_flow_reconciliation_detail,app/blueprints/reports/cash.py,1958,can_view_cash_flow
+/change_password,POST,change_password,app/blueprints/misc/extra.py,125,can_access_settings
+/change_password,POST,misc.change_password,app/blueprints/misc/extra.py,125,can_access_settings
+/client-follow-up/,GET,client_followup.board,blueprints/client_followup/views.py,10,[no central mapping; inspect local guards]
+/client-follow-up/api/alarm_state,GET,client_followup.api_alarm_state,blueprints/client_followup/api.py,351,[no central mapping; inspect local guards]
+/client-follow-up/api/board,GET,client_followup.api_board,blueprints/client_followup/api.py,264,[no central mapping; inspect local guards]
+/client-follow-up/api/clients/search,GET,client_followup.api_clients_search,blueprints/client_followup/api.py,400,can_view_dashboard OR can_manage_grn OR can_view_stock OR can_view_daily OR can_view_history OR can_manage_bookings OR can_manage_payments OR can_manage_sales OR can_view_delivery_rent OR can_view_client_ledger OR can_view_supplier_ledger OR can_view_decision_ledger OR can_manage_pending_bills OR can_view_reports OR can_manage_notifications OR can_import_export OR can_manage_clients OR can_manage_suppliers OR can_manage_materials OR can_manage_delivery_persons OR can_manage_accounts OR can_view_cash_flow OR can_access_settings
+/client-follow-up/api/notes,POST,client_followup.api_create,blueprints/client_followup/api.py,413,[no central mapping; inspect local guards]
+/client-follow-up/api/notes/<int:note_id>/delete,POST,client_followup.api_delete,blueprints/client_followup/api.py,553,[no central mapping; inspect local guards]
+/client-follow-up/api/notes/<int:note_id>/done,POST,client_followup.api_done,blueprints/client_followup/api.py,504,[no central mapping; inspect local guards]
+/client-follow-up/api/notes/<int:note_id>/missed,POST,client_followup.api_missed,blueprints/client_followup/api.py,571,[no central mapping; inspect local guards]
+/client-follow-up/api/notes/<int:note_id>/reopen,POST,client_followup.api_reopen,blueprints/client_followup/api.py,527,[no central mapping; inspect local guards]
+/client-follow-up/api/notes/<int:note_id>/snooze,POST,client_followup.api_snooze,blueprints/client_followup/api.py,471,[no central mapping; inspect local guards]
+/client-follow-up/api/tabs,GET,client_followup.api_tabs_list,blueprints/client_followup/api.py,95,[no central mapping; inspect local guards]
+/client-follow-up/api/tabs,POST,client_followup.api_tabs_create,blueprints/client_followup/api.py,110,[no central mapping; inspect local guards]
+/client-follow-up/api/tabs/<int:tab_id>/delete,POST,client_followup.api_tabs_delete,blueprints/client_followup/api.py,217,[no central mapping; inspect local guards]
+/client-follow-up/api/tabs/<int:tab_id>/update,POST,client_followup.api_tabs_update,blueprints/client_followup/api.py,161,[no central mapping; inspect local guards]
+/client-ledger/categories,GET,manage_client_categories,app/blueprints/masters/client_categories.py,57,can_manage_clients
+/client-ledger/categories,GET,masters.manage_client_categories,app/blueprints/masters/client_categories.py,57,can_manage_clients
+/client-ledger/categories,POST,masters.add_client_category,app/blueprints/masters/client_categories.py,78,can_manage_clients
+/client-ledger/categories/<int:category_id>/delete,POST,delete_client_category,app/blueprints/masters/client_categories.py,187,can_manage_clients
+/client-ledger/categories/<int:category_id>/delete,POST,masters.delete_client_category,app/blueprints/masters/client_categories.py,187,can_manage_clients
+/client-ledger/categories/<int:category_id>/rename,POST,masters.rename_client_category,app/blueprints/masters/client_categories.py,110,can_manage_clients
+/client-ledger/categories/<int:category_id>/rename,POST,rename_client_category,app/blueprints/masters/client_categories.py,110,can_manage_clients
+/client-ledger/categories/<int:category_id>/toggle,POST,masters.toggle_client_category,app/blueprints/masters/client_categories.py,151,can_manage_clients
+/client-ledger/categories/<int:category_id>/toggle,POST,toggle_client_category,app/blueprints/masters/client_categories.py,151,can_manage_clients
+/client-ledger/categories/add,POST,add_client_category,app/blueprints/masters/client_categories.py,78,can_manage_clients
+/client-ledger/categories/add,POST,masters.add_client_category,app/blueprints/masters/client_categories.py,78,can_manage_clients
+/client_booking_cancel/<int:client_id>,POST,client_booking_cancel,app/blueprints/ledgers/booking_cancel.py,4,can_manage_bookings
+/client_booking_cancel/<int:client_id>,POST,ledgers.client_booking_cancel,app/blueprints/ledgers/booking_cancel.py,4,can_manage_bookings
+/client_booking_cancel_revert/<int:client_id>/<int:entry_id>,POST,client_booking_cancel_revert,app/blueprints/ledgers/booking_cancel.py,154,can_manage_bookings
+/client_booking_cancel_revert/<int:client_id>/<int:entry_id>,POST,ledgers.client_booking_cancel_revert,app/blueprints/ledgers/booking_cancel.py,154,can_manage_bookings
+/client_ledger/<int:id>,GET,client_ledger,app/blueprints/ledgers/_client_client_ledger.py,4,can_view_client_ledger
+/client_ledger/<int:id>,GET,ledgers.client_ledger,app/blueprints/ledgers/_client_client_ledger.py,4,can_view_client_ledger
+/client_ledger_qr/<int:client_id>,"GET,POST",client_ledger_qr,app/blueprints/ledgers/_client_ledger_qr.py,260,can_manage_clients
+/client_ledger_qr/<int:client_id>,"GET,POST",ledgers.client_ledger_qr,app/blueprints/ledgers/_client_ledger_qr.py,260,can_manage_clients
+/client_ledger_qr/<int:client_id>/dialog,GET,client_ledger_qr_dialog,app/blueprints/ledgers/_client_ledger_qr.py,201,can_manage_clients
+/client_ledger_qr/<int:client_id>/dialog,GET,ledgers.client_ledger_qr_dialog,app/blueprints/ledgers/_client_ledger_qr.py,201,can_manage_clients
+/client_opening_balance/<int:id>,POST,client_opening_balance,app/blueprints/masters/client_opening_balance.py,3,can_manage_clients
+/client_opening_balance/<int:id>,POST,masters.client_opening_balance,app/blueprints/masters/client_opening_balance.py,3,can_manage_clients
+/client_toggle_active/<int:client_id>,POST,client_toggle_active,app/blueprints/ledgers/_client_client_toggle_active.py,5,can_manage_clients
+/client_toggle_active/<int:client_id>,POST,ledgers.client_toggle_active,app/blueprints/ledgers/_client_client_toggle_active.py,5,can_manage_clients
+/clients,GET,clients,app/blueprints/masters/clients.py,3,can_view_client_ledger
+/clients,GET,masters.clients,app/blueprints/masters/clients.py,3,can_view_client_ledger
+/clients/<int:client_id>/modals,GET,client_modals,app/blueprints/masters/clients.py,107,can_manage_clients
+/clients/<int:client_id>/modals,GET,masters.client_modals,app/blueprints/masters/clients.py,107,can_manage_clients
+/clients/activate_all,POST,activate_all_clients,app/blueprints/masters/activate_all_clients.py,3,can_manage_clients
+/clients/activate_all,POST,masters.activate_all_clients,app/blueprints/masters/activate_all_clients.py,3,can_manage_clients
+/current_payables,GET,reports.unpaid_transactions_page,app/blueprints/reports/_profit_unpaid_transactions_page.py,80,can_view_reports
+/current_payables,GET,unpaid_transactions_page,app/blueprints/reports/_profit_unpaid_transactions_page.py,80,can_view_reports
+/daily_reconciliation,"GET,POST",daily_reconciliation,app/blueprints/reports/cash.py,1274,can_view_cash_flow
+/daily_reconciliation,"GET,POST",reports.daily_reconciliation,app/blueprints/reports/cash.py,1274,can_view_cash_flow
+/daily_reconciliation/differences,"GET,POST",daily_reconciliation_differences,app/blueprints/reports/cash.py,1405,can_view_cash_flow
+/daily_reconciliation/differences,"GET,POST",reports.daily_reconciliation_differences,app/blueprints/reports/cash.py,1405,can_view_cash_flow
+/daily_reconciliation/differences/<int:difference_id>/resolve,POST,daily_reconciliation_resolve_difference,app/blueprints/reports/cash.py,1391,[no central mapping; inspect local guards]
+/daily_reconciliation/differences/<int:difference_id>/resolve,POST,reports.daily_reconciliation_resolve_difference,app/blueprints/reports/cash.py,1391,[no central mapping; inspect local guards]
+/daily_transactions,GET,daily_transactions_redirect,app/blueprints/reports/_profit_daily_transactions_redirect.py,4,can_view_daily
+/daily_transactions,GET,reports.daily_transactions_redirect,app/blueprints/reports/_profit_daily_transactions_redirect.py,4,can_view_daily
+/data_lab/,"GET,POST",data_lab.upload,blueprints/data_lab.py,65,can_import_export
+/data_lab/basket,GET,data_lab.view_basket,blueprints/data_lab.py,217,can_import_export
+/data_lab/correct_bill,POST,data_lab.correct_bill,blueprints/data_lab.py,228,can_import_export
+/data_lab/legacy_import,POST,data_lab.legacy_import,blueprints/data_lab.py,247,can_import_export
+/data_wipe_preview,POST,data_wipe_preview,app/blueprints/misc/_wipe_data_wipe_preview.py,4,[no central mapping; inspect local guards]
+/data_wipe_preview,POST,misc.data_wipe_preview,app/blueprints/misc/_wipe_data_wipe_preview.py,4,[no central mapping; inspect local guards]
+/debug/db,GET,debug_db,app/blueprints/system/settings.py,5,[no central mapping; inspect local guards]
+/debug/db,GET,system.debug_db,app/blueprints/system/settings.py,5,[no central mapping; inspect local guards]
+/debug/recent_errors,GET,recent_errors_feed,app/blueprints/system/extra.py,12,[no central mapping; inspect local guards]
+/debug/recent_errors,GET,system.recent_errors_feed,app/blueprints/system/extra.py,12,[no central mapping; inspect local guards]
+/decision_ledger,GET,decision_ledger,app/blueprints/ledgers/other.py,243,can_view_decision_ledger
+/decision_ledger,GET,ledgers.decision_ledger,app/blueprints/ledgers/other.py,243,can_view_decision_ledger
+/delete_all_data,POST,delete_all_data,app/blueprints/misc/extra.py,139,[no central mapping; inspect local guards]
+/delete_all_data,POST,misc.delete_all_data,app/blueprints/misc/extra.py,139,[no central mapping; inspect local guards]
+/delete_bill/<string:type>/<int:id>,POST,delete_bill,app/blueprints/sales/_bills_delete_bill.py,4,can_manage_sales
+/delete_bill/<string:type>/<int:id>,POST,sales.delete_bill,app/blueprints/sales/_bills_delete_bill.py,4,can_manage_sales
+/delete_client/<int:id>,POST,delete_client,app/blueprints/masters/delete_client.py,3,can_manage_clients
+/delete_client/<int:id>,POST,masters.delete_client,app/blueprints/masters/delete_client.py,3,can_manage_clients
+/delete_entry/<int:id>,POST,delete_entry,app/blueprints/ops/_dispatch_delete_entry.py,8,can_view_daily
+/delete_entry/<int:id>,POST,ops.delete_entry,app/blueprints/ops/_dispatch_delete_entry.py,8,can_view_daily
+/delete_material/<int:id>,POST,delete_material,app/blueprints/misc/materials.py,387,can_manage_materials
+/delete_material/<int:id>,POST,misc.delete_material,app/blueprints/misc/materials.py,387,can_manage_materials
+/delete_pending_bill/<int:id>,POST,delete_pending_bill,app/blueprints/misc/pending.py,96,can_manage_pending_bills
+/delete_pending_bill/<int:id>,POST,misc.delete_pending_bill,app/blueprints/misc/pending.py,96,can_manage_pending_bills
+/delete_selected_data,POST,delete_selected_data,app/blueprints/misc/_wipe_delete_selected_data.py,44,[no central mapping; inspect local guards]
+/delete_selected_data,POST,misc.delete_selected_data,app/blueprints/misc/_wipe_delete_selected_data.py,44,[no central mapping; inspect local guards]
+/delete_supplier/<int:id>,POST,delete_supplier,app/blueprints/masters/delete_supplier.py,5,can_manage_suppliers
+/delete_supplier/<int:id>,POST,masters.delete_supplier,app/blueprints/masters/delete_supplier.py,5,can_manage_suppliers
+/delete_supplier_payment/<int:id>,POST,delete_supplier_payment,app/blueprints/misc/suppliers.py,348,can_manage_suppliers
+/delete_supplier_payment/<int:id>,POST,misc.delete_supplier_payment,app/blueprints/misc/suppliers.py,348,can_manage_suppliers
+/delete_transaction/<string:type>/<int:id>,POST,delete_transaction,app/blueprints/sales/_bills_void_transaction.py,77,[no central mapping; inspect local guards]
+/delete_transaction/<string:type>/<int:id>,POST,sales.delete_transaction,app/blueprints/sales/_bills_void_transaction.py,77,[no central mapping; inspect local guards]
+/delete_user/<int:id>,POST,delete_user,app/blueprints/misc/users_settings.py,135,[no central mapping; inspect local guards]
+/delete_user/<int:id>,POST,misc.delete_user,app/blueprints/misc/users_settings.py,135,[no central mapping; inspect local guards]
+/delivery_ledger/<int:id>,GET,delivery_person_ledger,app/blueprints/ledgers/delivery_person.py,91,can_view_delivery_rent OR can_view_client_ledger
+/delivery_ledger/<int:id>,GET,ledgers.delivery_person_ledger,app/blueprints/ledgers/delivery_person.py,91,can_view_delivery_rent OR can_view_client_ledger
+/delivery_person_ledger/<int:id>,GET,ledgers.delivery_person_ledger,app/blueprints/ledgers/delivery_person.py,91,can_view_delivery_rent OR can_view_client_ledger
+/delivery_person_ledger/<int:id>/pay,POST,ledgers.settle_delivery_person,app/blueprints/ledgers/delivery_person.py,128,can_manage_sales
+/delivery_person_ledger/<int:id>/pay,POST,settle_delivery_person,app/blueprints/ledgers/delivery_person.py,128,can_manage_sales
+/delivery_person_opening_balance/<int:id>,POST,delivery_person_opening_balance,app/blueprints/ledgers/delivery_person.py,111,can_manage_delivery_persons
+/delivery_person_opening_balance/<int:id>,POST,ledgers.delivery_person_opening_balance,app/blueprints/ledgers/delivery_person.py,111,can_manage_delivery_persons
+/delivery_person_payments/<int:id>/edit,POST,edit_delivery_person_payment,app/blueprints/ledgers/delivery_person.py,172,can_manage_sales
+/delivery_person_payments/<int:id>/edit,POST,ledgers.edit_delivery_person_payment,app/blueprints/ledgers/delivery_person.py,172,can_manage_sales
+/delivery_person_payments/<int:id>/void,POST,ledgers.void_delivery_person_payment,app/blueprints/ledgers/delivery_person.py,210,can_manage_sales
+/delivery_person_payments/<int:id>/void,POST,void_delivery_person_payment,app/blueprints/ledgers/delivery_person.py,210,can_manage_sales
+/delivery_persons,GET,delivery_persons_page,app/blueprints/masters/delivery_persons_page.py,3,can_manage_delivery_persons
+/delivery_persons,GET,masters.delivery_persons_page,app/blueprints/masters/delivery_persons_page.py,3,can_manage_delivery_persons
+/delivery_persons/add,POST,add_delivery_person,app/blueprints/masters/add_delivery_person.py,3,can_manage_delivery_persons
+/delivery_persons/add,POST,masters.add_delivery_person,app/blueprints/masters/add_delivery_person.py,3,can_manage_delivery_persons
+/delivery_persons/edit/<int:id>,POST,edit_delivery_person,app/blueprints/masters/edit_delivery_person.py,3,can_manage_delivery_persons
+/delivery_persons/edit/<int:id>,POST,masters.edit_delivery_person,app/blueprints/masters/edit_delivery_person.py,3,can_manage_delivery_persons
+/delivery_persons/toggle/<int:id>,POST,masters.toggle_delivery_person,app/blueprints/masters/toggle_delivery_person.py,3,can_manage_delivery_persons
+/delivery_persons/toggle/<int:id>,POST,toggle_delivery_person,app/blueprints/masters/toggle_delivery_person.py,3,can_manage_delivery_persons
+/delivery_rents,GET,delivery_rents_page,app/blueprints/ops/delivery.py,58,can_view_delivery_rent
+/delivery_rents,GET,ops.delivery_rents_page,app/blueprints/ops/delivery.py,58,can_view_delivery_rent
+/delivery_rents/group/<path:group_key>,GET,delivery_rent_group,app/blueprints/ops/delivery.py,108,can_view_delivery_rent
+/delivery_rents/group/<path:group_key>,GET,ops.delivery_rent_group,app/blueprints/ops/delivery.py,108,can_view_delivery_rent
+/delivery_rents/pay/<int:alloc_id>,POST,ops.pay_delivery_rent,app/blueprints/ops/delivery.py,159,can_manage_sales
+/delivery_rents/pay/<int:alloc_id>,POST,pay_delivery_rent,app/blueprints/ops/delivery.py,159,can_manage_sales
+/delivery_rents/pay_driver/<int:person_id>,POST,ops.pay_delivery_person_rent,app/blueprints/ops/delivery.py,203,can_manage_sales
+/delivery_rents/pay_driver/<int:person_id>,POST,pay_delivery_person_rent,app/blueprints/ops/delivery.py,203,can_manage_sales
+/delivery_rents/void/<int:id>,POST,ops.void_delivery_rent,app/blueprints/ops/delivery.py,139,can_manage_sales
+/delivery_rents/void/<int:id>,POST,void_delivery_rent,app/blueprints/ops/delivery.py,139,can_manage_sales
+/direct_sales,GET,direct_sales_page,app/blueprints/sales/_direct_sales_direct_sales_page.py,111,can_manage_sales
+/direct_sales,GET,sales.direct_sales_page,app/blueprints/sales/_direct_sales_direct_sales_page.py,111,can_manage_sales
+/direct_sales/<int:sale_id>/edit-modal,GET,direct_sale_edit_modal,app/blueprints/sales/_direct_sales_direct_sales_edit_modal.py,5,can_manage_sales
+/direct_sales/<int:sale_id>/edit-modal,GET,sales.direct_sale_edit_modal,app/blueprints/sales/_direct_sales_direct_sales_edit_modal.py,5,can_manage_sales
+/direct_sales/hold,POST,hold_direct_sale,app/blueprints/sales/_direct_sales_hold_direct_sale.py,4,can_manage_sales
+/direct_sales/hold,POST,sales.hold_direct_sale,app/blueprints/sales/_direct_sales_hold_direct_sale.py,4,can_manage_sales
+/direct_sales/hold/<int:draft_id>/delete,POST,delete_direct_sale_draft,app/blueprints/sales/_direct_sales_delete_direct_sale_draft.py,4,can_manage_sales
+/direct_sales/hold/<int:draft_id>/delete,POST,sales.delete_direct_sale_draft,app/blueprints/sales/_direct_sales_delete_direct_sale_draft.py,4,can_manage_sales
+/direct_sales/hold/<int:draft_id>/resume,POST,resume_direct_sale_draft,app/blueprints/sales/_direct_sales_resume_direct_sale_draft.py,4,can_manage_sales
+/direct_sales/hold/<int:draft_id>/resume,POST,sales.resume_direct_sale_draft,app/blueprints/sales/_direct_sales_resume_direct_sale_draft.py,4,can_manage_sales
+/dispatching,GET,dispatching,app/blueprints/ops/_dispatch_dispatching.py,4,can_view_daily
+/dispatching,GET,ops.dispatching,app/blueprints/ops/_dispatch_dispatching.py,4,can_view_daily
+/download_client_clearance/<int:id>,GET,download_client_clearance,app/blueprints/ledgers/_client_download_client_clearance.py,4,can_view_client_ledger
+/download_client_clearance/<int:id>,GET,ledgers.download_client_clearance,app/blueprints/ledgers/_client_download_client_clearance.py,4,can_view_client_ledger
+/download_client_ledger/<int:id>,GET,download_client_ledger,app/blueprints/ledgers/_client_download_client_ledger.py,4,can_view_client_ledger
+/download_client_ledger/<int:id>,GET,ledgers.download_client_ledger,app/blueprints/ledgers/_client_download_client_ledger.py,4,can_view_client_ledger
+/download_delivery_person_ledger/<int:id>,GET,download_delivery_person_ledger,app/blueprints/ledgers/delivery_person.py,237,can_view_delivery_rent OR can_view_client_ledger
+/download_delivery_person_ledger/<int:id>,GET,ledgers.download_delivery_person_ledger,app/blueprints/ledgers/delivery_person.py,237,can_view_delivery_rent OR can_view_client_ledger
+/download_full_client_history/<int:id>,GET,download_full_client_history,app/blueprints/ledgers/_client_download_full_client_history.py,4,can_view_client_ledger
+/download_full_client_history/<int:id>,GET,ledgers.download_full_client_history,app/blueprints/ledgers/_client_download_full_client_history.py,4,can_view_client_ledger
+/download_invoice/<path:bill_no>,GET,download_invoice,app/blueprints/sales/_bills_download_invoice.py,739,can_view_history
+/download_invoice/<path:bill_no>,GET,sales.download_invoice,app/blueprints/sales/_bills_download_invoice.py,739,can_view_history
+/download_supplier_ledger/<int:id>,GET,download_supplier_ledger,app/blueprints/misc/suppliers.py,84,can_view_supplier_ledger
+/download_supplier_ledger/<int:id>,GET,misc.download_supplier_ledger,app/blueprints/misc/suppliers.py,84,can_view_supplier_ledger
+/download_supplier_payment/<int:payment_id>,GET,download_supplier_payment,app/blueprints/misc/suppliers.py,190,can_view_supplier_ledger
+/download_supplier_payment/<int:payment_id>,GET,misc.download_supplier_payment,app/blueprints/misc/suppliers.py,190,can_view_supplier_ledger
+/edit_bill/Booking/<int:id>,POST,edit_booking,app/blueprints/sales/bookings.py,495,can_manage_bookings
+/edit_bill/Booking/<int:id>,POST,sales.edit_booking,app/blueprints/sales/bookings.py,495,can_manage_bookings
+/edit_bill/DirectSale/<int:id>,POST,edit_direct_sale,app/blueprints/sales/_direct_sales_edit_direct_sale.py,5,can_manage_sales
+/edit_bill/DirectSale/<int:id>,POST,sales.edit_direct_sale,app/blueprints/sales/_direct_sales_edit_direct_sale.py,5,can_manage_sales
+/edit_bill/Payment/<int:id>,POST,edit_payment,app/blueprints/sales/payments.py,164,can_manage_payments
+/edit_bill/Payment/<int:id>,POST,sales.edit_payment,app/blueprints/sales/payments.py,164,can_manage_payments
+/edit_client/<int:id>,POST,edit_client,app/blueprints/masters/edit_client.py,4,can_manage_clients
+/edit_client/<int:id>,POST,masters.edit_client,app/blueprints/masters/edit_client.py,4,can_manage_clients
+/edit_entry/<int:id>,POST,edit_entry,app/blueprints/ops/_dispatch_edit_entry.py,8,can_view_daily
+/edit_entry/<int:id>,POST,ops.edit_entry,app/blueprints/ops/_dispatch_edit_entry.py,8,can_view_daily
+/edit_grn/<int:id>,"GET,POST",edit_grn,app/blueprints/misc/pending.py,185,can_manage_grn
+/edit_grn/<int:id>,"GET,POST",misc.edit_grn,app/blueprints/misc/pending.py,185,can_manage_grn
+/edit_ledger_transaction/<string:trans_type>/<int:trans_id>,POST,edit_ledger_transaction,app/blueprints/sales/_bills_edit_ledger_transaction.py,4,[no central mapping; inspect local guards]
+/edit_ledger_transaction/<string:trans_type>/<int:trans_id>,POST,sales.edit_ledger_transaction,app/blueprints/sales/_bills_edit_ledger_transaction.py,4,[no central mapping; inspect local guards]
+/edit_material/<int:id>,POST,edit_material,app/blueprints/misc/materials.py,173,can_manage_materials
+/edit_material/<int:id>,POST,misc.edit_material,app/blueprints/misc/materials.py,173,can_manage_materials
+/edit_material_return/<int:id>,POST,edit_material_return,app/blueprints/sales/returns.py,446,[no central mapping; inspect local guards]
+/edit_material_return/<int:id>,POST,sales.edit_material_return,app/blueprints/sales/returns.py,446,[no central mapping; inspect local guards]
+/edit_pending_bill/<int:id>,POST,edit_pending_bill,app/blueprints/misc/pending.py,48,can_manage_pending_bills
+/edit_pending_bill/<int:id>,POST,misc.edit_pending_bill,app/blueprints/misc/pending.py,48,can_manage_pending_bills
+/edit_supplier/<int:id>,POST,edit_supplier,app/blueprints/masters/edit_supplier.py,4,can_manage_suppliers
+/edit_supplier/<int:id>,POST,masters.edit_supplier,app/blueprints/masters/edit_supplier.py,4,can_manage_suppliers
+/edit_supplier_payment/<int:id>,POST,edit_supplier_payment,app/blueprints/misc/suppliers.py,314,can_manage_suppliers
+/edit_supplier_payment/<int:id>,POST,misc.edit_supplier_payment,app/blueprints/misc/suppliers.py,314,can_manage_suppliers
+/edit_user_permissions/<int:id>,POST,edit_user_permissions,app/blueprints/misc/users_settings.py,105,[no central mapping; inspect local guards]
+/edit_user_permissions/<int:id>,POST,misc.edit_user_permissions,app/blueprints/misc/users_settings.py,105,[no central mapping; inspect local guards]
+/export_clients,GET,export_clients,app/blueprints/misc/users_settings.py,5,[no central mapping; inspect local guards]
+/export_clients,GET,misc.export_clients,app/blueprints/misc/users_settings.py,5,[no central mapping; inspect local guards]
+/export_current_payables,GET,export_current_payables,app/blueprints/reports/_profit_unpaid_transactions_page.py,171,can_view_reports
+/export_current_payables,GET,reports.export_current_payables,app/blueprints/reports/_profit_unpaid_transactions_page.py,171,can_view_reports
+/export_grn,GET,export_grn,app/blueprints/misc/pending.py,538,can_manage_grn
+/export_grn,GET,misc.export_grn,app/blueprints/misc/pending.py,538,can_manage_grn
+/export_pending_bills,GET,export_pending_bills,app/blueprints/misc/pending.py,118,can_manage_pending_bills
+/export_pending_bills,GET,misc.export_pending_bills,app/blueprints/misc/pending.py,118,can_manage_pending_bills
+/export_unpaid_transactions,GET,export_unpaid_transactions,app/blueprints/misc/extra.py,29,can_view_reports
+/export_unpaid_transactions,GET,misc.export_unpaid_transactions,app/blueprints/misc/extra.py,29,can_view_reports
+/financial_details,GET,financial_details,app/blueprints/reports/_profit_financial_details.py,4,can_view_reports
+/financial_details,GET,reports.financial_details,app/blueprints/reports/_profit_financial_details.py,4,can_view_reports
+/financial_ledger/<int:client_id>,GET,financial_ledger_details,app/blueprints/ledgers/_client_financial_ledger_details.py,4,can_view_client_ledger
+/financial_ledger/<int:client_id>,GET,ledgers.financial_ledger_details,app/blueprints/ledgers/_client_financial_ledger_details.py,4,can_view_client_ledger
+/financial_tracker,GET,financial_tracker,app/blueprints/reports/cash.py,1926,can_view_cash_flow
+/financial_tracker,GET,reports.financial_tracker,app/blueprints/reports/cash.py,1926,can_view_cash_flow
+/fix_system_issues,GET,fix_system_issues,app/blueprints/misc/extra.py,41,[no central mapping; inspect local guards]
+/fix_system_issues,GET,misc.fix_system_issues,app/blueprints/misc/extra.py,41,[no central mapping; inspect local guards]
+/generate_dummy_data,GET,generate_dummy_data,app/blueprints/misc/extra.py,145,[no central mapping; inspect local guards]
+/generate_dummy_data,GET,misc.generate_dummy_data,app/blueprints/misc/extra.py,145,[no central mapping; inspect local guards]
+/grn,"GET,POST",grn,app/blueprints/ops/grn.py,95,can_manage_grn
+/grn,"GET,POST",ops.grn,app/blueprints/ops/grn.py,95,can_manage_grn
+/hard_delete_supplier/<int:id>,POST,hard_delete_supplier,app/blueprints/masters/delete_supplier.py,62,can_manage_suppliers
+/hard_delete_supplier/<int:id>,POST,masters.hard_delete_supplier,app/blueprints/masters/delete_supplier.py,62,can_manage_suppliers
+/import_dispatch_data,POST,import_dispatch_data,app/blueprints/ops/_dispatch_import_dispatch_data.py,4,can_view_daily
+/import_dispatch_data,POST,ops.import_dispatch_data,app/blueprints/ops/_dispatch_import_dispatch_data.py,4,can_view_daily
+/import_export/,GET,import_export.import_export_page,blueprints/import_export/_pages_import_export_page.py,4,can_import_export
+/import_export/email_file,POST,import_export.email_file,blueprints/import_export/_pages_email_file.py,4,can_import_export
+/import_export/execute_import,POST,import_export.execute_import,blueprints/import_export/_pages_execute_import.py,4,can_import_export
+/import_export/export,GET,import_export.export_data,blueprints/import_export/_pages_export_data.py,8,can_import_export
+/import_export/export_excel_all,GET,import_export.export_excel_all,blueprints/import_export/hash_io.py,294,can_import_export
+/import_export/full_db_export,GET,import_export.full_db_export,blueprints/import_export/_pages_full_db.py,200,[no central mapping; inspect local guards]
+/import_export/full_db_import,POST,import_export.full_db_import,blueprints/import_export/_pages_full_db.py,252,[no central mapping; inspect local guards]
+/import_export/full_db_import_report/<report_name>,GET,import_export.full_db_import_report,blueprints/import_export/_pages_full_db.py,571,[no central mapping; inspect local guards]
+/import_export/full_db_import_status,GET,import_export.full_db_import_status,blueprints/import_export/_pages_full_db.py,158,[no central mapping; inspect local guards]
+/import_export/full_raw_export,GET,import_export.full_raw_export,blueprints/import_export/_pages_full_raw_export.py,4,can_import_export
+/import_export/full_raw_import,POST,import_export.full_raw_import,blueprints/import_export/_pages_full_raw_import.py,4,can_import_export
+/import_export/full_raw_import_history,"GET,POST",import_export.full_raw_import_history,blueprints/import_export/_pages_full_raw_import_history.py,4,can_import_export
+/import_export/full_raw_import_history_export,GET,import_export.full_raw_import_history_export,blueprints/import_export/progress.py,18,[no central mapping; inspect local guards]
+/import_export/full_raw_import_report/<report_name>,GET,import_export.full_raw_import_report,blueprints/import_export/triage.py,79,can_import_export
+/import_export/history,GET,import_browse_history,app/services/import_jobs.py,288,can_import_export
+/import_export/jobs/<int:job_id>/cancel,POST,import_cancel_job,app/services/import_jobs.py,311,can_import_export
+/import_export/jobs/<int:job_id>/history,GET,import_job_history,app/services/import_jobs.py,268,can_import_export
+/import_export/jobs/<int:job_id>/progress,GET,import_job_progress,app/services/import_jobs.py,241,can_import_export
+/import_export/master/export,GET,import_export.export_master,blueprints/import_export/misc_helpers.py,222,can_import_export
+/import_export/master/import,POST,import_export.import_master,blueprints/import_export/misc_helpers.py,335,can_import_export
+/import_export/master/import/start,POST,import_export.master_import_start,blueprints/import_export/misc_helpers.py,282,can_import_export
+/import_export/master/import/status/<job_id>,GET,import_export.master_import_status,blueprints/import_export/progress.py,56,can_import_export
+/import_export/preview,POST,import_export.preview_import,blueprints/import_export/_pages_preview_import.py,4,can_import_export
+/import_export/template/<dataset>,GET,import_export.get_template,blueprints/import_export/_pages_get_template.py,4,can_import_export
+/import_export/tenant_db_export,GET,import_export.tenant_db_export,blueprints/import_export/_pages_tenant_db_export.py,4,can_import_export
+/import_export/tenant_db_restore,POST,import_export.tenant_db_restore,blueprints/import_export/scope.py,97,can_import_export
+/import_export/transfer/export,POST,import_export.transfer_export,blueprints/import_export/misc_helpers.py,165,can_import_export
+/import_export/transfer/import,POST,import_export.transfer_import,blueprints/import_export/_pages_transfer_import.py,77,can_import_export
+/import_export/upload,POST,import_upload_file,app/services/import_jobs.py,105,can_import_export
+/import_export/uploads,GET,import_list_uploads,app/services/import_jobs.py,134,can_import_export
+/import_export/uploads/<upload_id>,DELETE,import_delete_upload,app/services/import_jobs.py,154,can_import_export
+/import_export/uploads/<upload_id>,GET,import_get_upload,app/services/import_jobs.py,146,can_import_export
+/import_export/uploads/<upload_id>/start,POST,import_start_job,app/services/import_jobs.py,169,can_import_export
+/import_pending_bills,"GET,POST",import_pending_bills,app/blueprints/misc/pending.py,132,can_manage_pending_bills
+/import_pending_bills,"GET,POST",misc.import_pending_bills,app/blueprints/misc/pending.py,132,can_manage_pending_bills
+/inventory/cement_conversion,GET,inventory.cement_conversion,blueprints/inventory/cement_conversion.py,83,can_view_stock
+/inventory/cement_conversion/<int:conversion_id>,GET,inventory.cement_conversion_detail,blueprints/inventory/cement_conversion.py,300,can_view_stock
+/inventory/cement_conversion/<int:conversion_id>/reverse,POST,inventory.cement_conversion_reverse,blueprints/inventory/cement_conversion.py,312,can_view_stock
+/inventory/cement_conversion/export,GET,inventory.cement_conversion_export,blueprints/inventory/cement_conversion.py,117,[no central mapping; inspect local guards]
+/inventory/cement_conversion/linked_open,GET,inventory.cement_conversion_linked_open,blueprints/inventory/cement_conversion.py,161,[no central mapping; inspect local guards]
+/inventory/cement_conversion/preview,GET,inventory.cement_conversion_preview,blueprints/inventory/cement_conversion.py,178,can_view_stock
+/inventory/cement_conversion/save,POST,inventory.cement_conversion_save,blueprints/inventory/cement_conversion.py,218,can_view_stock
+/inventory/daily_transactions,GET,inventory.daily_transactions,blueprints/inventory/daily.py,4,can_view_daily
+/inventory/inventory_log,GET,inventory.inventory_log,blueprints/inventory/daily.py,333,can_view_history
+/inventory/lost_ledger,GET,inventory.lost_ledger,blueprints/inventory/lost_ledger.py,133,can_view_stock
+/inventory/lost_ledger/add,POST,inventory.lost_ledger_add,blueprints/inventory/lost_ledger.py,352,can_view_stock
+/inventory/lost_ledger/delete/<int:adj_id>,POST,inventory.lost_ledger_delete,blueprints/inventory/lost_ledger.py,512,can_view_stock
+/inventory/lost_ledger/edit/<int:adj_id>,POST,inventory.lost_ledger_edit,blueprints/inventory/lost_ledger.py,437,can_view_stock
+/inventory/lost_ledger/export,GET,inventory.lost_ledger_export,blueprints/inventory/lost_ledger.py,553,can_view_stock
+/inventory/lost_ledger/material_info,GET,inventory.lost_ledger_material_info,blueprints/inventory/lost_ledger.py,308,can_view_stock
+/inventory/stock_summary,GET,inventory.stock_summary,blueprints/inventory/stock.py,10,can_view_stock
+/inventory/stock_summary/save_physical,POST,inventory.stock_summary_save_physical,blueprints/inventory/stock.py,237,can_view_stock
+/ledger,GET,ledger_page,app/blueprints/ledgers/_client_ledger_page.py,4,can_view_client_ledger
+/ledger,GET,ledgers.ledger_page,app/blueprints/ledgers/_client_ledger_page.py,4,can_view_client_ledger
+/ledger/<int:client_id>,GET,financial_ledger,app/blueprints/ledgers/_client_financial_ledger.py,492,can_view_client_ledger
+/ledger/<int:client_id>,GET,ledgers.financial_ledger,app/blueprints/ledgers/_client_financial_ledger.py,492,can_view_client_ledger
+/legacy-migration/,GET,dashboard,app/blueprints/migration.py,13,[no central mapping; inspect local guards]
+/legacy-migration/,GET,legacy_migration.dashboard,app/blueprints/migration.py,13,[no central mapping; inspect local guards]
+/legacy-migration/run/<int:run_id>,GET,legacy_migration.preview,app/blueprints/migration.py,36,[no central mapping; inspect local guards]
+/legacy-migration/run/<int:run_id>,GET,preview,app/blueprints/migration.py,36,[no central mapping; inspect local guards]
+/legacy-migration/run/<int:run_id>/dry-run,POST,dry_run,app/blueprints/migration.py,41,[no central mapping; inspect local guards]
+/legacy-migration/run/<int:run_id>/dry-run,POST,legacy_migration.dry_run,app/blueprints/migration.py,41,[no central mapping; inspect local guards]
+/legacy-migration/run/<int:run_id>/errors.xlsx,GET,errors,app/blueprints/migration.py,52,[no central mapping; inspect local guards]
+/legacy-migration/run/<int:run_id>/errors.xlsx,GET,legacy_migration.errors,app/blueprints/migration.py,52,[no central mapping; inspect local guards]
+/legacy-migration/run/<int:run_id>/import,POST,do_import,app/blueprints/migration.py,45,[no central mapping; inspect local guards]
+/legacy-migration/run/<int:run_id>/import,POST,legacy_migration.do_import,app/blueprints/migration.py,45,[no central mapping; inspect local guards]
+/legacy-migration/template/<kind>,GET,download,app/blueprints/migration.py,19,[no central mapping; inspect local guards]
+/legacy-migration/template/<kind>,GET,legacy_migration.download,app/blueprints/migration.py,19,[no central mapping; inspect local guards]
+/legacy-migration/upload,POST,legacy_migration.upload,app/blueprints/migration.py,26,[no central mapping; inspect local guards]
+/legacy-migration/upload,POST,upload,app/blueprints/migration.py,26,[no central mapping; inspect local guards]
+/login,"GET,POST",auth.login,app/blueprints/auth.py,20,[no central mapping; inspect local guards]
+/login,"GET,POST",login,app/blueprints/auth.py,20,[no central mapping; inspect local guards]
+/logout,POST,auth.logout,app/blueprints/auth.py,268,[no central mapping; inspect local guards]
+/logout,POST,logout,app/blueprints/auth.py,268,[no central mapping; inspect local guards]
+/logs,GET,system.logs_index,app/blueprints/system/logs.py,136,can_access_settings
+/logs/,GET,logs_index,app/blueprints/system/logs.py,136,[no central mapping; inspect local guards]
+/logs/,GET,system.logs_index,app/blueprints/system/logs.py,136,can_access_settings
+/logs/<tab>,GET,logs_page,app/blueprints/system/logs.py,205,can_access_settings
+/logs/<tab>,GET,system.logs_page,app/blueprints/system/logs.py,205,can_access_settings
+/logs/server/download/<path:filename>,GET,logs_download,app/blueprints/system/logs.py,344,[no central mapping; inspect local guards]
+/logs/server/download/<path:filename>,GET,system.logs_download,app/blueprints/system/logs.py,344,can_access_settings
+/lost_ledger,GET,lost_ledger_redirect,app/blueprints/reports/_profit_stock_summary_redirect.py,10,can_view_stock
+/lost_ledger,GET,reports.lost_ledger_redirect,app/blueprints/reports/_profit_stock_summary_redirect.py,10,can_view_stock
+/material_categories/<int:id>/rename,POST,misc.rename_material_category,app/blueprints/misc/materials.py,329,can_manage_materials
+/material_categories/<int:id>/rename,POST,rename_material_category,app/blueprints/misc/materials.py,329,can_manage_materials
+/material_categories/<int:id>/toggle,POST,misc.toggle_material_category,app/blueprints/misc/materials.py,363,can_manage_materials
+/material_categories/<int:id>/toggle,POST,toggle_material_category,app/blueprints/misc/materials.py,363,can_manage_materials
+/material_categories/add,POST,add_material_category,app/blueprints/misc/materials.py,307,can_manage_materials
+/material_categories/add,POST,misc.add_material_category,app/blueprints/misc/materials.py,307,can_manage_materials
+/material_ledger/<int:mat_id>,GET,ledgers.material_ledger_page,app/blueprints/ledgers/other.py,371,can_view_history
+/material_ledger/<int:mat_id>,GET,material_ledger_page,app/blueprints/ledgers/other.py,371,can_view_history
+/material_returns,GET,material_returns_page,app/blueprints/sales/returns.py,114,can_manage_sales
+/material_returns,GET,sales.material_returns_page,app/blueprints/sales/returns.py,114,can_manage_sales
+/materials,GET,masters.materials,app/blueprints/masters/materials.py,3,can_manage_materials
+/materials,GET,materials,app/blueprints/masters/materials.py,3,can_manage_materials
+/materials/activate_all,POST,activate_all_materials,app/blueprints/masters/activate_all_materials.py,3,can_manage_materials
+/materials/activate_all,POST,masters.activate_all_materials,app/blueprints/masters/activate_all_materials.py,3,can_manage_materials
+/materials/rename_label,POST,masters.rename_material_label,app/blueprints/masters/rename_material_label.py,3,can_manage_materials
+/materials/rename_label,POST,rename_material_label,app/blueprints/masters/rename_material_label.py,3,can_manage_materials
+/merge_materials,POST,merge_materials,app/blueprints/misc/materials.py,4,can_manage_materials
+/merge_materials,POST,misc.merge_materials,app/blueprints/misc/materials.py,4,can_manage_materials
+/mixed_transactions,GET,mixed_transactions,app/blueprints/sales/_bills_mixed_transactions.py,4,can_view_reports
+/mixed_transactions,GET,sales.mixed_transactions,app/blueprints/sales/_bills_mixed_transactions.py,4,can_view_reports
+/notifications,GET,notifications_page,app/blueprints/system/notifications.py,4,can_manage_notifications
+/notifications,GET,system.notifications_page,app/blueprints/system/notifications.py,4,can_manage_notifications
+/notifications/ack_reminder/<int:id>,POST,notifications_ack_reminder,app/blueprints/system/notifications.py,428,can_manage_notifications
+/notifications/ack_reminder/<int:id>,POST,system.notifications_ack_reminder,app/blueprints/system/notifications.py,428,can_manage_notifications
+/notifications/add_email,POST,notifications_add_email,app/blueprints/system/notifications.py,88,can_manage_notifications
+/notifications/add_email,POST,system.notifications_add_email,app/blueprints/system/notifications.py,88,can_manage_notifications
+/notifications/bill/<int:bill_id>,GET,notifications_bill_detail,app/blueprints/system/notifications.py,234,can_manage_notifications
+/notifications/bill/<int:bill_id>,GET,system.notifications_bill_detail,app/blueprints/system/notifications.py,234,can_manage_notifications
+/notifications/close_reminder/<int:id>,POST,notifications_close_reminder,app/blueprints/system/notifications.py,190,can_manage_notifications
+/notifications/close_reminder/<int:id>,POST,system.notifications_close_reminder,app/blueprints/system/notifications.py,190,can_manage_notifications
+/notifications/delete_email/<int:id>,POST,notifications_delete_email,app/blueprints/system/notifications.py,115,can_manage_notifications
+/notifications/delete_email/<int:id>,POST,system.notifications_delete_email,app/blueprints/system/notifications.py,115,can_manage_notifications
+/notifications/log_contact/<int:bill_id>,POST,notifications_log_contact,app/blueprints/system/notifications.py,153,can_manage_notifications
+/notifications/log_contact/<int:bill_id>,POST,system.notifications_log_contact,app/blueprints/system/notifications.py,153,can_manage_notifications
+/notifications/mark_paid/<int:bill_id>,POST,notifications_mark_paid,app/blueprints/system/notifications.py,333,can_manage_notifications
+/notifications/mark_paid/<int:bill_id>,POST,system.notifications_mark_paid,app/blueprints/system/notifications.py,333,can_manage_notifications
+/notifications/resolve_due/<int:id>,POST,notifications_resolve_due,app/blueprints/system/notifications.py,359,can_manage_notifications
+/notifications/resolve_due/<int:id>,POST,system.notifications_resolve_due,app/blueprints/system/notifications.py,359,can_manage_notifications
+/notifications/set_reminder/<int:bill_id>,POST,notifications_set_reminder,app/blueprints/system/notifications.py,125,can_manage_notifications
+/notifications/set_reminder/<int:bill_id>,POST,system.notifications_set_reminder,app/blueprints/system/notifications.py,125,can_manage_notifications
+/notifications/set_severity/<int:bill_id>,POST,notifications_set_severity,app/blueprints/system/notifications.py,214,can_manage_notifications
+/notifications/set_severity/<int:bill_id>,POST,system.notifications_set_severity,app/blueprints/system/notifications.py,214,can_manage_notifications
+/notifications/toggle_email/<int:id>,POST,notifications_toggle_email,app/blueprints/system/notifications.py,105,can_manage_notifications
+/notifications/toggle_email/<int:id>,POST,system.notifications_toggle_email,app/blueprints/system/notifications.py,105,can_manage_notifications
+/notifications/upcoming,GET,notifications_upcoming,app/blueprints/system/notifications.py,76,can_manage_notifications
+/notifications/upcoming,GET,system.notifications_upcoming,app/blueprints/system/notifications.py,76,can_manage_notifications
+/party_ledger/<int:id>,GET,misc.party_ledger,app/blueprints/misc/suppliers.py,374,[no central mapping; inspect local guards]
+/party_ledger/<int:id>,GET,party_ledger,app/blueprints/misc/suppliers.py,374,[no central mapping; inspect local guards]
+/pay_supplier,GET,misc.pay_supplier_page,app/blueprints/misc/suppliers.py,4,can_manage_suppliers
+/pay_supplier,GET,pay_supplier_page,app/blueprints/misc/suppliers.py,4,can_manage_suppliers
+/payment-promises/,GET,payment_promises.board,blueprints/payment_promises.py,54,[no central mapping; inspect local guards]
+/payment-promises/api/alarm_state,GET,payment_promises.alarm_state,blueprints/payment_promises.py,181,[no central mapping; inspect local guards]
+/payment-promises/api/board,GET,payment_promises.api_board,blueprints/payment_promises.py,60,[no central mapping; inspect local guards]
+/payment-promises/api/parties/search,GET,payment_promises.parties_search,blueprints/payment_promises.py,107,[no central mapping; inspect local guards]
+/payment-promises/api/promises,POST,payment_promises.create,blueprints/payment_promises.py,190,[no central mapping; inspect local guards]
+/payment-promises/api/promises/<int:id>/complete,POST,payment_promises.complete,blueprints/payment_promises.py,216,[no central mapping; inspect local guards]
+/payment-promises/api/promises/<int:id>/delete,POST,payment_promises.delete,blueprints/payment_promises.py,254,[no central mapping; inspect local guards]
+/payment-promises/api/promises/<int:id>/reset,POST,payment_promises.reset,blueprints/payment_promises.py,230,[no central mapping; inspect local guards]
+/payments,GET,payments_page,app/blueprints/sales/payments.py,4,can_manage_payments
+/payments,GET,sales.payments_page,app/blueprints/sales/payments.py,4,can_manage_payments
+/pending_bills,GET,pending_bills,app/blueprints/sales/_bills_pending_bills.py,4,can_manage_pending_bills
+/pending_bills,GET,sales.pending_bills,app/blueprints/sales/_bills_pending_bills.py,4,can_manage_pending_bills
+/pending_bills/<int:bill_id>/modals,GET,pending_bill_modals,app/blueprints/sales/_bills_pending_bills.py,78,can_manage_pending_bills
+/pending_bills/<int:bill_id>/modals,GET,sales.pending_bill_modals,app/blueprints/sales/_bills_pending_bills.py,78,can_manage_pending_bills
+/profit_reports,GET,profit_reports,app/blueprints/reports/_profit_profit_reports.py,147,can_view_reports
+/profit_reports,GET,reports.profit_reports,app/blueprints/reports/_profit_profit_reports.py,147,can_view_reports
+/profit_reports/export/excel,GET,profit_report_excel,app/blueprints/reports/_profit_profit_reports.py,228,[no central mapping; inspect local guards]
+/profit_reports/export/excel,GET,reports.profit_report_excel,app/blueprints/reports/_profit_profit_reports.py,228,[no central mapping; inspect local guards]
+/profit_reports/export/pdf,GET,profit_report_pdf,app/blueprints/reports/_profit_profit_reports.py,198,[no central mapping; inspect local guards]
+/profit_reports/export/pdf,GET,reports.profit_report_pdf,app/blueprints/reports/_profit_profit_reports.py,198,[no central mapping; inspect local guards]
+/profit_reports/transaction/<string:document_type>/<int:document_id>,GET,profit_transaction_detail,app/blueprints/reports/_profit_profit_reports.py,179,[no central mapping; inspect local guards]
+/profit_reports/transaction/<string:document_type>/<int:document_id>,GET,reports.profit_transaction_detail,app/blueprints/reports/_profit_profit_reports.py,179,[no central mapping; inspect local guards]
+/reclaim_client/<int:id>,POST,masters.reclaim_client,app/blueprints/masters/reclaim_client.py,4,can_manage_clients
+/reclaim_client/<int:id>,POST,reclaim_client,app/blueprints/masters/reclaim_client.py,4,can_manage_clients
+/reclaim_supplier_ledger/<int:id>,POST,masters.reclaim_supplier_ledger,app/blueprints/masters/shift_supplier_ledger.py,240,can_manage_suppliers
+/reclaim_supplier_ledger/<int:id>,POST,reclaim_supplier_ledger,app/blueprints/masters/shift_supplier_ledger.py,240,can_manage_suppliers
+/reconcile_data,POST,misc.reconcile_data,app/blueprints/misc/_wipe_reconcile_data.py,4,[no central mapping; inspect local guards]
+/reconcile_data,POST,reconcile_data,app/blueprints/misc/_wipe_reconcile_data.py,4,[no central mapping; inspect local guards]
+/root/backup-settings,GET,auth.root_backup_settings,app/blueprints/auth.py,279,[no central mapping; inspect local guards]
+/root/backup-settings,GET,root_backup_settings,app/blueprints/auth.py,279,[no central mapping; inspect local guards]
+/root/backup-settings/history/clear,POST,auth.root_backup_settings_history_clear,app/blueprints/auth.py,358,[no central mapping; inspect local guards]
+/root/backup-settings/history/clear,POST,root_backup_settings_history_clear,app/blueprints/auth.py,358,[no central mapping; inspect local guards]
+/root/backup-settings/history/download/<int:history_id>,GET,auth.root_backup_settings_history_download,app/blueprints/auth.py,325,[no central mapping; inspect local guards]
+/root/backup-settings/history/download/<int:history_id>,GET,root_backup_settings_history_download,app/blueprints/auth.py,325,[no central mapping; inspect local guards]
+/root/backup-settings/save,POST,auth.root_backup_settings_save,app/blueprints/auth.py,288,[no central mapping; inspect local guards]
+/root/backup-settings/save,POST,root_backup_settings_save,app/blueprints/auth.py,288,[no central mapping; inspect local guards]
+/root/backup-settings/send-now,POST,auth.root_backup_settings_send_now,app/blueprints/auth.py,316,[no central mapping; inspect local guards]
+/root/backup-settings/send-now,POST,root_backup_settings_send_now,app/blueprints/auth.py,316,[no central mapping; inspect local guards]
+/root/recovery,"GET,POST",auth.root_recovery,app/blueprints/auth.py,186,[no central mapping; inspect local guards]
+/root/recovery,"GET,POST",root_recovery,app/blueprints/auth.py,186,[no central mapping; inspect local guards]
+/root/recovery_codes,"GET,POST",auth.root_recovery_codes,app/blueprints/auth.py,228,[no central mapping; inspect local guards]
+/root/recovery_codes,"GET,POST",root_recovery_codes,app/blueprints/auth.py,228,[no central mapping; inspect local guards]
+/services,GET,masters.services,app/blueprints/masters/services.py,97,can_manage_materials
+/services,GET,services,app/blueprints/masters/services.py,97,can_manage_materials
+/services/add,POST,add_service,app/blueprints/masters/services.py,173,can_manage_materials
+/services/add,POST,masters.add_service,app/blueprints/masters/services.py,173,can_manage_materials
+/services/delete/<int:id>,POST,delete_service,app/blueprints/masters/services.py,264,can_manage_materials
+/services/delete/<int:id>,POST,masters.delete_service,app/blueprints/masters/services.py,264,can_manage_materials
+/services/edit/<int:id>,POST,edit_service,app/blueprints/masters/services.py,203,can_manage_materials
+/services/edit/<int:id>,POST,masters.edit_service,app/blueprints/masters/services.py,203,can_manage_materials
+/services/merge,POST,masters.merge_services,app/blueprints/masters/services.py,443,can_manage_materials
+/services/merge,POST,merge_services,app/blueprints/masters/services.py,443,can_manage_materials
+/services/migrate,POST,masters.migrate_rent_to_services,app/blueprints/masters/services.py,341,can_manage_materials
+/services/migrate,POST,migrate_rent_to_services,app/blueprints/masters/services.py,341,can_manage_materials
+/services/toggle/<int:id>,POST,masters.toggle_service,app/blueprints/masters/services.py,245,can_manage_materials
+/services/toggle/<int:id>,POST,toggle_service,app/blueprints/masters/services.py,245,can_manage_materials
+/settings,GET,settings,app/blueprints/system/settings.py,24,can_access_settings
+/settings,GET,system.settings,app/blueprints/system/settings.py,24,can_access_settings
+/settings/activity,GET,activity_log_page,app/blueprints/system/settings.py,71,can_access_settings
+/settings/activity,GET,system.activity_log_page,app/blueprints/system/settings.py,71,can_access_settings
+/settings/daily-backup,GET,daily_backup_settings,app/blueprints/system/daily_backup.py,28,[no central mapping; inspect local guards]
+/settings/daily-backup,GET,system.daily_backup_settings,app/blueprints/system/daily_backup.py,28,[no central mapping; inspect local guards]
+/settings/daily-backup/download,GET,daily_backup_download,app/blueprints/system/daily_backup.py,135,[no central mapping; inspect local guards]
+/settings/daily-backup/download,GET,system.daily_backup_download,app/blueprints/system/daily_backup.py,135,[no central mapping; inspect local guards]
+/settings/daily-backup/run-now,POST,daily_backup_run_now,app/blueprints/system/daily_backup.py,112,[no central mapping; inspect local guards]
+/settings/daily-backup/run-now,POST,system.daily_backup_run_now,app/blueprints/system/daily_backup.py,112,[no central mapping; inspect local guards]
+/settings/daily-backup/save,POST,daily_backup_settings_save,app/blueprints/system/daily_backup.py,51,[no central mapping; inspect local guards]
+/settings/daily-backup/save,POST,system.daily_backup_settings_save,app/blueprints/system/daily_backup.py,51,[no central mapping; inspect local guards]
+/settings/daily-backup/test-email,POST,daily_backup_test_email,app/blueprints/system/daily_backup.py,124,[no central mapping; inspect local guards]
+/settings/daily-backup/test-email,POST,system.daily_backup_test_email,app/blueprints/system/daily_backup.py,124,[no central mapping; inspect local guards]
+/settings/sessions,GET,login_sessions_page,app/blueprints/system/settings.py,90,can_access_settings
+/settings/sessions,GET,system.login_sessions_page,app/blueprints/system/settings.py,90,can_access_settings
+/settings/sidebar,GET,sidebar_settings_page,app/blueprints/system/sidebar.py,24,can_access_settings
+/settings/sidebar,GET,system.sidebar_settings_page,app/blueprints/system/sidebar.py,24,can_access_settings
+/settings/sidebar/reset,POST,sidebar_settings_reset,app/blueprints/system/sidebar.py,83,can_access_settings
+/settings/sidebar/reset,POST,system.sidebar_settings_reset,app/blueprints/system/sidebar.py,83,can_access_settings
+/settings/sidebar/save,POST,sidebar_settings_save,app/blueprints/system/sidebar.py,52,can_access_settings
+/settings/sidebar/save,POST,system.sidebar_settings_save,app/blueprints/system/sidebar.py,52,can_access_settings
+/settings/terms-conditions,"GET,POST",misc.terms_conditions,app/blueprints/misc/terms.py,10,[no central mapping; inspect local guards]
+/settings/terms-conditions,"GET,POST",terms_conditions,app/blueprints/misc/terms.py,10,[no central mapping; inspect local guards]
+/settings/terms-conditions/<int:id>/delete,POST,delete_term,app/blueprints/misc/terms.py,70,[no central mapping; inspect local guards]
+/settings/terms-conditions/<int:id>/delete,POST,misc.delete_term,app/blueprints/misc/terms.py,70,[no central mapping; inspect local guards]
+/settings/terms-conditions/<int:id>/toggle,POST,misc.toggle_term,app/blueprints/misc/terms.py,49,[no central mapping; inspect local guards]
+/settings/terms-conditions/<int:id>/toggle,POST,toggle_term,app/blueprints/misc/terms.py,49,[no central mapping; inspect local guards]
+/shift_grn_supplier/<int:id>,POST,masters.shift_grn_supplier,app/blueprints/masters/delete_supplier.py,104,can_manage_suppliers
+/shift_grn_supplier/<int:id>,POST,shift_grn_supplier,app/blueprints/masters/delete_supplier.py,104,can_manage_suppliers
+/shift_supplier_ledger/<int:id>,POST,masters.shift_supplier_ledger,app/blueprints/masters/shift_supplier_ledger.py,139,can_manage_suppliers
+/shift_supplier_ledger/<int:id>,POST,shift_supplier_ledger,app/blueprints/masters/shift_supplier_ledger.py,139,can_manage_suppliers
+/shift_supplier_payment/<int:id>,POST,masters.shift_supplier_payment,app/blueprints/masters/shift_supplier_ledger.py,196,can_manage_suppliers
+/shift_supplier_payment/<int:id>,POST,shift_supplier_payment,app/blueprints/masters/shift_supplier_ledger.py,196,can_manage_suppliers
+/static/<path:filename>,GET,static,.venv/lib/python3.11/site-packages/flask/app.py,278,[no central mapping; inspect local guards]
+/stock_summary,GET,reports.stock_summary_redirect,app/blueprints/reports/_profit_stock_summary_redirect.py,4,can_view_stock
+/stock_summary,GET,stock_summary_redirect,app/blueprints/reports/_profit_stock_summary_redirect.py,4,can_view_stock
+/supplier_ledger/<int:id>,GET,misc.supplier_ledger,app/blueprints/misc/suppliers.py,10,can_view_supplier_ledger
+/supplier_ledger/<int:id>,GET,supplier_ledger,app/blueprints/misc/suppliers.py,10,can_view_supplier_ledger
+/supplier_ledger_shift/<int:id>,GET,masters.supplier_ledger_shift_page,app/blueprints/masters/shift_supplier_ledger.py,75,can_manage_suppliers
+/supplier_ledger_shift/<int:id>,GET,supplier_ledger_shift_page,app/blueprints/masters/shift_supplier_ledger.py,75,can_manage_suppliers
+/supplier_opening_balance/<int:id>,POST,masters.supplier_opening_balance,app/blueprints/masters/supplier_opening_balance.py,3,can_manage_suppliers
+/supplier_opening_balance/<int:id>,POST,supplier_opening_balance,app/blueprints/masters/supplier_opening_balance.py,3,can_manage_suppliers
+/suppliers,GET,masters.suppliers,app/blueprints/masters/suppliers.py,111,can_view_supplier_ledger
+/suppliers,GET,suppliers,app/blueprints/masters/suppliers.py,111,can_view_supplier_ledger
+/system_report,GET,misc.system_report,app/blueprints/misc/_wipe_system_report.py,4,[no central mapping; inspect local guards]
+/system_report,GET,system_report,app/blueprints/misc/_wipe_system_report.py,4,[no central mapping; inspect local guards]
+/tasker/,GET,tasker.board,blueprints/tasker/views.py,10,[no central mapping; inspect local guards]
+/tasker/api/alarm_state,GET,tasker.api_alarm_state,blueprints/tasker/api.py,247,[no central mapping; inspect local guards]
+/tasker/api/board,GET,tasker.api_board,blueprints/tasker/api.py,76,[no central mapping; inspect local guards]
+/tasker/api/cleanup,POST,tasker.api_cleanup,blueprints/tasker/api.py,663,[no central mapping; inspect local guards]
+/tasker/api/clients/search,GET,tasker.api_clients_search,blueprints/tasker/api.py,298,can_view_dashboard OR can_manage_grn OR can_view_stock OR can_view_daily OR can_view_history OR can_manage_bookings OR can_manage_payments OR can_manage_sales OR can_view_delivery_rent OR can_view_client_ledger OR can_view_supplier_ledger OR can_view_decision_ledger OR can_manage_pending_bills OR can_view_reports OR can_manage_notifications OR can_import_export OR can_manage_clients OR can_manage_suppliers OR can_manage_materials OR can_manage_delivery_persons OR can_manage_accounts OR can_view_cash_flow OR can_access_settings
+/tasker/api/materials/search,GET,tasker.api_materials_search,blueprints/tasker/api.py,304,[no central mapping; inspect local guards]
+/tasker/api/settings,GET,tasker.api_get_settings,blueprints/tasker/api.py,547,[no central mapping; inspect local guards]
+/tasker/api/settings,POST,tasker.api_save_settings,blueprints/tasker/api.py,567,[no central mapping; inspect local guards]
+/tasker/api/tasks,POST,tasker.api_create_task,blueprints/tasker/api.py,324,[no central mapping; inspect local guards]
+/tasker/api/tasks/<int:task_id>,GET,tasker.api_task_detail,blueprints/tasker/api.py,285,[no central mapping; inspect local guards]
+/tasker/api/tasks/<int:task_id>/action,POST,tasker.api_task_action,blueprints/tasker/api.py,412,[no central mapping; inspect local guards]
+/tasker/api/tasks/<int:task_id>/delete,POST,tasker.api_task_delete,blueprints/tasker/api.py,599,[no central mapping; inspect local guards]
+/tasker/api/tasks/<int:task_id>/open_sale,POST,tasker.api_task_open_sale,blueprints/tasker/api.py,201,[no central mapping; inspect local guards]
+/tasker/api/tasks/<int:task_id>/reset_deadline,POST,tasker.api_task_reset_deadline,blueprints/tasker/api.py,481,[no central mapping; inspect local guards]
+/tasker/api/tasks/bulk_delete,POST,tasker.api_tasks_bulk_delete,blueprints/tasker/api.py,621,[no central mapping; inspect local guards]
+/tenants,GET,system.tenants_dashboard,app/blueprints/system/tenants.py,4,[no central mapping; inspect local guards]
+/tenants,GET,tenants_dashboard,app/blueprints/system/tenants.py,4,[no central mapping; inspect local guards]
+/tenants/<tenant_id>/backup_history,GET,system.tenants_backup_history,app/blueprints/system/tenants.py,236,[no central mapping; inspect local guards]
+/tenants/<tenant_id>/backup_history,GET,tenants_backup_history,app/blueprints/system/tenants.py,236,[no central mapping; inspect local guards]
+/tenants/<tenant_id>/delete,POST,system.tenants_delete,app/blueprints/system/tenants.py,312,[no central mapping; inspect local guards]
+/tenants/<tenant_id>/delete,POST,tenants_delete,app/blueprints/system/tenants.py,312,[no central mapping; inspect local guards]
+/tenants/<tenant_id>/reset_admin,POST,system.tenants_reset_admin,app/blueprints/system/tenants.py,105,[no central mapping; inspect local guards]
+/tenants/<tenant_id>/reset_admin,POST,tenants_reset_admin,app/blueprints/system/tenants.py,105,[no central mapping; inspect local guards]
+/tenants/<tenant_id>/reset_missing_passwords,POST,system.tenants_reset_missing_passwords,app/blueprints/system/tenants.py,139,[no central mapping; inspect local guards]
+/tenants/<tenant_id>/reset_missing_passwords,POST,tenants_reset_missing_passwords,app/blueprints/system/tenants.py,139,[no central mapping; inspect local guards]
+/tenants/<tenant_id>/status,POST,system.tenants_update_status,app/blueprints/system/tenants.py,170,[no central mapping; inspect local guards]
+/tenants/<tenant_id>/status,POST,tenants_update_status,app/blueprints/system/tenants.py,170,[no central mapping; inspect local guards]
+/tenants/<tenant_id>/update,POST,system.tenants_update,app/blueprints/system/tenants.py,189,[no central mapping; inspect local guards]
+/tenants/<tenant_id>/update,POST,tenants_update,app/blueprints/system/tenants.py,189,[no central mapping; inspect local guards]
+/tenants/backup_history/download/<int:history_id>,GET,system.tenants_backup_history_download,app/blueprints/system/tenants.py,248,[no central mapping; inspect local guards]
+/tenants/backup_history/download/<int:history_id>,GET,tenants_backup_history_download,app/blueprints/system/tenants.py,248,[no central mapping; inspect local guards]
+/tenants/backup_history/restore/<int:history_id>,POST,system.tenants_backup_history_restore,app/blueprints/system/tenants.py,269,[no central mapping; inspect local guards]
+/tenants/backup_history/restore/<int:history_id>,POST,tenants_backup_history_restore,app/blueprints/system/tenants.py,269,[no central mapping; inspect local guards]
+/tenants/create,POST,system.tenants_create,app/blueprints/system/tenants.py,53,[no central mapping; inspect local guards]
+/tenants/create,POST,tenants_create,app/blueprints/system/tenants.py,53,[no central mapping; inspect local guards]
+/toggle_bill_paid/<int:id>,POST,misc.toggle_bill_paid,app/blueprints/misc/extra.py,5,can_manage_pending_bills
+/toggle_bill_paid/<int:id>,POST,toggle_bill_paid,app/blueprints/misc/extra.py,5,can_manage_pending_bills
+/toggle_user_status/<int:id>,POST,misc.toggle_user_status,app/blueprints/misc/users_settings.py,155,[no central mapping; inspect local guards]
+/toggle_user_status/<int:id>,POST,toggle_user_status,app/blueprints/misc/users_settings.py,155,[no central mapping; inspect local guards]
+/tracking,GET,ops.tracking,app/blueprints/ops/_dispatch_tracking.py,4,can_view_history
+/tracking,GET,tracking,app/blueprints/ops/_dispatch_tracking.py,4,can_view_history
+/transfer_client/<int:id>,POST,masters.transfer_client,app/blueprints/masters/transfer_client.py,4,can_manage_clients
+/transfer_client/<int:id>,POST,transfer_client,app/blueprints/masters/transfer_client.py,4,can_manage_clients
+/transfer_supplier/<int:id>,POST,masters.transfer_supplier,app/blueprints/masters/delete_supplier.py,69,can_manage_suppliers
+/transfer_supplier/<int:id>,POST,transfer_supplier,app/blueprints/masters/delete_supplier.py,69,can_manage_suppliers
+/unpaid_transactions,GET,reports.unpaid_transactions_page,app/blueprints/reports/_profit_unpaid_transactions_page.py,80,can_view_reports
+/update_settings,POST,misc.update_settings,app/blueprints/misc/users_settings.py,174,[no central mapping; inspect local guards]
+/update_settings,POST,update_settings,app/blueprints/misc/users_settings.py,174,[no central mapping; inspect local guards]
+/uploads/<path:filename>,GET,misc.uploaded_file,app/blueprints/misc/extra.py,109,[no central mapping; inspect local guards]
+/uploads/<path:filename>,GET,uploaded_file,app/blueprints/misc/extra.py,109,[no central mapping; inspect local guards]
+/verify/bill/<token>,GET,sales.verify_bill,app/blueprints/sales/_bills_verify.py,35,[no central mapping; inspect local guards]
+/verify/bill/<token>,GET,verify_bill,app/blueprints/sales/_bills_verify.py,35,[no central mapping; inspect local guards]
+/verify/bill/<token>.pdf,GET,sales.verify_bill_pdf,app/blueprints/sales/_bills_verify.py,64,[no central mapping; inspect local guards]
+/verify/bill/<token>.pdf,GET,verify_bill_pdf,app/blueprints/sales/_bills_verify.py,64,[no central mapping; inspect local guards]
+/view_bill/<path:bill_no>,GET,sales.view_bill,app/blueprints/sales/_bills_view_bill.py,5,can_view_history
+/view_bill/<path:bill_no>,GET,view_bill,app/blueprints/sales/_bills_view_bill.py,5,can_view_history
+/view_bill_detail/<string:type>/<int:id>,GET,sales.view_bill_detail,app/blueprints/sales/_bills_view_bill_detail.py,5,can_view_history
+/view_bill_detail/<string:type>/<int:id>,GET,view_bill_detail,app/blueprints/sales/_bills_view_bill_detail.py,5,can_view_history
+/void_transaction/<string:type>/<int:id>,POST,sales.void_transaction,app/blueprints/sales/_bills_void_transaction.py,26,can_manage_sales
+/void_transaction/<string:type>/<int:id>,POST,void_transaction,app/blueprints/sales/_bills_void_transaction.py,26,can_manage_sales

@@ -1,1 +1,193 @@
-# AMS-NEXTJS
+# AMS v6 — Fazal Building Materials
+
+A single-store building-materials trading ERP, rebuilt from the AMS v6 documentation pack as a
+**Next.js 14 + React** application on SQLite.
+
+Everything runs on one machine. No cloud service, no external API, no background worker.
+
+---
+
+## Run it
+
+```bash
+cd ams-next
+npm install                 # already done in this workspace
+npx prisma db push          # create/refresh the schema
+npx tsx prisma/seed.ts      # demo data (skip on a real install)
+npm run dev                 # http://localhost:3000
+```
+
+On a brand-new database with no users the app opens **/setup** and asks you to create the root
+administrator. After that, sign in at `/login`.
+
+**Demo logins** (from the seed):
+
+| User | Password | Role |
+|---|---|---|
+| `admin` | `admin123` | ROOT — everything, plus wipe |
+| `counter` | `counter123` | USER — counter permissions only |
+
+For a production run: `npm run build && npm start`.
+
+### Where the data lives
+
+- Database: `prisma/ams.db` (SQLite, one file)
+- Snapshots: `backups/` — plain copies, restorable by copying the file back
+
+---
+
+## The rules this app is built around
+
+These come straight from the spec and drive the code structure. Breaking any of them is a bug.
+
+1. **A GRN receives goods; it never pays anyone.** Supplier money leaves from Accounts.
+2. **Supplier credit = quantity × supplier rate + the charges the supplier billed.** It is not
+   automatically the inventory cost.
+3. **Capitalised charges enter stock cost; expensed charges hit P&L once at receipt.** Paying the
+   supplier later is not a second expense.
+4. **Creating a booking is not revenue.** The advance is cash and a liability; stock does not move.
+5. **Services are billed and booked but are never stock.** They are never received, counted or
+   converted.
+6. **A return is not a cash refund.** Return credit, actual refund and waive-off are three
+   different effects and are recorded separately.
+7. **Tasker, a kept promise and a follow-up note post nothing.** They are tracking, not accounting.
+8. **Units are never summed together.** Bags, KG, tons and pieces stay separate dimensions.
+9. **A QR client ledger is a live disclosure** to anyone holding the link.
+10. **Corrections preserve identity and reverse effects exactly once.** Void, don't delete.
+
+### Precision
+
+- Money is stored as integer **paisa**; parsing and rounding are half-up to 2 decimals at the edge.
+- Quantities are stored as integer **micro-units** (6 decimals).
+- All arithmetic is integer/BigInt — no floating-point drift in totals.
+
+---
+
+## Modules
+
+| Area | Screens |
+|---|---|
+| Overview | Dashboard with cash, receivables, payables, stock, promises and the tasker board |
+| Directories | Clients (with full ledger), suppliers, materials & services, delivery people |
+| Purchases | GRN receiving with landed/expensed charge split, purchase payables, supplier payments |
+| Sales | Register, new sale (5 categories), bill detail, returns, deliveries & driver rent |
+| Bookings | Advance-taking bookings, per-material delivery progress, advances vs recognised revenue |
+| Money | Accounts, per-account ledger, transfers, receipts & payments, cash flow, loans, daily close |
+| Inventory | Stock summary, movement ledger, adjustments, cement bag→KG conversion |
+| Collections | Receivables with ageing, payment promises, private client follow-up |
+| Tasker | NEW → NOTED → LOADED → DISPATCHED → DELIVERED board |
+| Reports | P&L with cost-basis disclosure, party ledgers, unified register, transaction explorer |
+| Documents | English + Urdu printable bills, QR public bill and client-ledger links |
+| Admin | Users & per-module permissions, company settings, lookup lists, data lab, audit & backups |
+
+---
+
+## How the accounting actually works
+
+### Cost layers (FIFO)
+
+Every receipt — GRN, customer return, adjustment, cement conversion — creates a **cost layer**
+holding a quantity, a unit and a landed unit cost. Every issue consumes layers oldest-first and
+reports the exact cost it took.
+
+Cement is the one material where bags and KG describe the same physical stock. When a layer's unit
+differs from the issue unit, the engine consumes a *proportional slice* of the layer and costs it
+from the layer's own total value, so cost is conserved rather than drifting through rounding.
+
+If stock is short the engine reports a shortfall; it never invents a cost of zero silently. The P&L
+discloses any line that was issued without a recorded cost.
+
+### Ledgers
+
+- **Client balance** = opening + billed dues − receipts + refunds − return credits − waive-offs
+- **Supplier balance** = opening + GRN totals − payments
+- **Driver balance** = opening + rent owed − payments
+- **Account balance** = opening + money in − money out (voided postings excluded)
+
+Every money movement goes through one function (`lib/ledger.ts → postMoney`) which refuses to
+overdraw a cash account and writes an audit entry.
+
+### Voiding
+
+Nothing real is deleted. A void sets a flag, restores stock at its original cost, reverses the money
+posting, and refuses to run twice. GRNs that have already been issued to sales cannot be voided —
+the sales must be reversed first.
+
+---
+
+## Verification
+
+Three test harnesses are included and all pass on a fresh seed:
+
+```bash
+npx tsx scripts/verify.mjs      # 14 checks: arithmetic, ledgers, stock, bookings, audit
+npx tsx scripts/fifo-test.mjs   # 12 checks: FIFO ordering, shortfalls, conversion, guards
+npx tsx scripts/full-chain.mjs  # 28 checks: real server actions end to end (needs the dev server)
+npx tsx scripts/ui-flow.mjs     #  9 checks: auth gates and all 48 screens render
+```
+
+`full-chain.mjs` and `ui-flow.mjs` drive the running app the way a browser does — they post real
+server actions, then read the database to confirm the books agree.
+
+---
+
+## Deliberately not included
+
+These are out of scope in the source spec, not oversights:
+
+- Multi-store tenancy, subscriptions, tenant isolation
+- A public versioned REST API with OAuth
+- Payment gateways, bank feeds, SMS/WhatsApp delivery, e-commerce storefront
+- Certified/statutory financial statements or tax filing
+- Manufacturing or BOM planning beyond the cement conversion workflow
+
+The original Flask/SQLAlchemy source also had known defects that were **not** reproduced: an
+`os`-import failure in the maintenance CLI, a traceback-leaking WSGI bootstrap, GET-side effects on
+board reads, and lock-day defaults that counted uncounted accounts as expected. This rebuild writes
+audit records on mutations (not reads), reports shortfalls explicitly, and requires a real counted
+figure before closing a day.
+
+---
+
+## Project layout
+
+```
+app/
+  (app)/            authenticated screens, one folder per module
+  api/login         session login (route handler, not a server action)
+  public/           unauthenticated QR-linked bill and client views
+  login, setup      auth screens
+components/         shell/nav, line editor, data table, UI primitives
+lib/
+  money.ts          paisa parsing, formatting, allocation, rounding
+  units.ts          micro-unit quantities, unit labels
+  stock.ts          FIFO layers, receive/consume/restore, conversion
+  ledger.ts         postMoney, voidMoney, party and account balances
+  auth.ts, guard.ts sessions, CSRF, module permissions
+  perms.ts          module catalogue and read/write resolution
+  seq.ts            document numbering per namespace and year
+  backup.ts         file-level SQLite snapshots
+prisma/
+  schema.prisma     97 tables
+  seed.ts           demo data
+scripts/            verification harnesses
+```
+
+---
+
+## Verification status
+
+All suites pass on a freshly seeded database:
+
+| Suite | Result |
+|---|---|
+| `verify.mjs` — domain invariants | 14 / 14 |
+| `fifo-test.mjs` — cost engine | 12 / 12 |
+| `full-chain.mjs` — real UI actions, end to end | 28 / 28 |
+| `ui-flow.mjs` — auth gates + all 48 screens | 9 / 9 |
+| `perms-test.mjs` — restricted-user enforcement | 11 / 11 |
+| `npx tsc --noEmit` | clean |
+| `npx next build` | succeeds |
+
+`scripts/reset-demo.mjs` clears operational tables (keeps users, masters, settings) when you want a
+repeatable run.

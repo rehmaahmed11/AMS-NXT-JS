@@ -1,0 +1,100 @@
+{
+  "date_utc": "2026-12-08",
+  "scope": "Documentation publication quality only; not application UI/browser/UAT/production validation",
+  "pdf_geometry": [
+    {
+      "file": "docs/pdf/AMS_01_Product_Requirements.pdf",
+      "sha256": "930e0ffeeaca80f2c6e1985b10e6a41bcfa4061c852722c4caa3e9729a33499c",
+      "pages": 34,
+      "all_page_text_bounds_checked": true,
+      "text_outside_page_count": 0,
+      "out_of_bounds": [],
+      "representative_pages_rendered": [
+        1,
+        2
+      ]
+    },
+    {
+      "file": "docs/pdf/AMS_02_System_Design.pdf",
+      "sha256": "a8c56bc344e2d1997e68ea66cdf668070d3ad14ab10d9de9596858d8897de956",
+      "pages": 34,
+      "all_page_text_bounds_checked": true,
+      "text_outside_page_count": 0,
+      "out_of_bounds": [],
+      "representative_pages_rendered": [
+        13,
+        14
+      ]
+    },
+    {
+      "file": "docs/pdf/AMS_03_SDLC_Quality.pdf",
+      "sha256": "d212b660238c8f42605e1dfd3ca48ae38f4304c17995233e471b3dd3ebea5d7b",
+      "pages": 31,
+      "all_page_text_bounds_checked": true,
+      "text_outside_page_count": 0,
+      "out_of_bounds": [],
+      "representative_pages_rendered": [
+        18
+      ]
+    },
+    {
+      "file": "docs/pdf/AMS_04_Maintenance_Operations.pdf",
+      "sha256": "4b26733820d5fadce6e4cec0528b186ab488de01eddb9197f019b67c54d72310",
+      "pages": 33,
+      "all_page_text_bounds_checked": true,
+      "text_outside_page_count": 0,
+      "out_of_bounds": [],
+      "representative_pages_rendered": [
+        9
+      ]
+    }
+  ],
+  "visual_review": {
+    "status": "Representative cover, contents, schema table, core relationship diagram and its placement, UAT matrix, operations prose and architecture diagram reviewed; readable with no observed clipping in these samples.",
+    "pages_visually_reviewed": [
+      {
+        "volume": "01",
+        "pages": [
+          1,
+          2
+        ]
+      },
+      {
+        "volume": "02",
+        "pages": [
+          13,
+          14
+        ]
+      },
+      {
+        "volume": "03",
+        "pages": [
+          18
+        ]
+      },
+      {
+        "volume": "04",
+        "pages": [
+          9
+        ]
+      }
+    ],
+    "every_page_visually_reviewed": false,
+    "word_pagination_rendered": false,
+    "standalone_diagram_reviewed": "docs/diagrams/system-context.png"
+  },
+  "limitations": [
+    "Text bounding boxes within page are a geometric check, not a semantic/layout proof.",
+    "DOCX XML/media/bookmarks validated separately; Word pagination not rendered.",
+    "Native Pango/WeasyPrint unavailable; documentation PDF generation uses ReportLab with embedded DejaVu fonts."
+  ],
+  "production_validation": false,
+  "sensitivity_checks": {
+    "restricted_column_defaults_suppressed": 8,
+    "source_password_fallback_literals_examined": 3,
+    "exact_value_publication_hits": 0,
+    "scope": "Exact-value check of literal password defaults at inventoried getter/Boolean fallback sites plus sensitive dictionary defaults; not a complete secret/data leakage certification",
+    "business_database_files_in_package": 0
+  },
+  "runtime_source_diff": "No tracked application, template, static, test, snapshot or historical ZIP changes; documentation, tooling, README and scratch ignore only."
+}

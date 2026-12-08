@@ -1,0 +1,85 @@
+import Link from "next/link";
+import { prisma } from "@/lib/db";
+import { pageUser } from "@/lib/guard";
+import { clientBalance, supplierBalance, driverBalance } from "@/lib/ledger";
+import { fmtPaisa, money } from "@/lib/money";
+
+export const dynamic = "force-dynamic";
+
+export default async function LedgersPage({ searchParams }: { searchParams: { kind?: string } }) {
+  await pageUser("reports");
+  const kind = searchParams.kind || "clients";
+
+  const clients = kind === "clients" ? await prisma.client.findMany({ orderBy: { name: "asc" } }) : [];
+  const suppliers = kind === "suppliers" ? await prisma.supplier.findMany({ orderBy: { name: "asc" } }) : [];
+  const drivers = kind === "drivers" ? await prisma.deliveryPerson.findMany({ orderBy: { name: "asc" } }) : [];
+
+  const rows =
+    kind === "clients"
+      ? await Promise.all(clients.map(async (c) => ({ id: c.id, name: c.name, meta: c.phone, balance: await clientBalance(c.id), href: `/clients/${c.id}` })))
+      : kind === "suppliers"
+      ? await Promise.all(suppliers.map(async (s) => ({ id: s.id, name: s.name, meta: s.phone, balance: await supplierBalance(s.id), href: `/suppliers/${s.id}` })))
+      : await Promise.all(drivers.map(async (d) => ({ id: d.id, name: d.name, meta: d.vehicleNo, balance: await driverBalance(d.id), href: `/delivery-persons` })));
+
+  const total = rows.reduce((a, b) => a + b.balance, 0);
+  const owing = rows.filter((r) => r.balance > 0);
+
+  return (
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 className="text-lg font-bold tracking-tight">Party ledgers</h1>
+          <p className="text-[13px] text-[#6f6a62]">
+            {kind === "clients" ? `${owing.length} of ${rows.length} clients owe ${money(total)}`
+              : kind === "suppliers" ? `${owing.length} of ${rows.length} suppliers payable ${money(total)}`
+              : `${rows.length} drivers · ${money(total)} owed by us`}
+          </p>
+        </div>
+      </div>
+
+      <div className="flex gap-1">
+        {[["clients","Clients"],["suppliers","Suppliers"],["drivers","Delivery people"]].map(([k,l]) => (
+          <Link key={k} href={`/reports/ledgers?kind=${k}`} className={kind===k?"btn-dark btn-sm":"btn-ghost btn-sm"}>{l}</Link>
+        ))}
+      </div>
+
+      <div className="card">
+        <div className="scroll-x">
+          <table className="table">
+            <thead>
+              <tr>
+                <th>Name</th><th className="hidden sm:table-cell">Phone / vehicle</th>
+                <th className="num">{kind === "clients" ? "Receivable" : "Payable"}</th>
+                <th className="hidden sm:table-cell">Position</th>
+                <th />
+              </tr>
+            </thead>
+            <tbody>
+              {rows.sort((a, b) => Math.abs(b.balance) - Math.abs(a.balance)).map((r) => (
+                <tr key={r.id}>
+                  <td className="font-medium">{r.name}</td>
+                  <td className="hidden sm:table-cell text-[#4a453f]">{r.meta || "—"}</td>
+                  <td className={`num font-semibold ${r.balance > 0 ? "text-[#a3231a]" : r.balance < 0 ? "text-[#1f6b33]" : ""}`}>
+                    {fmtPaisa(r.balance)}
+                  </td>
+                  <td className="hidden sm:table-cell text-[12px] text-[#6f6a62]">
+                    {r.balance > 0 ? (kind === "clients" ? "Owes us" : "We owe") : r.balance < 0 ? (kind === "clients" ? "Advance held" : "Overpaid") : "Settled"}
+                  </td>
+                  <td className="text-right"><Link href={r.href} className="btn-ghost btn-sm">Open</Link></td>
+                </tr>
+              ))}
+              {rows.length === 0 ? <tr><td colSpan={5}><div className="empty">Nothing to show</div></td></tr> : null}
+            </tbody>
+            <tfoot>
+              <tr className="bg-[#faf9f7] font-bold">
+                <td colSpan={2} className="px-3 py-2 text-[12px] uppercase tracking-wider text-[#6f6a62]">Net position</td>
+                <td className="num px-3 py-2">{fmtPaisa(total)}</td>
+                <td colSpan={2} />
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </div>
+  );
+}

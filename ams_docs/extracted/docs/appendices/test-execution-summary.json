@@ -1,0 +1,32 @@
+{
+  "date_utc": "2026-12-08",
+  "baseline_commit": "812919194a1c8a521750973399089c5742cf2076",
+  "runs": [
+    {
+      "run": "full",
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "2",
+      "tests": "252",
+      "time": "745.313",
+      "timestamp": "2026-12-08T11:41:42.961970+00:00"
+    },
+    {
+      "run": "optional-dom-rerun",
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "2",
+      "time": "10.373",
+      "timestamp": "2026-12-08T11:54:54.264959+00:00"
+    }
+  ],
+  "case_executions": 254,
+  "distinct_cases": 252,
+  "interpretation": "250 passed/2 skipped in full run; the two skipped optional jsdom cases passed in a separate focused run. Not one 252-pass execution.",
+  "full_run_console_seconds": 745.32,
+  "dom_rerun_console_seconds": 10.37,
+  "optional_dom_dependency": "jsdom@26, installed in excluded disposable local scratch"
+}

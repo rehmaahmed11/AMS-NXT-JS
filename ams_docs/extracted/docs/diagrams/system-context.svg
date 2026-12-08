@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="System context and execution boundaries">
+<rect width="100%" height="100%" fill="white"/>
+<rect x="0" y="0" width="1600" height="13" rx="0" fill="#087e8b" stroke="#087e8b" stroke-width="2"/>
+<text x="65" y="98" fill="#142a46" font-family="DejaVu Sans,sans-serif" font-size="46" font-weight="700" text-anchor="start">System context and execution boundaries</text>
+<text x="65" y="143" fill="#53677e" font-family="DejaVu Sans,sans-serif" font-size="25" font-weight="400" text-anchor="start">Server-rendered modular monolith; deployed host configuration still requires verification.</text>
+<text x="65" y="872" fill="#53677e" font-family="DejaVu Sans,sans-serif" font-size="20" font-weight="400" text-anchor="start">AMS v6  /  source-grounded design baseline  /  08 DEC 2026  /  INTERNAL</text>
+<rect x="65" y="225" width="330" height="150" rx="18" fill="#edf3f8" stroke="#ccdae6" stroke-width="2"/>
+<rect x="65" y="225" width="7" height="150" rx="3" fill="#2563b6" stroke="#2563b6" stroke-width="2"/>
+<text x="88" y="274" fill="#2563b6" font-family="DejaVu Sans,sans-serif" font-size="28" font-weight="700" text-anchor="start">Staff browser</text>
+<text x="88" y="313" fill="#142a46" font-family="DejaVu Sans,sans-serif" font-size="23" font-weight="400" text-anchor="start">Forms / tables / print</text>
+<text x="88" y="344" fill="#142a46" font-family="DejaVu Sans,sans-serif" font-size="20" font-weight="400" text-anchor="start">Same-origin session + CSRF</text>
+<rect x="65" y="455" width="330" height="150" rx="18" fill="#edf3f8" stroke="#ccdae6" stroke-width="2"/>
+<rect x="65" y="455" width="7" height="150" rx="3" fill="#087e8b" stroke="#087e8b" stroke-width="2"/>
+<text x="88" y="504" fill="#087e8b" font-family="DejaVu Sans,sans-serif" font-size="28" font-weight="700" text-anchor="start">QR recipient</text>
+<text x="88" y="543" fill="#142a46" font-family="DejaVu Sans,sans-serif" font-size="23" font-weight="400" text-anchor="start">Bearer / signed link</text>
+<text x="88" y="574" fill="#142a46" font-family="DejaVu Sans,sans-serif" font-size="20" font-weight="400" text-anchor="start">Selected public read access</text>
+<rect x="520" y="300" width="430" height="230" rx="18" fill="#edf3f8" stroke="#ccdae6" stroke-width="2"/>
+<rect x="520" y="300" width="7" height="230" rx="3" fill="#2563b6" stroke="#2563b6" stroke-width="2"/>
+<text x="543" y="349" fill="#2563b6" font-family="DejaVu Sans,sans-serif" font-size="28" font-weight="700" text-anchor="start">Flask application</text>
+<text x="543" y="388" fill="#142a46" font-family="DejaVu Sans,sans-serif" font-size="23" font-weight="400" text-anchor="start">Hooks + route/local policy</text>
+<text x="543" y="422" fill="#142a46" font-family="DejaVu Sans,sans-serif" font-size="23" font-weight="400" text-anchor="start">Domain services + projections</text>
+<text x="543" y="456" fill="#142a46" font-family="DejaVu Sans,sans-serif" font-size="23" font-weight="400" text-anchor="start">SQLAlchemy + sqlite3</text>
+<text x="543" y="490" fill="#142a46" font-family="DejaVu Sans,sans-serif" font-size="23" font-weight="400" text-anchor="start">No Node runtime build</text>
+<rect x="1130" y="225" width="390" height="150" rx="18" fill="#edf3f8" stroke="#ccdae6" stroke-width="2"/>
+<rect x="1130" y="225" width="7" height="150" rx="3" fill="#087e8b" stroke="#087e8b" stroke-width="2"/>
+<text x="1153" y="274" fill="#087e8b" font-family="DejaVu Sans,sans-serif" font-size="28" font-weight="700" text-anchor="start">Runtime storage</text>
+<text x="1153" y="313" fill="#142a46" font-family="DejaVu Sans,sans-serif" font-size="23" font-weight="400" text-anchor="start">SQLite DB + active sidecars</text>
+<text x="1153" y="347" fill="#142a46" font-family="DejaVu Sans,sans-serif" font-size="23" font-weight="400" text-anchor="start">Actual uploads + stable key</text>
+<rect x="1130" y="455" width="390" height="150" rx="18" fill="#edf3f8" stroke="#ccdae6" stroke-width="2"/>
+<rect x="1130" y="455" width="7" height="150" rx="3" fill="#a96c13" stroke="#a96c13" stroke-width="2"/>
+<text x="1153" y="504" fill="#a96c13" font-family="DejaVu Sans,sans-serif" font-size="28" font-weight="700" text-anchor="start">Recovery / outbound</text>
+<text x="1153" y="543" fill="#142a46" font-family="DejaVu Sans,sans-serif" font-size="23" font-weight="400" text-anchor="start">Validated backup artifacts</text>
+<text x="1153" y="577" fill="#142a46" font-family="DejaVu Sans,sans-serif" font-size="23" font-weight="400" text-anchor="start">Optional SMTP + encryption</text>
+<rect x="520" y="655" width="430" height="132" rx="18" fill="#edf3f8" stroke="#ccdae6" stroke-width="2"/>
+<rect x="520" y="655" width="7" height="132" rx="3" fill="#a96c13" stroke="#a96c13" stroke-width="2"/>
+<text x="543" y="704" fill="#a96c13" font-family="DejaVu Sans,sans-serif" font-size="28" font-weight="700" text-anchor="start">Explicit maintenance</text>
+<text x="543" y="743" fill="#142a46" font-family="DejaVu Sans,sans-serif" font-size="23" font-weight="400" text-anchor="start">Outside WSGI; CLI currently</text>
+<text x="543" y="777" fill="#142a46" font-family="DejaVu Sans,sans-serif" font-size="23" font-weight="400" text-anchor="start">blocked by AUD-001</text>
+<polyline points="395,300 460,300 460,355 520,355" fill="none" stroke="#53677e" stroke-width="4"/>
+<polygon points="520,355 506,346 506,364" fill="#53677e"/>
+<polyline points="395,530 460,530 460,475 520,475" fill="none" stroke="#087e8b" stroke-width="4"/>
+<polygon points="520,475 506,466 506,484" fill="#087e8b"/>
+<polyline points="950,355 1030,355 1030,300 1130,300" fill="none" stroke="#087e8b" stroke-width="4"/>
+<polygon points="1130,300 1116,291 1116,309" fill="#087e8b"/>
+<polyline points="950,475 1030,475 1030,530 1130,530" fill="none" stroke="#a96c13" stroke-width="4"/>
+<polygon points="1130,530 1116,521 1116,539" fill="#a96c13"/>
+<polyline points="735,655 735,530" fill="none" stroke="#a96c13" stroke-width="4"/>
+<polygon points="735,530 726,544 744,544" fill="#a96c13"/>
+</svg>

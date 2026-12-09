@@ -3,7 +3,8 @@
 // Both are converted at the UI boundary only; all arithmetic is integer-exact.
 
 generator client {
-  provider = "prisma-client-js"
+  provider        = "prisma-client-js"
+  previewFeatures = ["driverAdapters"]
 }
 
 datasource db {

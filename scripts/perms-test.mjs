@@ -35,7 +35,10 @@ for (const p of denied) {
 
 // a module the counter was never granted
 const loans = await get(counter, "/accounts/loans");
-check("counter blocked from ungranted loans module", loans.status !== 200 || false, String(loans.status));
+// A loading boundary can stream the shell before a server redirect, so the
+// denied page may arrive as a 200 containing the no-access screen.
+const loansBlocked = loans.status !== 200 || loans.text.includes("no-access") || loans.text.includes("You do not have access");
+check("counter blocked from ungranted loans module", loansBlocked, `${loans.status} ${loans.location}`);
 
 console.log(`\n=== ${pass} passed, ${fail} failed ===\n`);
 process.exit(fail ? 1 : 0);

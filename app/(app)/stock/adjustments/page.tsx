@@ -24,8 +24,8 @@ export default async function AdjustmentsPage({
     <div className="mx-auto max-w-4xl space-y-4">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-lg font-bold tracking-tight">Stock adjustments</h1>
-          <p className="text-[13px] text-[#6f6a62]">Physical count corrections, always with a stated reason</p>
+          <h1 className="page-title">Stock adjustments</h1>
+          <p className="text-[13px] text-[var(--muted)]">Physical count corrections, always with a stated reason</p>
         </div>
         <Link href="/stock" className="btn-ghost">← Stock</Link>
       </div>
@@ -58,7 +58,7 @@ export default async function AdjustmentsPage({
       </form>
 
       <div className="card">
-        <div className="border-b border-[#e5e2db] px-4 py-3"><h2 className="section-title">Adjustment history</h2></div>
+        <div className="border-b border-[var(--line)] px-4 py-3"><h2 className="section-title">Adjustment history</h2></div>
         <div className="scroll-x">
           <table className="table">
             <thead><tr><th>Date</th><th>Material</th><th className="num">Qty</th><th>Reason</th><th>By</th></tr></thead>
@@ -67,11 +67,11 @@ export default async function AdjustmentsPage({
                 <tr key={a.id}>
                   <td className="text-[12px]">{dateLabel(a.date)}</td>
                   <td className="font-medium">{matName.get(a.materialId) ?? `#${a.materialId}`}</td>
-                  <td className={`num font-semibold ${a.qtyMicro < 0 ? "text-[#a3231a]" : "text-[#1f6b33]"}`}>
+                  <td className={`num font-semibold ${a.qtyMicro < 0 ? "text-[var(--danger)]" : "text-[var(--success)]"}`}>
                     {a.qtyMicro > 0 ? "+" : ""}{fmtMicro(a.qtyMicro, a.unit || matUnit.get(a.materialId))}
                   </td>
                   <td className="text-[12px]">{a.reason}</td>
-                  <td className="text-[12px] text-[#8a857d]">{a.createdBy}</td>
+                  <td className="text-[12px] text-[var(--muted)]">{a.createdBy}</td>
                 </tr>
               ))}
               {adjustments.length === 0 ? <tr><td colSpan={5}><div className="empty">No adjustments yet</div></td></tr> : null}

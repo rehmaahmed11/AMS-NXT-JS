@@ -29,8 +29,8 @@ export default async function MaterialsPage({
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-lg font-bold tracking-tight">Materials &amp; Services</h1>
-          <p className="text-[13px] text-[#6f6a62]">{materials.length} materials · units never mixed</p>
+          <h1 className="page-title">Materials &amp; Services</h1>
+          <p className="text-[13px] text-[var(--muted)]">{materials.length} materials · units never mixed</p>
         </div>
         <div className="flex gap-2">
           <Link href="/materials/categories" className="btn-ghost">Categories</Link>
@@ -43,7 +43,7 @@ export default async function MaterialsPage({
 
       <div className="grid gap-4 lg:grid-cols-[1fr_340px]">
         <div className="card">
-          <div className="border-b border-[#e5e2db] px-4 py-3"><h2 className="section-title">Catalogue</h2></div>
+          <div className="border-b border-[var(--line)] px-4 py-3"><h2 className="section-title">Catalogue</h2></div>
           <div className="scroll-x">
             <table className="table">
               <thead>
@@ -66,11 +66,11 @@ export default async function MaterialsPage({
                         {m.isBagConvertible ? <span className="badge-blue ml-1.5">{m.kgPerBag}kg/bag</span> : null}
                         {!m.isActive ? <span className="badge-gray ml-1.5">Suspended</span> : null}
                       </td>
-                      <td className="hidden sm:table-cell text-[#6f6a62]">{m.categoryId ? catName.get(m.categoryId) ?? "—" : "—"}</td>
+                      <td className="hidden sm:table-cell text-[var(--muted)]">{m.categoryId ? catName.get(m.categoryId) ?? "—" : "—"}</td>
                       <td><span className="badge-gray">{m.unit}</span></td>
                       <td className="num">{fmtPaisa(m.defaultRatePaisa)}</td>
                       <td className="num">
-                        {units.length === 0 ? <span className="text-[#8a857d]">—</span> :
+                        {units.length === 0 ? <span className="text-[var(--muted)]">—</span> :
                           units.map(([k, v]) => <div key={k}>{fmtMicro(v, k.split(":")[1])}</div>)}
                       </td>
                       <td className="text-right">
@@ -127,7 +127,7 @@ export default async function MaterialsPage({
                 <input name="minStock" className="input num" inputMode="decimal" defaultValue={editing ? (editing.minStockMicro / 1e6).toString() : ""} />
               </div>
             </div>
-            <div className="rounded-lg bg-[#faf9f7] p-3">
+            <div className="rounded-lg bg-[var(--surface-subtle)] p-3">
               <label className="flex items-center gap-2 text-[13px]">
                 <input type="checkbox" name="isBagConvertible" defaultChecked={editing?.isBagConvertible} className="h-4 w-4" />
                 Bag/weight convertible (cement)

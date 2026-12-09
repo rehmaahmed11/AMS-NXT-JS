@@ -28,8 +28,8 @@ export default async function DeliveryPersonsPage({
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-lg font-bold tracking-tight">Delivery People</h1>
-          <p className="text-[13px] text-[#6f6a62]">{drivers.length} drivers · {money(totalOwed)} outstanding rent</p>
+          <h1 className="page-title">Delivery People</h1>
+          <p className="text-[13px] text-[var(--muted)]">{drivers.length} drivers · {money(totalOwed)} outstanding rent</p>
         </div>
       </div>
 
@@ -37,7 +37,7 @@ export default async function DeliveryPersonsPage({
       <Banner kind="error">{searchParams.error}</Banner>
 
       <div className="card">
-        <div className="border-b border-[#e5e2db] px-4 py-3"><h2 className="section-title">Drivers</h2></div>
+        <div className="border-b border-[var(--line)] px-4 py-3"><h2 className="section-title">Drivers</h2></div>
         <div className="scroll-x">
           <table className="table">
             <thead><tr><th>Driver</th><th className="hidden sm:table-cell">Phone</th><th className="hidden sm:table-cell">Vehicle</th><th className="num">We owe</th><th /></tr></thead>
@@ -45,9 +45,9 @@ export default async function DeliveryPersonsPage({
               {withBal.map((d) => (
                 <tr key={d.id}>
                   <td className="font-medium">{d.name}{!d.isActive ? <span className="badge-gray ml-1.5">Suspended</span> : null}</td>
-                  <td className="hidden sm:table-cell text-[#4a453f]">{d.phone || "—"}</td>
+                  <td className="hidden sm:table-cell text-[#35443e]">{d.phone || "—"}</td>
                   <td className="hidden sm:table-cell font-mono text-[12px]">{d.vehicleNo || "—"}</td>
-                  <td className="num font-semibold">{d.balance > 0 ? <span className="text-[#a3231a]">{fmtPaisa(d.balance)}</span> : <span className="text-[#8a857d]">0.00</span>}</td>
+                  <td className="num font-semibold">{d.balance > 0 ? <span className="text-[var(--danger)]">{fmtPaisa(d.balance)}</span> : <span className="text-[var(--muted)]">0.00</span>}</td>
                   <td className="text-right"><a href={`/delivery-persons?edit=${d.id}`} className="btn-ghost btn-sm">Edit</a></td>
                 </tr>
               ))}
@@ -116,7 +116,7 @@ export default async function DeliveryPersonsPage({
 
       <div className="grid gap-4 lg:grid-cols-2">
         <div className="card">
-          <div className="border-b border-[#e5e2db] px-4 py-3"><h2 className="section-title">Recent rent</h2></div>
+          <div className="border-b border-[var(--line)] px-4 py-3"><h2 className="section-title">Recent rent</h2></div>
           <table className="table">
             <thead><tr><th>Date</th><th>Driver</th><th className="num">Rent</th></tr></thead>
             <tbody>
@@ -128,7 +128,7 @@ export default async function DeliveryPersonsPage({
           </table>
         </div>
         <div className="card">
-          <div className="border-b border-[#e5e2db] px-4 py-3"><h2 className="section-title">Recent payments</h2></div>
+          <div className="border-b border-[var(--line)] px-4 py-3"><h2 className="section-title">Recent payments</h2></div>
           <table className="table">
             <thead><tr><th>Date</th><th>Driver</th><th className="num">Amount</th></tr></thead>
             <tbody>

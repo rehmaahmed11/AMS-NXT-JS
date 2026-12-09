@@ -148,13 +148,13 @@ export default async function ClientDetail({
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <div className="flex items-center gap-2">
-            <Link href="/clients" className="text-[12px] text-[#8a857d] hover:text-[#bf4726]">
+            <Link href="/clients" className="text-[12px] text-[var(--muted)] hover:text-[var(--brand)]">
               Clients
             </Link>
             <span className="text-[#c9c5bc]">/</span>
-            <h1 className="text-lg font-bold tracking-tight">{client.name}</h1>
+            <h1 className="page-title">{client.name}</h1>
           </div>
-          <p className="mt-0.5 text-[13px] text-[#6f6a62]">
+          <p className="mt-0.5 text-[13px] text-[var(--muted)]">
             {[client.phone, client.address].filter(Boolean).join(" · ") || "No contact details"}
           </p>
         </div>
@@ -180,7 +180,7 @@ export default async function ClientDetail({
       <div className="grid gap-3 sm:grid-cols-4">
         <div className="kpi">
           <div className="kpi-label">Outstanding</div>
-          <div className={`kpi-value ${balance > 0 ? "text-[#a3231a]" : balance < 0 ? "text-[#1f6b33]" : ""}`}>
+          <div className={`kpi-value ${balance > 0 ? "text-[var(--danger)]" : balance < 0 ? "text-[var(--success)]" : ""}`}>
             {money(balance)}
           </div>
           <div className="kpi-sub">{balance > 0 ? "Client owes us" : balance < 0 ? "We owe client" : "Settled"}</div>
@@ -192,7 +192,7 @@ export default async function ClientDetail({
         </div>
         <div className="kpi">
           <div className="kpi-label">Total received</div>
-          <div className="kpi-value text-[#1f6b33]">{money(totalPaid)}</div>
+          <div className="kpi-value text-[var(--success)]">{money(totalPaid)}</div>
           <div className="kpi-sub">Receipts &amp; advances</div>
         </div>
         <div className="kpi">
@@ -236,9 +236,9 @@ export default async function ClientDetail({
       ) : null}
 
       <div className="card">
-        <div className="flex items-center justify-between border-b border-[#e5e2db] px-4 py-3">
+        <div className="flex items-center justify-between border-b border-[var(--line)] px-4 py-3">
           <h2 className="section-title">Account ledger</h2>
-          <span className="text-[12px] text-[#8a857d]">
+          <span className="text-[12px] text-[var(--muted)]">
             Debit increases balance · Credit reduces it
           </span>
         </div>
@@ -257,20 +257,20 @@ export default async function ClientDetail({
             <tbody>
               {withRunning.map((r, i) => (
                 <tr key={i}>
-                  <td className="whitespace-nowrap text-[12px] text-[#6f6a62]">{dateLabel(r.date)}</td>
+                  <td className="whitespace-nowrap text-[12px] text-[var(--muted)]">{dateLabel(r.date)}</td>
                   <td>
                     {r.href ? (
-                      <Link href={r.href} className="hover:text-[#bf4726]">
+                      <Link href={r.href} className="hover:text-[var(--brand)]">
                         {r.kind}
                       </Link>
                     ) : (
                       r.kind
                     )}
                     {r.note ? (
-                      <div className="text-[11px] text-[#8a857d]">{r.note}</div>
+                      <div className="text-[11px] text-[var(--muted)]">{r.note}</div>
                     ) : null}
                   </td>
-                  <td className="font-mono text-[11px] text-[#6f6a62]">{r.ref}</td>
+                  <td className="font-mono text-[11px] text-[var(--muted)]">{r.ref}</td>
                   <td className="num">{r.debit ? fmtPaisa(r.debit) : ""}</td>
                   <td className="num">{r.credit ? fmtPaisa(r.credit) : ""}</td>
                   <td className="num font-semibold">{fmtPaisa(r.running)}</td>
@@ -285,8 +285,8 @@ export default async function ClientDetail({
               ) : null}
             </tbody>
             <tfoot>
-              <tr className="bg-[#faf9f7] font-bold">
-                <td colSpan={5} className="px-3 py-2 text-right text-[12px] uppercase tracking-wider text-[#6f6a62]">
+              <tr className="bg-[var(--surface-subtle)] font-bold">
+                <td colSpan={5} className="px-3 py-2 text-right text-[12px] uppercase tracking-wider text-[var(--muted)]">
                   Closing balance
                 </td>
                 <td className="num px-3 py-2">{fmtPaisa(balance)}</td>
@@ -298,7 +298,7 @@ export default async function ClientDetail({
 
       <div className="grid gap-4 lg:grid-cols-2">
         <div className="card">
-          <div className="border-b border-[#e5e2db] px-4 py-3">
+          <div className="border-b border-[var(--line)] px-4 py-3">
             <h2 className="section-title">Bills</h2>
           </div>
           <div className="scroll-x">
@@ -337,15 +337,15 @@ export default async function ClientDetail({
         </div>
 
         <div className="card">
-          <div className="border-b border-[#e5e2db] px-4 py-3">
+          <div className="border-b border-[var(--line)] px-4 py-3">
             <h2 className="section-title">Payment promises</h2>
           </div>
-          <div className="divide-y divide-[#f0eee9]">
+          <div className="divide-y divide-[var(--surface-sunken)]">
             {promises.map((p) => (
               <div key={p.id} className="flex items-center justify-between px-4 py-2">
                 <div>
                   <div className="text-[13px] font-medium">{fmtPaisa(p.amountPaisa)}</div>
-                  <div className="text-[11px] text-[#8a857d]">due {dateLabel(p.dueAt)}</div>
+                  <div className="text-[11px] text-[var(--muted)]">due {dateLabel(p.dueAt)}</div>
                 </div>
                 <span className={p.status === "KEPT" ? "badge-green" : p.status === "BROKEN" ? "badge-red" : "badge-amber"}>
                   {p.status}

@@ -53,7 +53,7 @@ export default function ReturnForm({
               {accounts.map((a) => <option key={a.id} value={a.id}>{a.name} ({a.kind})</option>)}
             </select>
           </Field>
-          <div className="rounded-lg bg-[#faf9f7] px-3 py-2 text-[12px] text-[#6f6a62]">
+          <div className="rounded-lg bg-[var(--surface-subtle)] px-3 py-2 text-[12px] text-[var(--muted)]">
             Credit issued <b>{fmtPaisa(subtotal)}</b> · Cash out <b>{fmtPaisa(Math.min(toPaisa(refund), subtotal))}</b> ·
             Account reduction <b>{fmtPaisa(subtotal - Math.min(toPaisa(refund), subtotal))}</b>
           </div>

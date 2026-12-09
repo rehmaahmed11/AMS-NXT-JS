@@ -19,7 +19,7 @@ export default async function ClientCategories({
   return (
     <div className="mx-auto max-w-2xl space-y-4">
       <div className="flex items-center justify-between">
-        <h1 className="text-lg font-bold tracking-tight">Client categories</h1>
+        <h1 className="page-title">Client categories</h1>
         <Link href="/clients" className="btn-ghost btn-sm">← Clients</Link>
       </div>
       <Banner kind="ok">{searchParams.ok}</Banner>
@@ -30,11 +30,11 @@ export default async function ClientCategories({
         <button className="btn-primary whitespace-nowrap">Add</button>
       </form>
 
-      <div className="card divide-y divide-[#f0eee9]">
+      <div className="card divide-y divide-[var(--surface-sunken)]">
         {cats.map((c) => (
           <div key={c.id} className="flex items-center justify-between px-4 py-2.5">
             <span className="text-[13px] font-medium">{c.name}</span>
-            <span className="text-[12px] text-[#8a857d]">{countOf.get(c.id) ?? 0} clients</span>
+            <span className="text-[12px] text-[var(--muted)]">{countOf.get(c.id) ?? 0} clients</span>
           </div>
         ))}
         {cats.length === 0 ? <div className="empty">No categories yet</div> : null}

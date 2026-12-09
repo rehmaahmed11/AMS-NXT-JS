@@ -82,8 +82,8 @@ export default async function PnlPage({
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-lg font-bold tracking-tight">Profit &amp; loss</h1>
-          <p className="text-[13px] text-[#6f6a62]">{dateLabel(f)} → {dateLabel(t)}</p>
+          <h1 className="page-title">Profit &amp; loss</h1>
+          <p className="text-[13px] text-[var(--muted)]">{dateLabel(f)} → {dateLabel(t)}</p>
         </div>
         <form action="/reports/pnl" className="flex items-end gap-2">
           <div><label className="label">From</label><input type="date" name="from" defaultValue={dateInput(f)} className="input w-40" /></div>
@@ -95,16 +95,16 @@ export default async function PnlPage({
       <div className="grid gap-3 sm:grid-cols-4">
         <div className="kpi"><div className="kpi-label">Net revenue</div><div className="kpi-value">{money(netRevenue)}</div></div>
         <div className="kpi"><div className="kpi-label">Cost of goods</div><div className="kpi-value">{money(netCogs)}</div><div className="kpi-sub">FIFO landed cost</div></div>
-        <div className="kpi"><div className="kpi-label">Gross profit</div><div className="kpi-value text-[#1f6b33]">{money(grossProfit)}</div><div className="kpi-sub">{pct(grossProfit, netRevenue)}% margin</div></div>
+        <div className="kpi"><div className="kpi-label">Gross profit</div><div className="kpi-value text-[var(--success)]">{money(grossProfit)}</div><div className="kpi-sub">{pct(grossProfit, netRevenue)}% margin</div></div>
         <div className={`kpi`}>
           <div className="kpi-label">Net profit</div>
-          <div className={`kpi-value ${netProfit >= 0 ? "text-[#1f6b33]" : "text-[#a3231a]"}`}>{money(netProfit)}</div>
+          <div className={`kpi-value ${netProfit >= 0 ? "text-[var(--success)]" : "text-[var(--danger)]"}`}>{money(netProfit)}</div>
         </div>
       </div>
 
       <div className="grid gap-4 lg:grid-cols-2">
         <div className="card">
-          <div className="border-b border-[#e5e2db] px-4 py-3"><h2 className="section-title">Income statement</h2></div>
+          <div className="border-b border-[var(--line)] px-4 py-3"><h2 className="section-title">Income statement</h2></div>
           <table className="table">
             <tbody>
               <Row label="Sales billed" value={revenue} bold />
@@ -128,25 +128,25 @@ export default async function PnlPage({
           <div className="card card-pad">
             <h2 className="section-title mb-2">Cost basis disclosure</h2>
             <div className="space-y-1.5 text-[12px]">
-              <div className="flex justify-between"><span className="text-[#6f6a62]">Goods received at cost</span><span className="tabular-nums">{fmtPaisa(caps._sum.subtotalPaisa ?? 0)}</span></div>
-              <div className="flex justify-between"><span className="text-[#6f6a62]">Capitalised landed charges</span><span className="tabular-nums">{fmtPaisa(caps._sum.landedPaisa ?? 0)}</span></div>
-              <div className="flex justify-between"><span className="text-[#6f6a62]">Expensed at receipt (not in stock)</span><span className="tabular-nums">{fmtPaisa(grnExpense)}</span></div>
-              <div className="flex justify-between"><span className="text-[#6f6a62]">Issues with zero recorded cost</span><span className="tabular-nums">{unresolved}</span></div>
+              <div className="flex justify-between"><span className="text-[var(--muted)]">Goods received at cost</span><span className="tabular-nums">{fmtPaisa(caps._sum.subtotalPaisa ?? 0)}</span></div>
+              <div className="flex justify-between"><span className="text-[var(--muted)]">Capitalised landed charges</span><span className="tabular-nums">{fmtPaisa(caps._sum.landedPaisa ?? 0)}</span></div>
+              <div className="flex justify-between"><span className="text-[var(--muted)]">Expensed at receipt (not in stock)</span><span className="tabular-nums">{fmtPaisa(grnExpense)}</span></div>
+              <div className="flex justify-between"><span className="text-[var(--muted)]">Issues with zero recorded cost</span><span className="tabular-nums">{unresolved}</span></div>
             </div>
             {unresolved > 0 ? (
-              <div className="mt-2 rounded-lg bg-[#fdf2df] px-2.5 py-1.5 text-[11px] text-[#8a5a10]">
+              <div className="mt-2 rounded-lg bg-[var(--warning-soft)] px-2.5 py-1.5 text-[11px] text-[var(--warning)]">
                 {unresolved} sale line{unresolved === 1 ? "" : "s"} carried no FIFO cost, usually because stock was issued
                 without a receipt. Gross profit on those lines is overstated until a GRN or adjustment supplies the cost.
               </div>
             ) : (
-              <div className="mt-2 rounded-lg bg-[#eef7f0] px-2.5 py-1.5 text-[11px] text-[#1f6b33]">
+              <div className="mt-2 rounded-lg bg-[var(--success-soft)] px-2.5 py-1.5 text-[11px] text-[var(--success)]">
                 Every issued line carried a recorded FIFO cost. No estimated or unresolved cost in this period.
               </div>
             )}
           </div>
 
           <div className="card">
-            <div className="border-b border-[#e5e2db] px-4 py-3"><h2 className="section-title">Margin by material</h2></div>
+            <div className="border-b border-[var(--line)] px-4 py-3"><h2 className="section-title">Margin by material</h2></div>
             <div className="scroll-x">
               <table className="table">
                 <thead><tr><th>Material</th><th className="num">Revenue</th><th className="num">Cost</th><th className="num">Margin</th><th className="num">%</th></tr></thead>
@@ -155,9 +155,9 @@ export default async function PnlPage({
                     <tr key={id}>
                       <td className="font-medium">{mName.get(id) ?? "Service / other"}</td>
                       <td className="num">{fmtPaisa(v.revenue)}</td>
-                      <td className="num text-[#6f6a62]">{fmtPaisa(v.cost)}</td>
-                      <td className="num font-semibold text-[#1f6b33]">{fmtPaisa(v.revenue - v.cost)}</td>
-                      <td className="num text-[#6f6a62]">{pct(v.revenue - v.cost, v.revenue)}</td>
+                      <td className="num text-[var(--muted)]">{fmtPaisa(v.cost)}</td>
+                      <td className="num font-semibold text-[var(--success)]">{fmtPaisa(v.revenue - v.cost)}</td>
+                      <td className="num text-[var(--muted)]">{pct(v.revenue - v.cost, v.revenue)}</td>
                     </tr>
                   ))}
                   {byMat.size === 0 ? <tr><td colSpan={5}><div className="empty">No sales in this period</div></td></tr> : null}
@@ -170,7 +170,7 @@ export default async function PnlPage({
 
       <div className="card card-pad">
         <h2 className="section-title mb-2">What this statement does and does not include</h2>
-        <ul className="space-y-1 text-[12px] text-[#6f6a62]">
+        <ul className="space-y-1 text-[12px] text-[var(--muted)]">
           <li>• Booking advances are <b>not</b> revenue here — they are a liability until goods are delivered.</li>
           <li>• Supplier payments are settlements, not expenses; they never appear as a cost line.</li>
           <li>• Freight billed to clients ({fmtPaisa(freightBilled)}) sits in revenue; driver rent owed is a separate cost.</li>
@@ -184,9 +184,9 @@ export default async function PnlPage({
 
 function Row({ label, value, bold, rule, highlight }: { label: string; value: number; bold?: boolean; rule?: boolean; highlight?: boolean }) {
   return (
-    <tr className={`${rule ? "border-t-2 border-[#d9d5cc]" : ""} ${highlight ? "bg-[#faf9f7]" : ""}`}>
-      <td className={`px-4 py-1.5 text-[13px] ${bold ? "font-semibold" : "text-[#4a453f]"}`}>{label}</td>
-      <td className={`num px-4 py-1.5 ${bold ? "font-bold" : ""} ${value < 0 ? "text-[#a3231a]" : ""}`}>
+    <tr className={`${rule ? "border-t-2 border-[var(--line-strong)]" : ""} ${highlight ? "bg-[var(--surface-subtle)]" : ""}`}>
+      <td className={`px-4 py-1.5 text-[13px] ${bold ? "font-semibold" : "text-[#35443e]"}`}>{label}</td>
+      <td className={`num px-4 py-1.5 ${bold ? "font-bold" : ""} ${value < 0 ? "text-[var(--danger)]" : ""}`}>
         {value < 0 ? `(${fmtPaisa(-value)})` : fmtPaisa(value)}
       </td>
     </tr>

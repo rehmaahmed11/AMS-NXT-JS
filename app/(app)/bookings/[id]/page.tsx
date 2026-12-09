@@ -40,7 +40,7 @@ export default async function BookingDetail({
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <div className="flex items-center gap-2">
-            <Link href="/bookings" className="text-[12px] text-[#8a857d] hover:text-[#bf4726]">Bookings</Link>
+            <Link href="/bookings" className="text-[12px] text-[var(--muted)] hover:text-[var(--brand)]">Bookings</Link>
             <span className="text-[#c9c5bc]">/</span>
             <h1 className="font-mono text-lg font-bold tracking-tight">{b.bookingNo}</h1>
             {b.status === "OPEN" ? <span className="badge-amber">Open</span> :
@@ -48,7 +48,7 @@ export default async function BookingDetail({
              b.status === "CLOSED" ? <span className="badge-green">Completed</span> :
              <span className="badge-gray">Cancelled</span>}
           </div>
-          <p className="mt-0.5 text-[13px] text-[#6f6a62]">{dateLabel(b.date)} · {client?.name ?? "—"}</p>
+          <p className="mt-0.5 text-[13px] text-[var(--muted)]">{dateLabel(b.date)} · {client?.name ?? "—"}</p>
         </div>
         <div className="flex gap-2">
           {canDeliver ? (
@@ -61,13 +61,13 @@ export default async function BookingDetail({
 
       <div className="grid gap-3 sm:grid-cols-4">
         <div className="kpi"><div className="kpi-label">Booking value</div><div className="kpi-value">{money(b.totalPaisa)}</div></div>
-        <div className="kpi"><div className="kpi-label">Advance held</div><div className="kpi-value text-[#8f3620]">{money(b.advancePaisa)}</div><div className="kpi-sub">Liability, not revenue</div></div>
+        <div className="kpi"><div className="kpi-label">Advance held</div><div className="kpi-value text-[var(--brand)]">{money(b.advancePaisa)}</div><div className="kpi-sub">Liability, not revenue</div></div>
         <div className="kpi"><div className="kpi-label">Delivered value</div><div className="kpi-value">{money(b.deliveredPaisa)}</div><div className="kpi-sub">Recognised as sales</div></div>
         <div className="kpi"><div className="kpi-label">Still to deliver</div><div className="kpi-value">{money(Math.max(0, remainingValue))}</div></div>
       </div>
 
       <div className="card">
-        <div className="border-b border-[#e5e2db] px-4 py-3"><h2 className="section-title">Booked materials</h2></div>
+        <div className="border-b border-[var(--line)] px-4 py-3"><h2 className="section-title">Booked materials</h2></div>
         <div className="scroll-x">
           <table className="table">
             <thead><tr><th>Material</th><th className="num">Booked</th><th className="num">Delivered</th><th className="num">Remaining</th><th className="num">Rate</th><th className="num">Value</th><th>Progress</th></tr></thead>
@@ -79,16 +79,16 @@ export default async function BookingDetail({
                   <tr key={it.id}>
                     <td className="font-medium">{mName.get(it.materialId)}</td>
                     <td className="num">{fmtMicro(it.qtyMicro, it.unit)}</td>
-                    <td className="num text-[#1f6b33]">{fmtMicro(it.allocatedMicro, it.unit)}</td>
-                    <td className="num">{remaining > 0 ? fmtMicro(remaining, it.unit) : <span className="text-[#8a857d]">—</span>}</td>
+                    <td className="num text-[var(--success)]">{fmtMicro(it.allocatedMicro, it.unit)}</td>
+                    <td className="num">{remaining > 0 ? fmtMicro(remaining, it.unit) : <span className="text-[var(--muted)]">—</span>}</td>
                     <td className="num">{fmtPaisa(it.ratePaisa)}</td>
                     <td className="num font-semibold">{fmtPaisa(it.amountPaisa)}</td>
                     <td>
                       <div className="flex items-center gap-2">
                         <div className="h-1.5 w-16 overflow-hidden rounded-full bg-[#f0eeea]">
-                          <div className="h-full rounded-full bg-[#bf4726]" style={{ width: `${Math.min(100, p)}%` }} />
+                          <div className="h-full rounded-full bg-[var(--brand)]" style={{ width: `${Math.min(100, p)}%` }} />
                         </div>
-                        <span className="text-[11px] text-[#6f6a62]">{p}%</span>
+                        <span className="text-[11px] text-[var(--muted)]">{p}%</span>
                       </div>
                     </td>
                   </tr>
@@ -101,7 +101,7 @@ export default async function BookingDetail({
 
       <div className="grid gap-4 lg:grid-cols-2">
         <div className="card">
-          <div className="border-b border-[#e5e2db] px-4 py-3"><h2 className="section-title">Deliveries (sales posted)</h2></div>
+          <div className="border-b border-[var(--line)] px-4 py-3"><h2 className="section-title">Deliveries (sales posted)</h2></div>
           <table className="table">
             <thead><tr><th>Bill</th><th>Date</th><th className="num">Total</th></tr></thead>
             <tbody>
@@ -120,13 +120,13 @@ export default async function BookingDetail({
         <div className="card card-pad space-y-3">
           <h2 className="section-title">Cancel this booking</h2>
           {b.status === "CANCELLED" ? (
-            <p className="text-[13px] text-[#8a857d]">This booking is already cancelled.</p>
+            <p className="text-[13px] text-[var(--muted)]">This booking is already cancelled.</p>
           ) : b.allocations.length ? (
-            <p className="text-[13px] text-[#8a857d]">Goods were already delivered. Revert those sales before cancelling.</p>
+            <p className="text-[13px] text-[var(--muted)]">Goods were already delivered. Revert those sales before cancelling.</p>
           ) : (
             <form action={cancelBooking} className="space-y-3">
               <input type="hidden" name="id" value={id} />
-              <div className="rounded-lg bg-[#fdf2df] px-3 py-2 text-[12px] text-[#8a5a10]">
+              <div className="rounded-lg bg-[var(--warning-soft)] px-3 py-2 text-[12px] text-[var(--warning)]">
                 Cancelling refunds the advance of {fmtPaisa(b.advancePaisa)} and releases the booking.
               </div>
               {b.advancePaisa > 0 ? (
@@ -140,8 +140,8 @@ export default async function BookingDetail({
               <button className="btn-danger w-full" formNoValidate>Cancel booking &amp; refund</button>
             </form>
           )}
-          {b.notes ? <p className="border-t border-[#f0eee9] pt-2 text-[12px] text-[#6f6a62]">{b.notes}</p> : null}
-          {settings?.companyName ? <p className="text-[11px] text-[#a8a29a]">{settings.companyName}</p> : null}
+          {b.notes ? <p className="border-t border-[var(--surface-sunken)] pt-2 text-[12px] text-[var(--muted)]">{b.notes}</p> : null}
+          {settings?.companyName ? <p className="text-[11px] text-[var(--faint)]">{settings.companyName}</p> : null}
         </div>
       </div>
     </div>

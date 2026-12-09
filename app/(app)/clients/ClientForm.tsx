@@ -87,7 +87,7 @@ export default function ClientForm({
         </Field>
       </div>
 
-      <div className="flex justify-end gap-2 border-t border-[#f0eee9] pt-3">
+      <div className="flex justify-end gap-2 border-t border-[var(--surface-sunken)] pt-3">
         <SubmitButton>Save client</SubmitButton>
       </div>
     </form>

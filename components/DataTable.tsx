@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import { ChevronLeft, ChevronRight, Search, SearchX } from "lucide-react";
 
 export type Col<T> = {
   key: string;
@@ -53,19 +54,18 @@ export function DataTable<T extends { id?: number }>({
         <div className="mb-3 flex items-center gap-2">
           <div className="relative max-w-xs flex-1">
             <input
-              className="input pl-8"
+              className="input pl-9"
               value={q}
+              aria-label={searchPlaceholder}
               placeholder={searchPlaceholder}
               onChange={(e) => {
                 setQ(e.target.value);
                 setPage(1);
               }}
             />
-            <span className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-[#a8a29a]">
-              ⌕
-            </span>
+            <Search size={15} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--faint)]" />
           </div>
-          <span className="text-[12px] text-[#8a857d]">
+          <span className="text-[12px] text-[var(--muted)]">
             {filtered.length} row{filtered.length === 1 ? "" : "s"}
           </span>
         </div>
@@ -109,7 +109,7 @@ export function DataTable<T extends { id?: number }>({
             {view.length === 0 ? (
               <tr>
                 <td colSpan={cols.length}>
-                  <div className="empty">{empty}</div>
+                  <div className="empty"><SearchX size={24} className="mb-1 text-[var(--faint)]" /><span>{empty}</span></div>
                 </td>
               </tr>
             ) : null}
@@ -118,7 +118,7 @@ export function DataTable<T extends { id?: number }>({
       </div>
 
       {pages > 1 ? (
-        <div className="mt-3 flex items-center justify-between text-[12px] text-[#6f6a62]">
+        <div className="mt-3 flex items-center justify-between text-[12px] text-[var(--muted)]">
           <span>
             Page {p} of {pages}
           </span>
@@ -128,14 +128,14 @@ export function DataTable<T extends { id?: number }>({
               disabled={p <= 1}
               onClick={() => setPage(p - 1)}
             >
-              Prev
+              <ChevronLeft size={13} /> Prev
             </button>
             <button
               className="btn-ghost btn-sm"
               disabled={p >= pages}
               onClick={() => setPage(p + 1)}
             >
-              Next
+              Next <ChevronRight size={13} />
             </button>
           </div>
         </div>

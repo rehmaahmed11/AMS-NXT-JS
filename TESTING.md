@@ -155,7 +155,23 @@ Sign in as `admin` and exercise these flows in order.
 2. Confirm figures agree with the documents created above.
 3. Confirm voided documents remain visible but no longer affect live balances or stock.
 
-## 5. Cloudflare D1 limitation
+## 5. Premium UI regression
+
+At 1440px, 768px, and 390px viewport widths, verify:
+
+1. The dashboard, sales register, clients list, login, setup, and access-restricted page have no horizontal page overflow.
+2. The desktop sidebar collapses to an icon rail and remembers the choice after reload.
+3. `Ctrl/Cmd + K` opens navigation search and Enter opens the selected page.
+4. The mobile drawer and bottom navigation open the correct routes.
+5. Password visibility controls work without changing the submitted value.
+6. Loading skeletons, empty states, badges, and the access-restricted screen remain legible.
+7. English and Urdu bills still print without navigation or action controls.
+8. Fonts and icons load from the application origin; no external asset request is required.
+
+The permissions harness accepts either an HTTP redirect or a streamed `no-access` page because the
+loading boundary can send the shell before the server guard redirects.
+
+## 6. Cloudflare D1 limitation
 
 The D1 runtime guard intentionally rejects interactive Prisma transactions. The accounting write
 paths currently depend on transactions, so the full business chain must be tested on local SQLite

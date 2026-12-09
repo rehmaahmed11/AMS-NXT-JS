@@ -29,6 +29,18 @@ administrator. After that, sign in at `/login`.
 
 For a production run: `npm run build && npm start`.
 
+### Interface
+
+The application uses the **Forest & Stone** design system: a dark collapsible navigation rail, warm
+neutral surfaces, a restrained emerald accent, locally bundled Inter variable typography, and
+tabular financial figures. The dashboard is organised around cash, receivables, payables, and
+monthly sales, followed by operational detail. Navigation supports desktop collapse, a mobile
+drawer, a mobile action bar, and `Ctrl/Cmd + K` page search.
+
+See [DESIGN_PLAN.md](./DESIGN_PLAN.md) for the researched design direction, tokens, component
+rules, and acceptance criteria. Fonts and icons are bundled locally; the interface does not depend
+on an external font or image service.
+
 ### Where the data lives
 
 - Database: `prisma/ams.db` (SQLite, one file)

@@ -19,8 +19,8 @@ export default async function NewBooking({ searchParams }: { searchParams: { err
     <div className="mx-auto max-w-4xl space-y-4">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-lg font-bold tracking-tight">New booking</h1>
-          <p className="text-[13px] text-[#6f6a62]">
+          <h1 className="page-title">New booking</h1>
+          <p className="text-[13px] text-[var(--muted)]">
             An advance is cash in and a liability. It is not revenue and it does not move stock.
           </p>
         </div>

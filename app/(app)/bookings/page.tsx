@@ -33,8 +33,8 @@ export default async function BookingsPage({
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-lg font-bold tracking-tight">Bookings</h1>
-          <p className="text-[13px] text-[#6f6a62]">
+          <h1 className="page-title">Bookings</h1>
+          <p className="text-[13px] text-[var(--muted)]">
             Advances held {money(advances)} · {money(undelivered)} still to deliver
           </p>
         </div>
@@ -46,7 +46,7 @@ export default async function BookingsPage({
 
       <div className="grid gap-3 sm:grid-cols-3">
         <div className="kpi"><div className="kpi-label">Open bookings</div><div className="kpi-value">{open.length}</div></div>
-        <div className="kpi"><div className="kpi-label">Advances held (liability)</div><div className="kpi-value text-[#8f3620]">{money(advances)}</div><div className="kpi-sub">Not revenue</div></div>
+        <div className="kpi"><div className="kpi-label">Advances held (liability)</div><div className="kpi-value text-[var(--brand)]">{money(advances)}</div><div className="kpi-sub">Not revenue</div></div>
         <div className="kpi"><div className="kpi-label">Undelivered value</div><div className="kpi-value">{money(undelivered)}</div><div className="kpi-sub">Revenue recognised only on delivery</div></div>
       </div>
 
@@ -71,14 +71,14 @@ export default async function BookingsPage({
                     <td className="whitespace-nowrap text-[12px]">{dateLabel(b.date)}</td>
                     <td className="max-w-[150px] truncate">{cName.get(b.clientId) ?? "—"}</td>
                     <td className="num font-semibold">{fmtPaisa(b.totalPaisa)}</td>
-                    <td className="num text-[#8f3620]">{fmtPaisa(b.advancePaisa)}</td>
-                    <td className="num text-[#6f6a62]">{fmtPaisa(b.deliveredPaisa)}</td>
+                    <td className="num text-[var(--brand)]">{fmtPaisa(b.advancePaisa)}</td>
+                    <td className="num text-[var(--muted)]">{fmtPaisa(b.deliveredPaisa)}</td>
                     <td>
                       <div className="flex items-center gap-2">
                         <div className="h-1.5 w-16 overflow-hidden rounded-full bg-[#f0eeea]">
-                          <div className="h-full rounded-full bg-[#bf4726]" style={{ width: `${Math.min(100, pctDone)}%` }} />
+                          <div className="h-full rounded-full bg-[var(--brand)]" style={{ width: `${Math.min(100, pctDone)}%` }} />
                         </div>
-                        <span className="text-[11px] text-[#6f6a62]">{pctDone}%</span>
+                        <span className="text-[11px] text-[var(--muted)]">{pctDone}%</span>
                       </div>
                     </td>
                     <td>

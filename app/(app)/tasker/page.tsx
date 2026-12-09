@@ -54,8 +54,8 @@ export default async function TaskerPage({
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-lg font-bold tracking-tight">Tasker board</h1>
-          <p className="text-[13px] text-[#6f6a62]">
+          <h1 className="page-title">Tasker board</h1>
+          <p className="text-[13px] text-[var(--muted)]">
             Dispatch tracking only — moving a card never posts a sale, stock or payment.
           </p>
         </div>
@@ -69,7 +69,7 @@ export default async function TaskerPage({
       <Banner kind="error">{searchParams.error}</Banner>
 
       {!isAdmin ? (
-        <div className="rounded-lg border border-[#e5e2db] bg-[#faf9f7] px-3 py-2 text-[12px] text-[#6f6a62]">
+        <div className="rounded-lg border border-[var(--line)] bg-[var(--surface-subtle)] px-3 py-2 text-[12px] text-[var(--muted)]">
           Only administrators can create, cancel or delete tasks. You can still move cards along the board.
         </div>
       ) : null}
@@ -81,32 +81,32 @@ export default async function TaskerPage({
           return (
             <div key={col} className="rounded-xl bg-[#efede8] p-2">
               <div className="mb-2 flex items-center justify-between px-1">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[#6f6a62]">{col}</span>
-                <span className="rounded-full bg-white px-1.5 py-0.5 text-[10px] font-semibold text-[#6f6a62]">{list.length}</span>
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--muted)]">{col}</span>
+                <span className="rounded-full bg-white px-1.5 py-0.5 text-[10px] font-semibold text-[var(--muted)]">{list.length}</span>
               </div>
               <div className="space-y-2">
                 {list.map((t) => {
                   const next = NEXT[t.status];
                   const overdue = t.deliveryDeadlineAt && t.deliveryDeadlineAt < new Date() && t.status !== "DELIVERED";
                   return (
-                    <div key={t.id} className="rounded-lg border border-[#e5e2db] bg-white p-2.5 shadow-sm">
+                    <div key={t.id} className="rounded-lg border border-[var(--line)] bg-white p-2.5 shadow-sm">
                       <div className="flex items-start justify-between gap-1">
                         <span className="text-[12px] font-semibold leading-tight">{t.title}</span>
                         {t.priority === "URGENT" ? <span className="badge-red">URG</span> :
                          t.priority === "HIGH" ? <span className="badge-amber">HIGH</span> : null}
                       </div>
-                      <div className="mt-1 text-[10px] font-mono text-[#8a857d]">{t.taskNo}</div>
-                      {t.clientId ? <div className="mt-1 text-[11px] text-[#4a453f]">{cName.get(t.clientId)}</div> : null}
+                      <div className="mt-1 text-[10px] font-mono text-[var(--muted)]">{t.taskNo}</div>
+                      {t.clientId ? <div className="mt-1 text-[11px] text-[#35443e]">{cName.get(t.clientId)}</div> : null}
                       {t.items.length ? (
-                        <div className="mt-1 text-[11px] text-[#6f6a62]">
+                        <div className="mt-1 text-[11px] text-[var(--muted)]">
                           {t.items.map((i) => `${fmtMicro(i.qtyMicro, i.unit)} ${mName.get(i.materialId) ?? ""}`).join(", ")}
                         </div>
                       ) : null}
-                      <div className="mt-1 flex flex-wrap gap-1 text-[10px] text-[#8a857d]">
+                      <div className="mt-1 flex flex-wrap gap-1 text-[10px] text-[var(--muted)]">
                         {t.assignee ? <span>{t.assignee}</span> : null}
                         {t.vehicleNo ? <span>· {t.vehicleNo}</span> : null}
                         {t.deliveryDeadlineAt ? (
-                          <span className={overdue ? "font-semibold text-[#a3231a]" : ""}>· due {dateLabel(t.deliveryDeadlineAt)}</span>
+                          <span className={overdue ? "font-semibold text-[var(--danger)]" : ""}>· due {dateLabel(t.deliveryDeadlineAt)}</span>
                         ) : null}
                       </div>
 
@@ -131,7 +131,7 @@ export default async function TaskerPage({
                         ) : null}
                       </div>
                       {t.events.length ? (
-                        <div className="mt-1.5 border-t border-[#f0eee9] pt-1 text-[10px] text-[#a8a29a]">
+                        <div className="mt-1.5 border-t border-[var(--surface-sunken)] pt-1 text-[10px] text-[var(--faint)]">
                           {t.events[0].action} by {t.events[0].username} · {dateLabel(t.events[0].createdAt)}
                         </div>
                       ) : null}
@@ -139,7 +139,7 @@ export default async function TaskerPage({
                   );
                 })}
                 {list.length === 0 ? (
-                  <div className="rounded-lg border border-dashed border-[#d9d5cc] py-6 text-center text-[11px] text-[#a8a29a]">
+                  <div className="rounded-lg border border-dashed border-[var(--line-strong)] py-6 text-center text-[11px] text-[var(--faint)]">
                     empty
                   </div>
                 ) : null}
@@ -189,7 +189,7 @@ export default async function TaskerPage({
 
           <div className="card card-pad space-y-3">
             <h2 className="section-title">Board rules</h2>
-            <ul className="space-y-1.5 text-[12px] text-[#6f6a62]">
+            <ul className="space-y-1.5 text-[12px] text-[var(--muted)]">
               <li>• Order is fixed: NEW → NOTED → LOADED → DISPATCHED → DELIVERED.</li>
               <li>• Only admins create, cancel or delete cards.</li>
               <li>• <b>Open in sale</b> only pre-fills the sale screen and logs a tracking event.</li>
@@ -197,7 +197,7 @@ export default async function TaskerPage({
               <li>• Deleted cards leave a cleanup record so the history is explainable.</li>
             </ul>
             {settings ? (
-              <div className="rounded-lg bg-[#faf9f7] p-2 text-[11px] text-[#8a857d]">
+              <div className="rounded-lg bg-[var(--surface-subtle)] p-2 text-[11px] text-[var(--muted)]">
                 Default note window {settings.defaultNoteHours}h · delivery window {settings.defaultDeliveryHours}h
               </div>
             ) : null}

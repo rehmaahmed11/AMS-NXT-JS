@@ -61,46 +61,46 @@ export default async function BillPage({
         dir={isUr ? "rtl" : "ltr"}
         style={isUr ? { fontFamily: "'Noto Nastaliq Urdu', serif", lineHeight: 2 } : undefined}
       >
-        <div className="flex items-start justify-between border-b-2 border-[#1c1a17] pb-4">
+        <div className="flex items-start justify-between border-b-2 border-[var(--ink)] pb-4">
           <div className={isUr ? "text-right" : ""}>
-            <div className="text-xl font-black tracking-tight text-[#bf4726]">
+            <div className="text-xl font-black tracking-tight text-[var(--brand)]">
               {settings?.companyName || "Fazal Building Materials"}
             </div>
-            <div className="text-[12px] text-[#6f6a62]">{settings?.tagline}</div>
-            <div className="mt-1 text-[11px] text-[#6f6a62]">{settings?.address}</div>
-            <div className="text-[11px] text-[#6f6a62]">
+            <div className="text-[12px] text-[var(--muted)]">{settings?.tagline}</div>
+            <div className="mt-1 text-[11px] text-[var(--muted)]">{settings?.address}</div>
+            <div className="text-[11px] text-[var(--muted)]">
               {[settings?.phone, settings?.phone2].filter(Boolean).join(" · ")}
               {settings?.ntn ? ` · NTN ${settings.ntn}` : ""}
             </div>
           </div>
           <div className="text-right">
-            <div className="rounded-lg bg-[#1c1a17] px-3 py-1.5 text-center text-white">
+            <div className="rounded-lg bg-[var(--ink)] px-3 py-1.5 text-center text-white">
               <div className="text-[9px] uppercase tracking-widest opacity-70">{isUr ? UR.bill : "SALE BILL"}</div>
               <div className="font-mono text-[13px] font-bold">{sale.billNo}</div>
             </div>
-            <div className="mt-2 text-[11px] text-[#6f6a62]">{dateLabel(sale.date)}</div>
+            <div className="mt-2 text-[11px] text-[var(--muted)]">{dateLabel(sale.date)}</div>
           </div>
         </div>
 
         <div className="grid gap-3 py-4 sm:grid-cols-2">
           <div>
-            <div className="text-[10px] font-bold uppercase tracking-wider text-[#8a857d]">{isUr ? UR.client : "Billed to"}</div>
+            <div className="text-[10px] font-bold uppercase tracking-wider text-[var(--muted)]">{isUr ? UR.client : "Billed to"}</div>
             <div className="text-[14px] font-bold">{sale.clientName}</div>
-            {sale.clientPhone ? <div className="text-[12px] text-[#6f6a62]">{sale.clientPhone}</div> : null}
-            {client?.address ? <div className="text-[12px] text-[#6f6a62]">{client.address}</div> : null}
+            {sale.clientPhone ? <div className="text-[12px] text-[var(--muted)]">{sale.clientPhone}</div> : null}
+            {client?.address ? <div className="text-[12px] text-[var(--muted)]">{client.address}</div> : null}
           </div>
           <div className={isUr ? "text-left" : "text-right"}>
-            <div className="text-[10px] font-bold uppercase tracking-wider text-[#8a857d]">
+            <div className="text-[10px] font-bold uppercase tracking-wider text-[var(--muted)]">
               {isUr ? "قسم" : "Type"}
             </div>
             <div className="text-[12px]">{sale.category.replace("_", " ")}</div>
-            {sale.vehicleNo ? <div className="text-[12px] text-[#6f6a62]">{sale.vehicleNo}</div> : null}
+            {sale.vehicleNo ? <div className="text-[12px] text-[var(--muted)]">{sale.vehicleNo}</div> : null}
           </div>
         </div>
 
         <table className="w-full text-[12px]">
           <thead>
-            <tr className="border-y border-[#d9d5cc] bg-[#faf9f7]">
+            <tr className="border-y border-[var(--line-strong)] bg-[var(--surface-subtle)]">
               <th className={`px-2 py-1.5 ${isUr ? "text-right" : "text-left"}`}>{isUr ? UR.item : "Item"}</th>
               <th className="px-2 py-1.5 text-right">{isUr ? UR.qty : "Qty"}</th>
               <th className="px-2 py-1.5 text-right">{isUr ? UR.rate : "Rate"}</th>
@@ -109,7 +109,7 @@ export default async function BillPage({
           </thead>
           <tbody>
             {sale.items.map((it) => (
-              <tr key={it.id} className="border-b border-[#f0eee9]">
+              <tr key={it.id} className="border-b border-[var(--surface-sunken)]">
                 <td className="px-2 py-1.5">{it.unit === "SERVICE" ? "Service" : (matName.get(it.materialId) ?? `Item ${it.materialId}`)}</td>
                 <td className="px-2 py-1.5 text-right tabular-nums">{it.unit === "SERVICE" ? "—" : fmtMicro(it.qtyMicro, it.unit)}</td>
                 <td className="px-2 py-1.5 text-right tabular-nums">{fmtPaisa(it.ratePaisa)}</td>
@@ -122,25 +122,25 @@ export default async function BillPage({
         <div className="mt-3 flex justify-end">
           <table className="w-64 text-[12px]">
             <tbody>
-              <tr><td className="py-0.5 text-[#6f6a62]">{isUr ? "ذیلی رقم" : "Subtotal"}</td><td className="py-0.5 text-right tabular-nums">{fmtPaisa(sale.subtotalPaisa)}</td></tr>
-              {sale.discountPaisa ? <tr><td className="py-0.5 text-[#6f6a62]">Discount</td><td className="py-0.5 text-right tabular-nums">−{fmtPaisa(sale.discountPaisa)}</td></tr> : null}
-              {sale.freightPaisa ? <tr><td className="py-0.5 text-[#6f6a62]">Delivery</td><td className="py-0.5 text-right tabular-nums">{fmtPaisa(sale.freightPaisa)}</td></tr> : null}
-              <tr className="border-t border-[#d9d5cc] font-bold"><td className="py-1">{isUr ? UR.total : "Total"}</td><td className="py-1 text-right tabular-nums">{fmtPaisa(sale.totalPaisa)}</td></tr>
-              <tr><td className="py-0.5 text-[#6f6a62]">{isUr ? UR.paid : "Paid"}</td><td className="py-0.5 text-right tabular-nums">{fmtPaisa(sale.paidNowPaisa)}</td></tr>
-              <tr className="font-bold text-[#a3231a]"><td className="py-0.5">{isUr ? UR.due : "Balance due"}</td><td className="py-0.5 text-right tabular-nums">{fmtPaisa(sale.duePaisa)}</td></tr>
+              <tr><td className="py-0.5 text-[var(--muted)]">{isUr ? "ذیلی رقم" : "Subtotal"}</td><td className="py-0.5 text-right tabular-nums">{fmtPaisa(sale.subtotalPaisa)}</td></tr>
+              {sale.discountPaisa ? <tr><td className="py-0.5 text-[var(--muted)]">Discount</td><td className="py-0.5 text-right tabular-nums">−{fmtPaisa(sale.discountPaisa)}</td></tr> : null}
+              {sale.freightPaisa ? <tr><td className="py-0.5 text-[var(--muted)]">Delivery</td><td className="py-0.5 text-right tabular-nums">{fmtPaisa(sale.freightPaisa)}</td></tr> : null}
+              <tr className="border-t border-[var(--line-strong)] font-bold"><td className="py-1">{isUr ? UR.total : "Total"}</td><td className="py-1 text-right tabular-nums">{fmtPaisa(sale.totalPaisa)}</td></tr>
+              <tr><td className="py-0.5 text-[var(--muted)]">{isUr ? UR.paid : "Paid"}</td><td className="py-0.5 text-right tabular-nums">{fmtPaisa(sale.paidNowPaisa)}</td></tr>
+              <tr className="font-bold text-[var(--danger)]"><td className="py-0.5">{isUr ? UR.due : "Balance due"}</td><td className="py-0.5 text-right tabular-nums">{fmtPaisa(sale.duePaisa)}</td></tr>
             </tbody>
           </table>
         </div>
 
-        <div className="mt-5 flex items-end justify-between border-t border-[#e5e2db] pt-3">
-          <div className="max-w-sm text-[10px] leading-relaxed text-[#6f6a62]">
+        <div className="mt-5 flex items-end justify-between border-t border-[var(--line)] pt-3">
+          <div className="max-w-sm text-[10px] leading-relaxed text-[var(--muted)]">
             {isUr ? "شکریہ — مال فروخت کے بعد واپس نہیں ہوگا۔" : settings?.billTermsText}
             <div className="mt-2">{isUr ? UR.thanks : "Thank you for your business."}</div>
           </div>
           <div className="text-center">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={qr} alt="Bill QR" className="h-24 w-24" />
-            <div className="mt-1 text-[9px] text-[#8a857d]">{isUr ? "بل دیکھنے کے لیے اسکین کریں" : "Scan to view bill"}</div>
+            <div className="mt-1 text-[9px] text-[var(--muted)]">{isUr ? "بل دیکھنے کے لیے اسکین کریں" : "Scan to view bill"}</div>
           </div>
         </div>
       </div>

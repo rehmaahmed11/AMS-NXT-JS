@@ -22,43 +22,43 @@ export default async function PublicClient({ params }: { params: { id: string } 
   return (
     <div className="mx-auto max-w-lg p-4">
       <div className="card p-5">
-        <div className="border-b border-[#e5e2db] pb-3">
-          <div className="text-lg font-black text-[#bf4726]">{settings?.companyName}</div>
+        <div className="border-b border-[var(--line)] pb-3">
+          <div className="text-lg font-black text-[var(--brand)]">{settings?.companyName}</div>
           <div className="mt-2 text-[14px] font-bold">{client.name}</div>
-          <div className="text-[11px] text-[#6f6a62]">{client.phone || ""}</div>
+          <div className="text-[11px] text-[var(--muted)]">{client.phone || ""}</div>
         </div>
 
         <div className="py-3">
-          <div className="text-[10px] font-bold uppercase tracking-wider text-[#8a857d]">Current balance</div>
-          <div className={`text-2xl font-black tabular-nums ${balance > 0 ? "text-[#a3231a]" : "text-[#1f6b33]"}`}>
+          <div className="text-[10px] font-bold uppercase tracking-wider text-[var(--muted)]">Current balance</div>
+          <div className={`text-2xl font-black tabular-nums ${balance > 0 ? "text-[var(--danger)]" : "text-[var(--success)]"}`}>
             Rs {fmtPaisa(balance)}
           </div>
-          <div className="text-[11px] text-[#8a857d]">{balance > 0 ? "payable by client" : balance < 0 ? "advance held" : "settled"}</div>
+          <div className="text-[11px] text-[var(--muted)]">{balance > 0 ? "payable by client" : balance < 0 ? "advance held" : "settled"}</div>
         </div>
 
-        <div className="border-t border-[#e5e2db] pt-2">
-          <div className="text-[10px] font-bold uppercase tracking-wider text-[#8a857d]">Recent activity</div>
+        <div className="border-t border-[var(--line)] pt-2">
+          <div className="text-[10px] font-bold uppercase tracking-wider text-[var(--muted)]">Recent activity</div>
           <table className="mt-1 w-full text-[12px]">
             <tbody>
               {sales.slice(-8).reverse().map((s) => (
-                <tr key={`s${s.id}`} className="border-b border-[#f0eee9]">
-                  <td className="py-1.5 text-[#6f6a62]">{dateLabel(s.date)}</td>
+                <tr key={`s${s.id}`} className="border-b border-[var(--surface-sunken)]">
+                  <td className="py-1.5 text-[var(--muted)]">{dateLabel(s.date)}</td>
                   <td className="py-1.5 font-mono text-[11px]">{s.billNo}</td>
                   <td className="py-1.5 text-right tabular-nums">{fmtPaisa(s.totalPaisa)}</td>
                 </tr>
               ))}
               {txs.slice(-5).reverse().map((t) => (
-                <tr key={`t${t.id}`} className="border-b border-[#f0eee9]">
-                  <td className="py-1.5 text-[#6f6a62]">{dateLabel(t.date)}</td>
+                <tr key={`t${t.id}`} className="border-b border-[var(--surface-sunken)]">
+                  <td className="py-1.5 text-[var(--muted)]">{dateLabel(t.date)}</td>
                   <td className="py-1.5">{t.direction === "IN" ? "Payment received" : "Refund"}</td>
-                  <td className="py-1.5 text-right tabular-nums text-[#1f6b33]">{fmtPaisa(t.amountPaisa)}</td>
+                  <td className="py-1.5 text-right tabular-nums text-[var(--success)]">{fmtPaisa(t.amountPaisa)}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
 
-        <p className="mt-4 text-center text-[10px] text-[#a8a29a]">
+        <p className="mt-4 text-center text-[10px] text-[var(--faint)]">
           Shared live ledger link — whoever holds the link can see this
         </p>
       </div>

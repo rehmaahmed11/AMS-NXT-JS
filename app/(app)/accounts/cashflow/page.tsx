@@ -40,8 +40,8 @@ export default async function CashFlowPage({
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-lg font-bold tracking-tight">Cash flow</h1>
-          <p className="text-[13px] text-[#6f6a62]">Operating expenses and other income, posted once</p>
+          <h1 className="page-title">Cash flow</h1>
+          <p className="text-[13px] text-[var(--muted)]">Operating expenses and other income, posted once</p>
         </div>
         <div className="flex gap-2">
           <Link href="/accounts" className="btn-ghost">← Accounts</Link>
@@ -53,8 +53,8 @@ export default async function CashFlowPage({
       <Banner kind="error">{searchParams.error}</Banner>
 
       <div className="grid gap-3 sm:grid-cols-3">
-        <div className="kpi"><div className="kpi-label">Expenses in view</div><div className="kpi-value text-[#a3231a]">{money(totalOut)}</div></div>
-        <div className="kpi"><div className="kpi-label">Other income in view</div><div className="kpi-value text-[#1f6b33]">{money(totalIn)}</div></div>
+        <div className="kpi"><div className="kpi-label">Expenses in view</div><div className="kpi-value text-[var(--danger)]">{money(totalOut)}</div></div>
+        <div className="kpi"><div className="kpi-label">Other income in view</div><div className="kpi-value text-[var(--success)]">{money(totalIn)}</div></div>
         <div className="kpi"><div className="kpi-label">Net operating</div><div className="kpi-value">{money(totalIn - totalOut)}</div></div>
       </div>
 
@@ -112,8 +112,8 @@ export default async function CashFlowPage({
 
         <div className="space-y-4">
           <div className="card">
-            <div className="border-b border-[#e5e2db] px-4 py-3"><h2 className="section-title">By category</h2></div>
-            <div className="divide-y divide-[#f0eee9]">
+            <div className="border-b border-[var(--line)] px-4 py-3"><h2 className="section-title">By category</h2></div>
+            <div className="divide-y divide-[var(--surface-sunken)]">
               {[...byCat.entries()].sort((a, b) => b[1] - a[1]).map(([cid, amt]) => (
                 <div key={cid} className="flex items-center justify-between px-4 py-2">
                   <span className="text-[13px]">{catName.get(cid) ?? "Uncategorised"}</span>
@@ -125,7 +125,7 @@ export default async function CashFlowPage({
           </div>
 
           <div className="card">
-            <div className="border-b border-[#e5e2db] px-4 py-3"><h2 className="section-title">Entries</h2></div>
+            <div className="border-b border-[var(--line)] px-4 py-3"><h2 className="section-title">Entries</h2></div>
             <div className="scroll-x">
               <table className="table">
                 <thead><tr><th>Date</th><th>Category</th><th className="hidden sm:table-cell">Description</th><th>Account</th><th className="num">Amount</th><th /></tr></thead>

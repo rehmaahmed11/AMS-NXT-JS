@@ -26,8 +26,8 @@ export default async function SuppliersPage({
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-lg font-bold tracking-tight">Suppliers</h1>
-          <p className="text-[13px] text-[#6f6a62]">
+          <h1 className="page-title">Suppliers</h1>
+          <p className="text-[13px] text-[var(--muted)]">
             {withBal.length} suppliers · {money(totalPayable)} payable
           </p>
         </div>
@@ -38,7 +38,7 @@ export default async function SuppliersPage({
       <Banner kind="error">{searchParams.error}</Banner>
 
       <div className="card">
-        <div className="border-b border-[#e5e2db] p-3">
+        <div className="border-b border-[var(--line)] p-3">
           <form action="/suppliers" className="flex gap-2">
             <input name="q" defaultValue={q} className="input max-w-xs" placeholder="Search suppliers…" />
             <button className="btn-ghost">Search</button>
@@ -60,13 +60,13 @@ export default async function SuppliersPage({
               {withBal.map((s) => (
                 <tr key={s.id}>
                   <td>
-                    <Link href={`/suppliers/${s.id}`} className="font-medium hover:text-[#bf4726]">{s.name}</Link>
+                    <Link href={`/suppliers/${s.id}`} className="font-medium hover:text-[var(--brand)]">{s.name}</Link>
                   </td>
-                  <td className="hidden sm:table-cell text-[#4a453f]">{s.phone || "—"}</td>
+                  <td className="hidden sm:table-cell text-[#35443e]">{s.phone || "—"}</td>
                   <td className="num font-semibold">
-                    {s.balance > 0 ? <span className="text-[#a3231a]">{fmtPaisa(s.balance)}</span>
-                      : s.balance < 0 ? <span className="text-[#1f6b33]">{fmtPaisa(s.balance)}</span>
-                      : <span className="text-[#8a857d]">0.00</span>}
+                    {s.balance > 0 ? <span className="text-[var(--danger)]">{fmtPaisa(s.balance)}</span>
+                      : s.balance < 0 ? <span className="text-[var(--success)]">{fmtPaisa(s.balance)}</span>
+                      : <span className="text-[var(--muted)]">0.00</span>}
                   </td>
                   <td className="hidden sm:table-cell">
                     {s.isActive ? <span className="badge-green">Active</span> : <span className="badge-gray">Suspended</span>}

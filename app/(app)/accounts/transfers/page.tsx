@@ -24,8 +24,8 @@ export default async function TransfersPage({ searchParams }: { searchParams: { 
     <div className="mx-auto max-w-4xl space-y-4">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-lg font-bold tracking-tight">Account transfers</h1>
-          <p className="text-[13px] text-[#6f6a62]">Moving money between accounts creates and destroys nothing.</p>
+          <h1 className="page-title">Account transfers</h1>
+          <p className="text-[13px] text-[var(--muted)]">Moving money between accounts creates and destroys nothing.</p>
         </div>
         <Link href="/accounts" className="btn-ghost btn-sm">← Accounts</Link>
       </div>
@@ -58,15 +58,15 @@ export default async function TransfersPage({ searchParams }: { searchParams: { 
         </form>
 
         <div className="card">
-          <div className="border-b border-[#e5e2db] px-4 py-3"><h2 className="section-title">Recent transfers</h2></div>
-          <div className="divide-y divide-[#f0eee9]">
+          <div className="border-b border-[var(--line)] px-4 py-3"><h2 className="section-title">Recent transfers</h2></div>
+          <div className="divide-y divide-[var(--surface-sunken)]">
             {transfers.map((t) => {
               const inLeg = t.sourceId ? null : null;
               return (
                 <div key={t.id} className="flex items-center justify-between px-4 py-2">
                   <div>
                     <div className="text-[13px]">Out of {nameOf.get(t.accountId) ?? "—"}</div>
-                    <div className="text-[11px] text-[#8a857d]">{dateLabel(t.date)}{t.reference ? ` · ${t.reference}` : ""}</div>
+                    <div className="text-[11px] text-[var(--muted)]">{dateLabel(t.date)}{t.reference ? ` · ${t.reference}` : ""}</div>
                   </div>
                   <span className="text-[13px] font-semibold tabular-nums">{fmtPaisa(t.amountPaisa)}</span>
                 </div>

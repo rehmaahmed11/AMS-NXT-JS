@@ -31,7 +31,7 @@ export default function SupplierForm({
           <input type="checkbox" name="isActive" defaultChecked={i.isActive !== false} className="h-4 w-4" /> Active
         </label>
       </div>
-      <div className="flex justify-end border-t border-[#f0eee9] pt-3"><SubmitButton>Save supplier</SubmitButton></div>
+      <div className="flex justify-end border-t border-[var(--surface-sunken)] pt-3"><SubmitButton>Save supplier</SubmitButton></div>
     </form>
   );
 }

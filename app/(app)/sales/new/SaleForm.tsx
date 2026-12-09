@@ -82,12 +82,12 @@ export default function SaleForm({
               onClick={() => setCategory(c.key)}
               className={`rounded-lg border p-2.5 text-left transition ${
                 category === c.key
-                  ? "border-[#bf4726] bg-[#fdf3ef] ring-2 ring-[#bf4726]/15"
-                  : "border-[#e5e2db] bg-white hover:bg-[#faf9f7]"
+                  ? "border-[var(--brand)] bg-[#fdf3ef] ring-2 ring-[var(--brand)]/15"
+                  : "border-[var(--line)] bg-white hover:bg-[var(--surface-subtle)]"
               }`}
             >
               <div className="text-[12px] font-bold">{c.label}</div>
-              <div className="text-[10px] leading-tight text-[#8a857d]">{c.hint}</div>
+              <div className="text-[10px] leading-tight text-[var(--muted)]">{c.hint}</div>
             </button>
           ))}
         </div>
@@ -144,7 +144,7 @@ export default function SaleForm({
             </Field>
             <div className="sm:col-span-3 flex items-end">
               {booking ? (
-                <div className="rounded-lg bg-[#faf9f7] px-3 py-2 text-[12px] text-[#6f6a62]">
+                <div className="rounded-lg bg-[var(--surface-subtle)] px-3 py-2 text-[12px] text-[var(--muted)]">
                   Advance held <b>{fmtPaisa(booking.advancePaisa)}</b> · already delivered{" "}
                   <b>{fmtPaisa(booking.deliveredPaisa)}</b> · still to deliver{" "}
                   <b>{fmtPaisa(bookingRemaining)}</b>
@@ -202,11 +202,11 @@ export default function SaleForm({
         <div className="card card-pad space-y-3">
           <h2 className="section-title">Payment</h2>
           {category === "CASH" ? (
-            <p className="rounded-lg bg-[#eef7f0] px-3 py-2 text-[12px] text-[#1f6b33]">
+            <p className="rounded-lg bg-[var(--success-soft)] px-3 py-2 text-[12px] text-[var(--success)]">
               Cash sale — the full total is received now.
             </p>
           ) : category === "CREDIT" ? (
-            <p className="rounded-lg bg-[#fdf2df] px-3 py-2 text-[12px] text-[#8a5a10]">
+            <p className="rounded-lg bg-[var(--warning-soft)] px-3 py-2 text-[12px] text-[var(--warning)]">
               Credit sale — the whole bill goes on the client&apos;s account.
             </p>
           ) : (
@@ -228,8 +228,8 @@ export default function SaleForm({
         <div className="flex flex-wrap gap-6">
           <div><div className="kpi-label">Subtotal</div><div className="text-lg font-bold tabular-nums">{fmtPaisa(subtotal)}</div></div>
           <div><div className="kpi-label">Bill total</div><div className="text-lg font-bold tabular-nums">{fmtPaisa(total)}</div></div>
-          <div><div className="kpi-label">Received now</div><div className="text-lg font-bold tabular-nums text-[#1f6b33]">{fmtPaisa(effectivePaid)}</div></div>
-          <div><div className="kpi-label">On account</div><div className="text-lg font-bold tabular-nums text-[#a3231a]">{fmtPaisa(due)}</div></div>
+          <div><div className="kpi-label">Received now</div><div className="text-lg font-bold tabular-nums text-[var(--success)]">{fmtPaisa(effectivePaid)}</div></div>
+          <div><div className="kpi-label">On account</div><div className="text-lg font-bold tabular-nums text-[var(--danger)]">{fmtPaisa(due)}</div></div>
         </div>
         <div className="flex gap-2">
           <a href="/sales" className="btn-ghost">Cancel</a>

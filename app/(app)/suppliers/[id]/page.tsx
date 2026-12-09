@@ -50,11 +50,11 @@ export default async function SupplierDetail({
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <div className="flex items-center gap-2">
-            <Link href="/suppliers" className="text-[12px] text-[#8a857d] hover:text-[#bf4726]">Suppliers</Link>
+            <Link href="/suppliers" className="text-[12px] text-[var(--muted)] hover:text-[var(--brand)]">Suppliers</Link>
             <span className="text-[#c9c5bc]">/</span>
-            <h1 className="text-lg font-bold tracking-tight">{s.name}</h1>
+            <h1 className="page-title">{s.name}</h1>
           </div>
-          <p className="mt-0.5 text-[13px] text-[#6f6a62]">{[s.phone, s.address].filter(Boolean).join(" · ") || "No contact details"}</p>
+          <p className="mt-0.5 text-[13px] text-[var(--muted)]">{[s.phone, s.address].filter(Boolean).join(" · ") || "No contact details"}</p>
         </div>
         <div className="flex gap-2">
           <Link href={`/grn/new?supplierId=${id}`} className="btn-primary btn-sm">Receive GRN</Link>
@@ -70,11 +70,11 @@ export default async function SupplierDetail({
       <div className="grid gap-3 sm:grid-cols-3">
         <div className="kpi">
           <div className="kpi-label">Payable</div>
-          <div className={`kpi-value ${balance > 0 ? "text-[#a3231a]" : ""}`}>{money(balance)}</div>
+          <div className={`kpi-value ${balance > 0 ? "text-[var(--danger)]" : ""}`}>{money(balance)}</div>
           <div className="kpi-sub">{balance > 0 ? "We owe supplier" : "Settled"}</div>
         </div>
         <div className="kpi"><div className="kpi-label">Total purchased</div><div className="kpi-value">{money(bought)}</div><div className="kpi-sub">{grns.filter(g=>!g.isVoid).length} GRNs</div></div>
-        <div className="kpi"><div className="kpi-label">Total paid</div><div className="kpi-value text-[#1f6b33]">{money(paid)}</div><div className="kpi-sub">{payments.filter(p=>!p.isVoid).length} payments</div></div>
+        <div className="kpi"><div className="kpi-label">Total paid</div><div className="kpi-value text-[var(--success)]">{money(paid)}</div><div className="kpi-sub">{payments.filter(p=>!p.isVoid).length} payments</div></div>
       </div>
 
       {searchParams.edit === "1" ? (
@@ -92,16 +92,16 @@ export default async function SupplierDetail({
       ) : null}
 
       <div className="card">
-        <div className="border-b border-[#e5e2db] px-4 py-3"><h2 className="section-title">Account ledger</h2></div>
+        <div className="border-b border-[var(--line)] px-4 py-3"><h2 className="section-title">Account ledger</h2></div>
         <div className="scroll-x">
           <table className="table">
             <thead><tr><th>Date</th><th>Particulars</th><th>Reference</th><th className="num">Billed</th><th className="num">Paid</th><th className="num">Balance</th></tr></thead>
             <tbody>
               {withRun.map((r, i) => (
                 <tr key={i}>
-                  <td className="whitespace-nowrap text-[12px] text-[#6f6a62]">{dateLabel(r.date)}</td>
-                  <td>{r.href ? <Link href={r.href} className="hover:text-[#bf4726]">{r.kind}</Link> : r.kind}</td>
-                  <td className="font-mono text-[11px] text-[#6f6a62]">{r.ref}</td>
+                  <td className="whitespace-nowrap text-[12px] text-[var(--muted)]">{dateLabel(r.date)}</td>
+                  <td>{r.href ? <Link href={r.href} className="hover:text-[var(--brand)]">{r.kind}</Link> : r.kind}</td>
+                  <td className="font-mono text-[11px] text-[var(--muted)]">{r.ref}</td>
                   <td className="num">{r.debit ? fmtPaisa(r.debit) : ""}</td>
                   <td className="num">{r.credit ? fmtPaisa(r.credit) : ""}</td>
                   <td className="num font-semibold">{fmtPaisa(r.run)}</td>
@@ -109,8 +109,8 @@ export default async function SupplierDetail({
               ))}
               {withRun.length === 0 ? <tr><td colSpan={6}><div className="empty">No activity yet</div></td></tr> : null}
             </tbody>
-            <tfoot><tr className="bg-[#faf9f7] font-bold">
-              <td colSpan={5} className="px-3 py-2 text-right text-[12px] uppercase tracking-wider text-[#6f6a62]">Closing payable</td>
+            <tfoot><tr className="bg-[var(--surface-subtle)] font-bold">
+              <td colSpan={5} className="px-3 py-2 text-right text-[12px] uppercase tracking-wider text-[var(--muted)]">Closing payable</td>
               <td className="num px-3 py-2">{fmtPaisa(balance)}</td>
             </tr></tfoot>
           </table>

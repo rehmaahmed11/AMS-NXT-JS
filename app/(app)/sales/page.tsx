@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Plus, ShoppingCart } from "lucide-react";
 import { prisma } from "@/lib/db";
 import { pageUser } from "@/lib/guard";
 import { fmtPaisa, money } from "@/lib/money";
@@ -39,12 +40,13 @@ export default async function SalesPage({
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-lg font-bold tracking-tight">Sales register</h1>
-          <p className="text-[13px] text-[#6f6a62]">{live.length} bills · {money(totalSales)} billed</p>
+          <div className="mb-1.5 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[.14em] text-[var(--brand)]"><ShoppingCart size={12} /> Revenue workspace</div>
+          <h1 className="page-title">Sales register</h1>
+          <p className="page-subtitle">{live.length} bills · {money(totalSales)} billed across the current view</p>
         </div>
-        <Link href="/sales/new" className="btn-primary">+ New Sale</Link>
+        <Link href="/sales/new" className="btn-primary"><Plus size={15} /> New Sale</Link>
       </div>
 
       <Banner kind="ok">{searchParams.ok}</Banner>
@@ -52,9 +54,9 @@ export default async function SalesPage({
 
       <div className="grid gap-3 sm:grid-cols-4">
         <div className="kpi"><div className="kpi-label">Billed</div><div className="kpi-value">{money(totalSales)}</div></div>
-        <div className="kpi"><div className="kpi-label">Outstanding</div><div className="kpi-value text-[#a3231a]">{money(totalDue)}</div></div>
+        <div className="kpi"><div className="kpi-label">Outstanding</div><div className="kpi-value text-[var(--danger)]">{money(totalDue)}</div></div>
         <div className="kpi"><div className="kpi-label">Cost of goods (FIFO)</div><div className="kpi-value">{money(totalCost)}</div></div>
-        <div className="kpi"><div className="kpi-label">Gross margin</div><div className="kpi-value text-[#1f6b33]">{money(totalSales - totalCost)}</div></div>
+        <div className="kpi"><div className="kpi-label">Gross margin</div><div className="kpi-value text-[var(--success)]">{money(totalSales - totalCost)}</div></div>
       </div>
 
       {drafts.length ? (
@@ -62,8 +64,8 @@ export default async function SalesPage({
           <h2 className="section-title mb-2">Saved drafts</h2>
           <div className="space-y-1">
             {drafts.map((d) => (
-              <div key={d.id} className="flex items-center justify-between rounded-md bg-[#faf9f7] px-3 py-2">
-                <span className="text-[13px]">{d.key} <span className="text-[11px] text-[#8a857d]">· {d.createdBy} · {dateLabel(d.updatedAt)}</span></span>
+              <div key={d.id} className="flex items-center justify-between rounded-md bg-[var(--surface-subtle)] px-3 py-2">
+                <span className="text-[13px]">{d.key} <span className="text-[11px] text-[var(--muted)]">· {d.createdBy} · {dateLabel(d.updatedAt)}</span></span>
                 <div className="flex items-center gap-1">
                   <Link href={`/sales/new?draft=${d.id}`} className="btn-ghost btn-sm">Resume</Link>
                   <form action={deleteDraft}><input type="hidden" name="id" value={d.id} /><button className="btn-ghost btn-sm">Discard</button></form>
@@ -82,7 +84,7 @@ export default async function SalesPage({
             base="/sales"
           />
         </div>
-        <div className="border-b border-[#e5e2db] p-3">
+        <div className="border-b border-[var(--line)] p-3">
           <form action="/sales" className="flex flex-wrap items-end gap-2">
             <input type="hidden" name="tab" value={tab} />
             <input name="q" defaultValue={q} className="input max-w-xs" placeholder="Bill no. or client…" />
@@ -106,8 +108,8 @@ export default async function SalesPage({
                   <td className="max-w-[160px] truncate">{s.clientName}</td>
                   <td className="hidden sm:table-cell"><span className="badge-gray">{s.category.replace("_", " ")}</span></td>
                   <td className="num font-semibold">{fmtPaisa(s.totalPaisa)}</td>
-                  <td className="num text-[#1f6b33]">{fmtPaisa(s.paidNowPaisa)}</td>
-                  <td className="num">{s.duePaisa > 0 ? <span className="font-semibold text-[#a3231a]">{fmtPaisa(s.duePaisa)}</span> : <span className="text-[#8a857d]">—</span>}</td>
+                  <td className="num text-[var(--success)]">{fmtPaisa(s.paidNowPaisa)}</td>
+                  <td className="num">{s.duePaisa > 0 ? <span className="font-semibold text-[var(--danger)]">{fmtPaisa(s.duePaisa)}</span> : <span className="text-[var(--muted)]">—</span>}</td>
                   <td>{s.isVoid ? <span className="badge-red">Void</span> : s.duePaisa > 0 ? <span className="badge-amber">Unpaid</span> : <span className="badge-green">Paid</span>}</td>
                 </tr>
               ))}

@@ -38,8 +38,8 @@ export default async function FollowupPage({
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-lg font-bold tracking-tight">Client follow up</h1>
-          <p className="text-[13px] text-[#6f6a62]">
+          <h1 className="page-title">Client follow up</h1>
+          <p className="text-[13px] text-[var(--muted)]">
             Private working notes. A completed note posts no sale and no payment.
           </p>
         </div>
@@ -57,7 +57,7 @@ export default async function FollowupPage({
         ))}
         <form action={createFollowupTab} className="ml-auto flex gap-1">
           <input name="name" className="input input-sm h-8 w-40 text-[12px]" placeholder="New tab" />
-          <label className="flex items-center gap-1 text-[11px] text-[#6f6a62]">
+          <label className="flex items-center gap-1 text-[11px] text-[var(--muted)]">
             <input type="checkbox" name="isPrivate" className="h-3.5 w-3.5" defaultChecked /> private
           </label>
           <button className="btn-ghost btn-sm">Add</button>
@@ -89,12 +89,12 @@ export default async function FollowupPage({
                   <div className="min-w-0">
                     <div className="text-[13px] font-semibold">{n.clientName || "General note"}</div>
                     <div className="mt-1 whitespace-pre-wrap text-[13px] text-[#3a3631]">{n.body}</div>
-                    {n.outcome ? <div className="mt-1 text-[12px] font-medium text-[#8f3620]">→ {n.outcome}</div> : null}
-                    <div className="mt-1 text-[11px] text-[#8a857d]">{n.addedBy} · {dateLabel(n.createdAt)}</div>
+                    {n.outcome ? <div className="mt-1 text-[12px] font-medium text-[var(--brand)]">→ {n.outcome}</div> : null}
+                    <div className="mt-1 text-[11px] text-[var(--muted)]">{n.addedBy} · {dateLabel(n.createdAt)}</div>
                   </div>
                   <form action={deleteFollowupNote}>
                     <input type="hidden" name="id" value={n.id} />
-                    <button className="text-[11px] text-[#a8a29a] hover:text-[#a3231a]">delete</button>
+                    <button className="text-[11px] text-[var(--faint)] hover:text-[var(--danger)]">delete</button>
                   </form>
                 </div>
               </div>
@@ -105,15 +105,15 @@ export default async function FollowupPage({
 
         <div className="space-y-4">
           <div className="card">
-            <div className="border-b border-[#e5e2db] px-4 py-3"><h2 className="section-title">Reminders due</h2></div>
-            <div className="divide-y divide-[#f0eee9]">
+            <div className="border-b border-[var(--line)] px-4 py-3"><h2 className="section-title">Reminders due</h2></div>
+            <div className="divide-y divide-[var(--surface-sunken)]">
               {reminders.map((r) => (
                 <div key={r.id} className="px-4 py-2">
                   <div className="flex items-center justify-between">
                     <span className="text-[13px] font-medium">{r.clientName || "General"}</span>
-                    <span className={`text-[11px] ${r.dueAt < new Date() ? "font-semibold text-[#a3231a]" : "text-[#8a857d]"}`}>{dateLabel(r.dueAt)}</span>
+                    <span className={`text-[11px] ${r.dueAt < new Date() ? "font-semibold text-[var(--danger)]" : "text-[var(--muted)]"}`}>{dateLabel(r.dueAt)}</span>
                   </div>
-                  <div className="text-[11px] text-[#6f6a62]">{r.note}</div>
+                  <div className="text-[11px] text-[var(--muted)]">{r.note}</div>
                 </div>
               ))}
               {reminders.length === 0 ? <div className="empty">No reminders</div> : null}
@@ -122,7 +122,7 @@ export default async function FollowupPage({
 
           <div className="card card-pad">
             <h2 className="section-title mb-2">Privacy reminder</h2>
-            <p className="text-[12px] text-[#6f6a62]">
+            <p className="text-[12px] text-[var(--muted)]">
               A private tab is visible only to the usernames on its allowlist. Root can always
               see it. Sharing a tab is an operational decision, not a technical one.
             </p>

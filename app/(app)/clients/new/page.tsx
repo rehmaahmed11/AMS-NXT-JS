@@ -14,7 +14,7 @@ export default async function NewClientPage() {
   return (
     <div className="mx-auto max-w-3xl space-y-4">
       <div className="flex items-center justify-between">
-        <h1 className="text-lg font-bold tracking-tight">New client</h1>
+        <h1 className="page-title">New client</h1>
         <Link href="/clients" className="btn-ghost">
           ← Back
         </Link>

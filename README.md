@@ -99,7 +99,7 @@ discloses any line that was issued without a recorded cost.
 
 ### Ledgers
 
-- **Client balance** = opening + billed dues − receipts + refunds − return credits − waive-offs
+- **Client balance** = opening + billed sales − receipts + refunds − return credits − waive-offs
 - **Supplier balance** = opening + GRN totals − payments
 - **Driver balance** = opening + rent owed − payments
 - **Account balance** = opening + money in − money out (voided postings excluded)
@@ -117,17 +117,32 @@ the sales must be reversed first.
 
 ## Verification
 
-Three test harnesses are included and all pass on a fresh seed:
+Use a disposable SQLite file for QA. Never point these commands at a live database or remote D1.
 
 ```bash
-npx tsx scripts/verify.mjs      # 14 checks: arithmetic, ledgers, stock, bookings, audit
+# 1. Create a fresh test database and demo seed
+export DATABASE_URL="file:$PWD/prisma/ams-test.db"
+npx prisma db push --force-reset
+npx tsx prisma/seed.ts
+
+# 2. Domain and cost-engine checks
+npx tsx scripts/verify.mjs      # 18 checks: arithmetic, ledgers, stock, bookings, audit
 npx tsx scripts/fifo-test.mjs   # 12 checks: FIFO ordering, shortfalls, conversion, guards
-npx tsx scripts/full-chain.mjs  # 28 checks: real server actions end to end (needs the dev server)
+
+# 3. Start the app against the same test database
+npm run dev
+
+# 4. In another terminal
 npx tsx scripts/ui-flow.mjs     #  9 checks: auth gates and all 48 screens render
+npx tsx scripts/perms-test.mjs  # 11 checks: restricted-user enforcement
+npx tsx scripts/full-chain.mjs  # 28 checks: real server actions end to end
 ```
 
 `full-chain.mjs` and `ui-flow.mjs` drive the running app the way a browser does — they post real
-server actions, then read the database to confirm the books agree.
+server actions, then read the database to confirm the books agree. Run `full-chain.mjs` last
+because it creates and voids real test documents.
+
+See [TESTING.md](./TESTING.md) for the full automated and manual test procedure.
 
 ---
 
@@ -181,13 +196,14 @@ All suites pass on a freshly seeded database:
 
 | Suite | Result |
 |---|---|
-| `verify.mjs` — domain invariants | 14 / 14 |
+| `verify.mjs` — domain invariants | 18 / 18 |
 | `fifo-test.mjs` — cost engine | 12 / 12 |
 | `full-chain.mjs` — real UI actions, end to end | 28 / 28 |
 | `ui-flow.mjs` — auth gates + all 48 screens | 9 / 9 |
 | `perms-test.mjs` — restricted-user enforcement | 11 / 11 |
+| first-run `/setup` flow | 5 / 5 |
 | `npx tsc --noEmit` | clean |
-| `npx next build` | succeeds |
+| `npm run build:next` | succeeds |
 
-`scripts/reset-demo.mjs` clears operational tables (keeps users, masters, settings) when you want a
-repeatable run.
+`scripts/reset-demo.mjs` clears operational tables but keeps users and masters. It does **not**
+reseed demo data; use the fresh-database commands above when you need a repeatable test run.

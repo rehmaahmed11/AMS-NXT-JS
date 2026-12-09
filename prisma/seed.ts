@@ -373,8 +373,8 @@ async function main() {
 
   // ── Sale #2: credit sale with partial payment ──
   const s2Qty = M(1500);
-  const s2Amt = P(285) * 1500 + P(17000) * 1;
-  const s2Cost = P(270) * 1500 + P(15500) * 1;
+  const s2Amt = P(285) * 1500;
+  const s2Cost = P(270) * 1500;
   const sale2 = await prisma.directSale.create({
     data: {
       billNo: "SALE-2026-000002",
@@ -396,14 +396,16 @@ async function main() {
   await prisma.directSaleItem.createMany({
     data: [
       { saleId: sale2.id, materialId: steel.id, qtyMicro: s2Qty, unit: "KG", ratePaisa: P(285), amountPaisa: P(285) * 1500, costPaisa: P(270) * 1500 },
-      { saleId: sale2.id, materialId: crush.id, qtyMicro: M(1), unit: "TONS", ratePaisa: P(17000), amountPaisa: P(17000), costPaisa: P(15500) },
     ],
   });
   await prisma.stockMovement.createMany({
     data: [
       { date: day("2026-11-22"), materialId: steel.id, qtyMicro: -s2Qty, unit: "KG", kind: "SALE", sourceType: "SALE", sourceId: sale2.id, ratePaisa: P(270), costPaisa: P(270) * 1500 },
-      { date: day("2026-11-22"), materialId: crush.id, qtyMicro: -M(1), unit: "TONS", kind: "SALE", sourceType: "SALE", sourceId: sale2.id, ratePaisa: P(15500), costPaisa: P(15500) },
     ],
+  });
+  await prisma.grnAllocation.updateMany({
+    where: { grnItemId: g2i2.id },
+    data: { qtyRemainingMicro: { decrement: s2Qty } },
   });
   await prisma.accountTransaction.create({
     data: { accountId: cash.id, date: day("2026-11-22"), amountPaisa: P(200000), direction: "IN", method: "CASH", partyType: "CLIENT", partyId: clients[1].id, sourceType: "SALE", sourceId: sale2.id, reference: "SALE-2026-000002", createdBy: "admin" },

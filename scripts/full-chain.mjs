@@ -48,6 +48,10 @@ async function main() {
 
   // ---------- 1. receive stock ----------
   console.log("\n== 1. receive a GRN with a capitalised freight charge ==");
+  const steelBefore = await prisma.grnAllocation.aggregate({
+    where: { materialId: 4 },
+    _sum: { qtyRemainingMicro: true },
+  });
   const beforeLayers = await prisma.grnAllocation.count();
   const gId = (await ids("/grn/new"))[0];
   const g = await act("/grn/new", gId, {
@@ -93,7 +97,11 @@ async function main() {
   const newLayer = await prisma.grnAllocation.findFirst({ where: { materialId: 4, grnId: Number(grnNo) } });
   check("new layer carries the landed cost", newLayer.unitCostPaisa === P(274), `${newLayer.unitCostPaisa / 100}`);
   const totalLeft = await prisma.grnAllocation.aggregate({ where: { materialId: 4 }, _sum: { qtyRemainingMicro: true } });
-  check("total stock reduced by the 200kg sold", totalLeft._sum.qtyRemainingMicro === 1800 * 1e6, String(totalLeft._sum.qtyRemainingMicro / 1e6));
+  check(
+    "total stock reduced by the 200kg sold",
+    totalLeft._sum.qtyRemainingMicro === (steelBefore._sum.qtyRemainingMicro ?? 0) + 300 * 1e6,
+    `${(totalLeft._sum.qtyRemainingMicro ?? 0) / 1e6}kg`,
+  );
   const cashAfter = await prisma.account.findUnique({ where: { id: 1 } });
   check("a credit sale moved no cash", cashBefore.openingBalancePaisa === cashAfter.openingBalancePaisa);
 

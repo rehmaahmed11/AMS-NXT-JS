@@ -40,3 +40,4 @@ backups/
 # cloudflare workers / opennext
 .open-next/
 .wrangler/
+.cache/

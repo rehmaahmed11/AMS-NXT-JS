@@ -1,4 +1,4 @@
-name = "ams-v6-next"
+name = "ams-nxt-js"
 main = ".open-next/worker.js"
 compatibility_date = "2024-12-30"
 compatibility_flags = ["nodejs_compat"]
@@ -7,9 +7,8 @@ compatibility_flags = ["nodejs_compat"]
 directory = ".open-next/assets"
 binding = "ASSETS"
 
-# Uncomment and configure after creating your Cloudflare D1 database:
-# npx wrangler d1 create ams-v6-db
-# [[d1_databases]]
-# binding = "DB"
-# database_name = "ams-v6-db"
-# database_id = "<YOUR_D1_DATABASE_ID>"
+[[d1_databases]]
+binding = "DB"
+database_name = "ams-nxt-js"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+migrations_dir = "prisma/d1"

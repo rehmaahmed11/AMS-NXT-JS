@@ -35,6 +35,19 @@ npm run db:d1:migrate:local
 npm run preview:cf
 ```
 
+## Cloudflare Workers Builds
+
+`npm run build` runs `scripts/prepare-d1.mjs` before OpenNext. When `wrangler.toml` contains the placeholder database ID, the script:
+
+1. Lists the account's D1 databases and reuses `ams-nxt-js` if it exists.
+2. Creates `ams-nxt-js` when it does not exist.
+3. Writes the resolved UUID into the build copy of `wrangler.toml`.
+4. Applies pending migrations before Wrangler deploys the Worker.
+
+The Workers Builds API token must include **D1 edit** permission in addition to **Workers Scripts edit**. The automatically generated token may not include D1 access; update the token used by the build in Cloudflare's API Tokens dashboard.
+
+Alternatively, create the database once and add its UUID as the `D1_DATABASE_ID` build variable. The build will inject that value into `wrangler.toml` and apply pending migrations. If migrations are managed separately, set `D1_SKIP_MIGRATIONS=1` for the build. Build-time changes to `wrangler.toml` are intentionally not committed; later builds resolve the same database by name.
+
 ## Transaction limitation
 
 Cloudflare D1 does not support interactive transactions. The application uses interactive Prisma transactions for accounting writes, so `lib/db.ts` blocks `prisma.$transaction()` in the Workers runtime rather than silently executing non-atomic statements.

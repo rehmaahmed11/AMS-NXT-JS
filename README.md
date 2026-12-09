@@ -5,6 +5,16 @@ A single-store building-materials trading ERP, rebuilt from the AMS v6 documenta
 
 Everything runs on one machine. No cloud service, no external API, no background worker.
 
+## Source-derived PRD and parity status
+
+The recursive Python AMS v6 specification and the current Next.js gap assessment are:
+
+- [`prd2.md`](./prd2.md) — complete merged PRD and Next.js parity report.
+- [`docs/AMS_V6_RECURSIVE_PRD.md`](./docs/AMS_V6_RECURSIVE_PRD.md) — source-derived requirements at Python commit `1a988fc`.
+- [`docs/AMS_V6_NEXTJS_PARITY.md`](./docs/AMS_V6_NEXTJS_PARITY.md) — requirement, route, action and schema comparison against this application.
+
+These documents supersede older high-level claims about Python parity. The rules below are intended invariants; the parity assessment records where the current implementation is partial, missing, broken or deployment-blocked.
+
 ---
 
 ## Run it

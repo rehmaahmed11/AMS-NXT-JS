@@ -12,6 +12,10 @@ and this project adheres to Agile SDLC governance defined in `docs/RULES_AND_GOV
 ### Fixed
 - Regenerated `package-lock.json` so Cloudflare's clean install matches `package.json`.
 - Overrode OpenNext's unavailable `pkg.pr.new` AWS preview with the stable registry release `@opennextjs/aws@3.4.0`.
+- Replaced the unsupported `defineCloudflareConfig` import with the explicit OpenNext Cloudflare configuration.
+- Made `npm run build` produce the OpenNext Worker bundle expected by Cloudflare, with `build:next` retaining the plain Next.js build.
+- Kept first-run setup dynamic so production builds do not query a local SQLite database during prerendering.
+- Pinned esbuild to the OpenNext-compatible release so Worker bundling does not receive an incompatible hoisted version.
 
 ## [6.0.2] - 2026-12-08
 

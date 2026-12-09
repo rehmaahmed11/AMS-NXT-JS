@@ -157,16 +157,17 @@ Sign in as `admin` and exercise these flows in order.
 
 ## 5. Premium UI regression
 
-At 1440px, 768px, and 390px viewport widths, verify:
+At 1440px, 768px, and 390px viewport widths—and once at an ultra-wide/zoomed-out size—verify:
 
 1. The dashboard, sales register, clients list, login, setup, and access-restricted page have no horizontal page overflow.
-2. The desktop sidebar collapses to an icon rail and remembers the choice after reload.
-3. `Ctrl/Cmd + K` opens navigation search and Enter opens the selected page.
-4. The mobile drawer and bottom navigation open the correct routes.
-5. Password visibility controls work without changing the submitted value.
-6. Loading skeletons, empty states, badges, and the access-restricted screen remain legible.
-7. English and Urdu bills still print without navigation or action controls.
-8. Fonts and icons load from the application origin; no external asset request is required.
+2. At an ultra-wide/zoomed-out viewport (for example 6400 × 3600 CSS pixels), the sidebar and main content share the same top edge; the dashboard must not begin below a full-height sidebar.
+3. The desktop sidebar collapses to an icon rail and remembers the choice after reload.
+4. `Ctrl/Cmd + K` opens navigation search and Enter opens the selected page.
+5. The mobile drawer and bottom navigation open the correct routes.
+6. Password visibility controls work without changing the submitted value.
+7. Loading skeletons, empty states, badges, and the access-restricted screen remain legible.
+8. English and Urdu bills still print without navigation or action controls.
+9. Fonts and icons load from the application origin; no external asset request is required.
 
 The permissions harness accepts either an HTTP redirect or a streamed `no-access` page because the
 loading boundary can send the shell before the server guard redirects.

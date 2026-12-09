@@ -7,6 +7,12 @@ and this project adheres to Agile SDLC governance defined in `docs/RULES_AND_GOV
 
 ---
 
+## [Unreleased]
+
+### Fixed
+- Regenerated `package-lock.json` so Cloudflare's clean install matches `package.json`.
+- Overrode OpenNext's unavailable `pkg.pr.new` AWS preview with the stable registry release `@opennextjs/aws@3.4.0`.
+
 ## [6.0.2] - 2026-12-08
 
 ### Added

@@ -32,8 +32,8 @@ export default async function ConversionPage({
     <div className="mx-auto max-w-4xl space-y-4">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-lg font-bold tracking-tight">Cement conversion</h1>
-          <p className="text-[13px] text-[#6f6a62]">
+          <h1 className="page-title">Cement conversion</h1>
+          <p className="text-[13px] text-[var(--muted)]">
             Open a bag into loose cement. The value of the bags becomes the value of the KG — nothing is created.
           </p>
         </div>
@@ -48,7 +48,7 @@ export default async function ConversionPage({
         <div className="kpi"><div className="kpi-label">Cost moved in</div><div className="kpi-value">{money(costIn)}</div></div>
         <div className="kpi">
           <div className="kpi-label">Cost conserved</div>
-          <div className={`kpi-value ${costIn === costOut ? "text-[#1f6b33]" : "text-[#a3231a]"}`}>
+          <div className={`kpi-value ${costIn === costOut ? "text-[var(--success)]" : "text-[var(--danger)]"}`}>
             {costIn === costOut ? "Exact" : "Mismatch"}
           </div>
           <div className="kpi-sub">{fmtPaisa(costIn)} → {fmtPaisa(costOut)}</div>
@@ -73,7 +73,7 @@ export default async function ConversionPage({
       </form>
 
       <div className="card">
-        <div className="border-b border-[#e5e2db] px-4 py-3"><h2 className="section-title">Conversion history</h2></div>
+        <div className="border-b border-[var(--line)] px-4 py-3"><h2 className="section-title">Conversion history</h2></div>
         <div className="scroll-x">
           <table className="table">
             <thead><tr><th>Date</th><th>Material</th><th className="num">Bags in</th><th className="num">KG out</th><th className="num">Cost in</th><th className="num">Cost out</th><th>By</th></tr></thead>
@@ -86,7 +86,7 @@ export default async function ConversionPage({
                   <td className="num">{fmtMicro(c.kgOutMicro, "KG")}</td>
                   <td className="num">{fmtPaisa(c.costInPaisa)}</td>
                   <td className="num">{fmtPaisa(c.costOutPaisa)}</td>
-                  <td className="text-[12px] text-[#8a857d]">{c.createdBy}</td>
+                  <td className="text-[12px] text-[var(--muted)]">{c.createdBy}</td>
                 </tr>
               ))}
               {conversions.length === 0 ? <tr><td colSpan={7}><div className="empty">No conversions yet</div></td></tr> : null}

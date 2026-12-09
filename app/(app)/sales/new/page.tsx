@@ -56,8 +56,8 @@ export default async function NewSalePage({
     <div className="mx-auto max-w-5xl space-y-4">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-lg font-bold tracking-tight">New sale</h1>
-          <p className="text-[13px] text-[#6f6a62]">
+          <h1 className="page-title">New sale</h1>
+          <p className="text-[13px] text-[var(--muted)]">
             Stock leaves at FIFO landed cost. Cash received is not the same as revenue.
           </p>
         </div>

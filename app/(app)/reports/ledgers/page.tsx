@@ -28,8 +28,8 @@ export default async function LedgersPage({ searchParams }: { searchParams: { ki
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-lg font-bold tracking-tight">Party ledgers</h1>
-          <p className="text-[13px] text-[#6f6a62]">
+          <h1 className="page-title">Party ledgers</h1>
+          <p className="text-[13px] text-[var(--muted)]">
             {kind === "clients" ? `${owing.length} of ${rows.length} clients owe ${money(total)}`
               : kind === "suppliers" ? `${owing.length} of ${rows.length} suppliers payable ${money(total)}`
               : `${rows.length} drivers · ${money(total)} owed by us`}
@@ -58,11 +58,11 @@ export default async function LedgersPage({ searchParams }: { searchParams: { ki
               {rows.sort((a, b) => Math.abs(b.balance) - Math.abs(a.balance)).map((r) => (
                 <tr key={r.id}>
                   <td className="font-medium">{r.name}</td>
-                  <td className="hidden sm:table-cell text-[#4a453f]">{r.meta || "—"}</td>
-                  <td className={`num font-semibold ${r.balance > 0 ? "text-[#a3231a]" : r.balance < 0 ? "text-[#1f6b33]" : ""}`}>
+                  <td className="hidden sm:table-cell text-[#35443e]">{r.meta || "—"}</td>
+                  <td className={`num font-semibold ${r.balance > 0 ? "text-[var(--danger)]" : r.balance < 0 ? "text-[var(--success)]" : ""}`}>
                     {fmtPaisa(r.balance)}
                   </td>
-                  <td className="hidden sm:table-cell text-[12px] text-[#6f6a62]">
+                  <td className="hidden sm:table-cell text-[12px] text-[var(--muted)]">
                     {r.balance > 0 ? (kind === "clients" ? "Owes us" : "We owe") : r.balance < 0 ? (kind === "clients" ? "Advance held" : "Overpaid") : "Settled"}
                   </td>
                   <td className="text-right"><Link href={r.href} className="btn-ghost btn-sm">Open</Link></td>
@@ -71,8 +71,8 @@ export default async function LedgersPage({ searchParams }: { searchParams: { ki
               {rows.length === 0 ? <tr><td colSpan={5}><div className="empty">Nothing to show</div></td></tr> : null}
             </tbody>
             <tfoot>
-              <tr className="bg-[#faf9f7] font-bold">
-                <td colSpan={2} className="px-3 py-2 text-[12px] uppercase tracking-wider text-[#6f6a62]">Net position</td>
+              <tr className="bg-[var(--surface-subtle)] font-bold">
+                <td colSpan={2} className="px-3 py-2 text-[12px] uppercase tracking-wider text-[var(--muted)]">Net position</td>
                 <td className="num px-3 py-2">{fmtPaisa(total)}</td>
                 <td colSpan={2} />
               </tr>

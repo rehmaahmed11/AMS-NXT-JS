@@ -24,8 +24,8 @@ export default async function UsersPage({
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-lg font-bold tracking-tight">Users &amp; permissions</h1>
-          <p className="text-[13px] text-[#6f6a62]">{users.length} accounts · module-level read or write</p>
+          <h1 className="page-title">Users &amp; permissions</h1>
+          <p className="text-[13px] text-[var(--muted)]">{users.length} accounts · module-level read or write</p>
         </div>
         <Link href="/admin/settings" className="btn-ghost">Company settings</Link>
       </div>
@@ -45,10 +45,10 @@ export default async function UsersPage({
                   <tr key={u.id}>
                     <td>
                       <div className="font-medium">{u.fullName}</div>
-                      <div className="font-mono text-[11px] text-[#8a857d]">{u.username}</div>
+                      <div className="font-mono text-[11px] text-[var(--muted)]">{u.username}</div>
                     </td>
                     <td><span className={u.role === "ROOT" ? "badge-brick" : u.role === "ADMIN" ? "badge-blue" : "badge-gray"}>{u.role}</span></td>
-                    <td className="hidden sm:table-cell text-[12px] text-[#6f6a62]">
+                    <td className="hidden sm:table-cell text-[12px] text-[var(--muted)]">
                       {u.role === "USER" ? `${count} granted` : "all modules"}
                     </td>
                     <td>
@@ -57,7 +57,7 @@ export default async function UsersPage({
                         {u.isReadOnly ? <span className="badge-amber">Read-only</span> : null}
                       </div>
                     </td>
-                    <td className="hidden md:table-cell text-[12px] text-[#8a857d]">{u.lastLoginAt ? dateLabel(u.lastLoginAt) : "never"}</td>
+                    <td className="hidden md:table-cell text-[12px] text-[var(--muted)]">{u.lastLoginAt ? dateLabel(u.lastLoginAt) : "never"}</td>
                     <td className="text-right">
                       <div className="flex justify-end gap-1">
                         <Link href={`/admin/users?edit=${u.id}`} className="btn-ghost btn-sm">Edit</Link>
@@ -106,11 +106,11 @@ export default async function UsersPage({
         <div>
           <div className="mb-2 flex items-center justify-between">
             <span className="label mb-0">Module permissions</span>
-            <span className="text-[11px] text-[#8a857d]">Admins and root always have full write access</span>
+            <span className="text-[11px] text-[var(--muted)]">Admins and root always have full write access</span>
           </div>
           <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {MODULES.map((m) => (
-              <div key={m.key} className="rounded-lg border border-[#e5e2db] px-2.5 py-2">
+              <div key={m.key} className="rounded-lg border border-[var(--line)] px-2.5 py-2">
                 <div className="text-[12px] font-medium">{m.label}</div>
                 <select name={`perm_${m.key}`} defaultValue={editPerms[m.key] ?? "none"} className="select mt-1 h-8 py-0 text-[12px]">
                   <option value="none">No access</option>
@@ -122,7 +122,7 @@ export default async function UsersPage({
           </div>
         </div>
 
-        <div className="flex justify-end gap-2 border-t border-[#f0eee9] pt-3">
+        <div className="flex justify-end gap-2 border-t border-[var(--surface-sunken)] pt-3">
           {editing ? <Link href="/admin/users" className="btn-ghost">Cancel</Link> : null}
           <SubmitButton>{editing ? "Save user" : "Create user"}</SubmitButton>
         </div>

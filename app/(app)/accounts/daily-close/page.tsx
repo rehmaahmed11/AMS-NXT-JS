@@ -31,8 +31,8 @@ export default async function DailyClosePage({
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-lg font-bold tracking-tight">Daily close</h1>
-          <p className="text-[13px] text-[#6f6a62]">Count what is there. Expected comes from the books, not the other way round.</p>
+          <h1 className="page-title">Daily close</h1>
+          <p className="text-[13px] text-[var(--muted)]">Count what is there. Expected comes from the books, not the other way round.</p>
         </div>
         <Link href="/accounts" className="btn-ghost">← Accounts</Link>
       </div>
@@ -41,8 +41,8 @@ export default async function DailyClosePage({
       <Banner kind="error">{searchParams.error}</Banner>
 
       <div className="grid gap-3 sm:grid-cols-3">
-        <div className="kpi"><div className="kpi-label">Open shortages</div><div className="kpi-value text-[#a3231a]">{money(totalShort)}</div></div>
-        <div className="kpi"><div className="kpi-label">Open overages</div><div className="kpi-value text-[#8a5a10]">{money(totalOver)}</div></div>
+        <div className="kpi"><div className="kpi-label">Open shortages</div><div className="kpi-value text-[var(--danger)]">{money(totalShort)}</div></div>
+        <div className="kpi"><div className="kpi-label">Open overages</div><div className="kpi-value text-[var(--warning)]">{money(totalOver)}</div></div>
         <div className="kpi"><div className="kpi-label">Open differences</div><div className="kpi-value">{openDiffs.length}</div></div>
       </div>
 
@@ -74,7 +74,7 @@ export default async function DailyClosePage({
 
         <div className="space-y-4">
           <div className="card">
-            <div className="border-b border-[#e5e2db] px-4 py-3"><h2 className="section-title">Differences</h2></div>
+            <div className="border-b border-[var(--line)] px-4 py-3"><h2 className="section-title">Differences</h2></div>
             <div className="scroll-x">
               <table className="table">
                 <thead><tr><th>Date</th><th>Account</th><th>Kind</th><th className="num">Amount</th><th>Status</th><th /></tr></thead>
@@ -105,15 +105,15 @@ export default async function DailyClosePage({
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="card">
-              <div className="border-b border-[#e5e2db] px-4 py-3"><h2 className="section-title">Closed positions</h2></div>
-              <div className="divide-y divide-[#f0eee9] max-h-64 overflow-y-auto">
+              <div className="border-b border-[var(--line)] px-4 py-3"><h2 className="section-title">Closed positions</h2></div>
+              <div className="divide-y divide-[var(--surface-sunken)] max-h-64 overflow-y-auto">
                 {positions.map((p) => (
                   <div key={p.id} className="flex items-center justify-between px-4 py-2">
                     <div>
                       <div className="text-[12px]">{dateLabel(p.positionDate)} · {aName.get(p.accountId)}</div>
-                      <div className="text-[11px] text-[#8a857d]">expected {fmtPaisa(p.expectedPaisa)}</div>
+                      <div className="text-[11px] text-[var(--muted)]">expected {fmtPaisa(p.expectedPaisa)}</div>
                     </div>
-                    <span className={`text-[12px] font-semibold ${p.differencePaisa !== 0 ? "text-[#a3231a]" : "text-[#1f6b33]"}`}>
+                    <span className={`text-[12px] font-semibold ${p.differencePaisa !== 0 ? "text-[var(--danger)]" : "text-[var(--success)]"}`}>
                       {p.differencePaisa === 0 ? "matched" : fmtPaisa(p.differencePaisa)}
                     </span>
                   </div>
@@ -123,12 +123,12 @@ export default async function DailyClosePage({
             </div>
 
             <div className="card">
-              <div className="border-b border-[#e5e2db] px-4 py-3"><h2 className="section-title">Locked days</h2></div>
-              <div className="divide-y divide-[#f0eee9] max-h-64 overflow-y-auto">
+              <div className="border-b border-[var(--line)] px-4 py-3"><h2 className="section-title">Locked days</h2></div>
+              <div className="divide-y divide-[var(--surface-sunken)] max-h-64 overflow-y-auto">
                 {locks.map((l) => (
                   <div key={l.id} className="flex items-center justify-between px-4 py-2">
                     <span className="text-[12px]">{dateLabel(l.lockDate)}</span>
-                    <span className="text-[11px] text-[#8a857d]">{l.lockedBy}</span>
+                    <span className="text-[11px] text-[var(--muted)]">{l.lockedBy}</span>
                   </div>
                 ))}
                 {locks.length === 0 ? <div className="empty">No locked days</div> : null}

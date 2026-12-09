@@ -35,8 +35,8 @@ export default async function PromisesPage({
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-lg font-bold tracking-tight">Payment promises</h1>
-          <p className="text-[13px] text-[#6f6a62]">
+          <h1 className="page-title">Payment promises</h1>
+          <p className="text-[13px] text-[var(--muted)]">
             {open.length} open · {overdue.length} overdue · {money(open.reduce((a, b) => a + b.amountPaisa, 0))} promised
           </p>
         </div>
@@ -46,15 +46,15 @@ export default async function PromisesPage({
       <Banner kind="ok">{searchParams.ok}</Banner>
       <Banner kind="error">{searchParams.error}</Banner>
 
-      <div className="rounded-lg border border-[#f3e0bd] bg-[#fdf8ec] px-3 py-2 text-[12px] text-[#8a5a10]">
+      <div className="rounded-lg border border-[#f3e0bd] bg-[#fdf8ec] px-3 py-2 text-[12px] text-[var(--warning)]">
         A completed promise is not a payment. Marking a promise kept records the customer&apos;s word — the receipt
         itself is posted from Accounts and only then does the balance change.
       </div>
 
       <div className="grid gap-3 sm:grid-cols-3">
         <div className="kpi"><div className="kpi-label">Open promised</div><div className="kpi-value">{money(totals.get("OPEN") ?? 0)}</div></div>
-        <div className="kpi"><div className="kpi-label">Overdue promises</div><div className="kpi-value text-[#a3231a]">{overdue.length}</div></div>
-        <div className="kpi"><div className="kpi-label">Kept (recorded)</div><div className="kpi-value text-[#1f6b33]">{promises.filter((p) => p.status === "KEPT").length}</div></div>
+        <div className="kpi"><div className="kpi-label">Overdue promises</div><div className="kpi-value text-[var(--danger)]">{overdue.length}</div></div>
+        <div className="kpi"><div className="kpi-label">Kept (recorded)</div><div className="kpi-value text-[var(--success)]">{promises.filter((p) => p.status === "KEPT").length}</div></div>
       </div>
 
       <div className="grid gap-4 lg:grid-cols-[360px_1fr]">
@@ -91,11 +91,11 @@ export default async function PromisesPage({
                     return (
                       <tr key={p.id}>
                         <td className="font-medium">
-                          <Link href={`/clients/${p.clientId}`} className="hover:text-[#bf4726]">{cName.get(p.clientId) ?? `#${p.clientId}`}</Link>
-                          {p.notes ? <div className="text-[11px] text-[#8a857d]">{p.notes}</div> : null}
+                          <Link href={`/clients/${p.clientId}`} className="hover:text-[var(--brand)]">{cName.get(p.clientId) ?? `#${p.clientId}`}</Link>
+                          {p.notes ? <div className="text-[11px] text-[var(--muted)]">{p.notes}</div> : null}
                         </td>
                         <td className="num font-semibold">{fmtPaisa(p.amountPaisa)}</td>
-                        <td className={`text-[12px] ${late ? "font-semibold text-[#a3231a]" : ""}`}>
+                        <td className={`text-[12px] ${late ? "font-semibold text-[var(--danger)]" : ""}`}>
                           {dateLabel(p.dueAt)}{late ? " · overdue" : ""}
                         </td>
                         <td>
@@ -110,7 +110,7 @@ export default async function PromisesPage({
                               <form action={resolvePromise}><input type="hidden" name="id" value={p.id} /><input type="hidden" name="status" value="KEPT" /><button className="btn-ghost btn-sm">Kept</button></form>
                               <form action={resolvePromise}><input type="hidden" name="id" value={p.id} /><input type="hidden" name="status" value="BROKEN" /><button className="btn-ghost btn-sm">Broken</button></form>
                             </div>
-                          ) : <span className="text-[11px] text-[#8a857d]">{p.resolvedAt ? dateLabel(p.resolvedAt) : ""}</span>}
+                          ) : <span className="text-[11px] text-[var(--muted)]">{p.resolvedAt ? dateLabel(p.resolvedAt) : ""}</span>}
                         </td>
                       </tr>
                     );

@@ -30,8 +30,8 @@ export default async function AccountsPage({
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-lg font-bold tracking-tight">Accounts</h1>
-          <p className="text-[13px] text-[#6f6a62]">Cash {money(cashTotal)} · Bank {money(bankTotal)}</p>
+          <h1 className="page-title">Accounts</h1>
+          <p className="text-[13px] text-[var(--muted)]">Cash {money(cashTotal)} · Bank {money(bankTotal)}</p>
         </div>
         <div className="flex gap-2">
           <Link href="/accounts/transfers" className="btn-ghost">Transfers</Link>
@@ -45,12 +45,12 @@ export default async function AccountsPage({
       <div className="grid gap-3 sm:grid-cols-3">
         <div className="kpi"><div className="kpi-label">Total cash</div><div className="kpi-value">{money(cashTotal)}</div></div>
         <div className="kpi"><div className="kpi-label">Total bank</div><div className="kpi-value">{money(bankTotal)}</div></div>
-        <div className="kpi"><div className="kpi-label">Company money</div><div className="kpi-value text-[#8f3620]">{money(cashTotal + bankTotal)}</div></div>
+        <div className="kpi"><div className="kpi-label">Company money</div><div className="kpi-value text-[var(--brand)]">{money(cashTotal + bankTotal)}</div></div>
       </div>
 
       <div className="grid gap-4 lg:grid-cols-[1fr_340px]">
         <div className="card">
-          <div className="border-b border-[#e5e2db] px-4 py-3"><h2 className="section-title">Account balances</h2></div>
+          <div className="border-b border-[var(--line)] px-4 py-3"><h2 className="section-title">Account balances</h2></div>
           <div className="scroll-x">
             <table className="table">
               <thead><tr><th>Account</th><th>Kind</th><th className="num">Balance</th><th>Status</th><th /></tr></thead>
@@ -58,11 +58,11 @@ export default async function AccountsPage({
                 {withBal.map((a) => (
                   <tr key={a.id}>
                     <td>
-                      <Link href={`/accounts/ledger/${a.id}`} className="font-medium hover:text-[#bf4726]">{a.name}</Link>
-                      {a.number ? <div className="font-mono text-[11px] text-[#8a857d]">{a.number}</div> : null}
+                      <Link href={`/accounts/ledger/${a.id}`} className="font-medium hover:text-[var(--brand)]">{a.name}</Link>
+                      {a.number ? <div className="font-mono text-[11px] text-[var(--muted)]">{a.number}</div> : null}
                     </td>
                     <td><span className={a.kind === "CASH" ? "badge-brick" : "badge-blue"}>{a.kind}</span></td>
-                    <td className="num font-semibold">{a.balance < 0 ? <span className="text-[#a3231a]">{fmtPaisa(a.balance)}</span> : fmtPaisa(a.balance)}</td>
+                    <td className="num font-semibold">{a.balance < 0 ? <span className="text-[var(--danger)]">{fmtPaisa(a.balance)}</span> : fmtPaisa(a.balance)}</td>
                     <td>{a.isActive ? <span className="badge-green">Active</span> : <span className="badge-gray">Suspended</span>}</td>
                     <td className="text-right"><Link href={`/accounts?edit=${a.id}`} className="btn-ghost btn-sm">Edit</Link></td>
                   </tr>
@@ -112,7 +112,7 @@ export default async function AccountsPage({
       </div>
 
       <div className="card">
-        <div className="border-b border-[#e5e2db] px-4 py-3"><h2 className="section-title">Recent reconciliations</h2></div>
+        <div className="border-b border-[var(--line)] px-4 py-3"><h2 className="section-title">Recent reconciliations</h2></div>
         <div className="scroll-x">
           <table className="table">
             <thead><tr><th>Date</th><th>Account</th><th className="num">Book</th><th className="num">Counted</th><th className="num">Difference</th><th>Status</th></tr></thead>
@@ -123,7 +123,7 @@ export default async function AccountsPage({
                   <td>{accName.get(r.accountId)} {catName.get(0) ?? ""}</td>
                   <td className="num">{fmtPaisa(r.bookPaisa)}</td>
                   <td className="num">{fmtPaisa(r.actualPaisa)}</td>
-                  <td className={`num font-semibold ${r.differencePaisa < 0 ? "text-[#a3231a]" : r.differencePaisa > 0 ? "text-[#1f6b33]" : ""}`}>{fmtPaisa(r.differencePaisa)}</td>
+                  <td className={`num font-semibold ${r.differencePaisa < 0 ? "text-[var(--danger)]" : r.differencePaisa > 0 ? "text-[var(--success)]" : ""}`}>{fmtPaisa(r.differencePaisa)}</td>
                   <td>{r.status === "RESOLVED" ? <span className="badge-green">Matched</span> : <span className="badge-amber">Open</span>}</td>
                 </tr>
               ))}

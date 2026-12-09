@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ContactRound, Plus, Tags } from "lucide-react";
 import { prisma } from "@/lib/db";
 import { pageUser } from "@/lib/guard";
 import { clientBalance } from "@/lib/ledger";
@@ -45,20 +46,15 @@ export default async function ClientsPage({
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-lg font-bold tracking-tight">Clients</h1>
-          <p className="text-[13px] text-[#6f6a62]">
-            {withBal.length} listed · {owing.length} owe a total of {money(totalOwed)}
-          </p>
+          <div className="mb-1.5 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[.14em] text-[var(--brand)]"><ContactRound size={12} /> Relationships</div>
+          <h1 className="page-title">Clients</h1>
+          <p className="page-subtitle">{withBal.length} listed · {owing.length} owe a total of {money(totalOwed)}</p>
         </div>
         <div className="flex gap-2">
-          <Link href="/clients/categories" className="btn-ghost">
-            Categories
-          </Link>
-          <Link href="/clients/new" className="btn-primary">
-            + New Client
-          </Link>
+          <Link href="/clients/categories" className="btn-ghost"><Tags size={15} /> Categories</Link>
+          <Link href="/clients/new" className="btn-primary"><Plus size={15} /> New Client</Link>
         </div>
       </div>
 
@@ -66,7 +62,7 @@ export default async function ClientsPage({
       <Banner kind="error">{searchParams.error}</Banner>
 
       <div className="card">
-        <div className="flex flex-wrap items-center gap-2 border-b border-[#e5e2db] p-3">
+        <div className="flex flex-wrap items-center gap-2 border-b border-[var(--line)] p-3">
           <form className="flex flex-1 gap-2" action="/clients">
             <input
               name="q"
@@ -116,22 +112,22 @@ export default async function ClientsPage({
               {withBal.map((c) => (
                 <tr key={c.id}>
                   <td>
-                    <Link href={`/clients/${c.id}`} className="font-medium hover:text-[#bf4726]">
+                    <Link href={`/clients/${c.id}`} className="font-medium hover:text-[var(--brand)]">
                       {c.name}
                     </Link>
-                    <div className="text-[11px] text-[#8a857d] sm:hidden">{c.phone || "no phone"}</div>
+                    <div className="text-[11px] text-[var(--muted)] sm:hidden">{c.phone || "no phone"}</div>
                   </td>
-                  <td className="hidden sm:table-cell text-[#4a453f]">{c.phone || "—"}</td>
-                  <td className="hidden md:table-cell text-[#6f6a62]">
+                  <td className="hidden sm:table-cell text-[#35443e]">{c.phone || "—"}</td>
+                  <td className="hidden md:table-cell text-[var(--muted)]">
                     {c.categoryId ? catName.get(c.categoryId) ?? "—" : "—"}
                   </td>
                   <td className="num font-semibold">
                     {c.balance > 0 ? (
-                      <span className="text-[#a3231a]">{fmtPaisa(c.balance)}</span>
+                      <span className="text-[var(--danger)]">{fmtPaisa(c.balance)}</span>
                     ) : c.balance < 0 ? (
-                      <span className="text-[#1f6b33]">{fmtPaisa(c.balance)}</span>
+                      <span className="text-[var(--success)]">{fmtPaisa(c.balance)}</span>
                     ) : (
-                      <span className="text-[#8a857d]">0.00</span>
+                      <span className="text-[var(--muted)]">0.00</span>
                     )}
                   </td>
                   <td className="hidden sm:table-cell">

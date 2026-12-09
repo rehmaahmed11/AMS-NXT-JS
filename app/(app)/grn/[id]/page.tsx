@@ -38,12 +38,12 @@ export default async function GrnDetail({
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <div className="flex items-center gap-2">
-            <Link href="/grn" className="text-[12px] text-[#8a857d] hover:text-[#bf4726]">GRNs</Link>
+            <Link href="/grn" className="text-[12px] text-[var(--muted)] hover:text-[var(--brand)]">GRNs</Link>
             <span className="text-[#c9c5bc]">/</span>
             <h1 className="font-mono text-lg font-bold tracking-tight">{grn.grnNo}</h1>
             {grn.isVoid ? <span className="badge-red">Void</span> : <span className="badge-green">Live</span>}
           </div>
-          <p className="mt-0.5 text-[13px] text-[#6f6a62]">
+          <p className="mt-0.5 text-[13px] text-[var(--muted)]">
             {dateLabel(grn.date)} · {supplier?.name ?? "—"}
             {grn.invoiceNo ? ` · invoice ${grn.invoiceNo}` : ""}
             {grn.vehicleNo ? ` · ${grn.vehicleNo}` : ""}
@@ -63,12 +63,12 @@ export default async function GrnDetail({
       <div className="grid gap-3 sm:grid-cols-4">
         <div className="kpi"><div className="kpi-label">Goods value</div><div className="kpi-value">{money(grn.subtotalPaisa)}</div></div>
         <div className="kpi"><div className="kpi-label">Capitalised landed</div><div className="kpi-value">{money(grn.landedPaisa)}</div><div className="kpi-sub">In stock cost</div></div>
-        <div className="kpi"><div className="kpi-label">Expensed</div><div className="kpi-value text-[#a3231a]">{money(grn.expensePaisa)}</div><div className="kpi-sub">Straight to P&amp;L</div></div>
-        <div className="kpi"><div className="kpi-label">Paid so far</div><div className="kpi-value text-[#1f6b33]">{money(paid)}</div><div className="kpi-sub">{fmtPaisa(grn.totalPaisa - paid)} still owed to supplier</div></div>
+        <div className="kpi"><div className="kpi-label">Expensed</div><div className="kpi-value text-[var(--danger)]">{money(grn.expensePaisa)}</div><div className="kpi-sub">Straight to P&amp;L</div></div>
+        <div className="kpi"><div className="kpi-label">Paid so far</div><div className="kpi-value text-[var(--success)]">{money(paid)}</div><div className="kpi-sub">{fmtPaisa(grn.totalPaisa - paid)} still owed to supplier</div></div>
       </div>
 
       <div className="card">
-        <div className="border-b border-[#e5e2db] px-4 py-3"><h2 className="section-title">Received lines</h2></div>
+        <div className="border-b border-[var(--line)] px-4 py-3"><h2 className="section-title">Received lines</h2></div>
         <div className="scroll-x">
           <table className="table">
             <thead>
@@ -83,15 +83,15 @@ export default async function GrnDetail({
                     <td className="num">{fmtMicro(it.qtyMicro, it.unit)}</td>
                     <td className="num">{fmtPaisa(it.ratePaisa)}</td>
                     <td className="num">{fmtPaisa(it.amountPaisa)}</td>
-                    <td className="num font-semibold text-[#8f3620]">{fmtPaisa(it.landedUnitPaisa)}</td>
-                    <td className="num text-[#6f6a62]">{layer ? fmtMicro(layer.qtyRemainingMicro, it.unit) : "—"}</td>
+                    <td className="num font-semibold text-[var(--brand)]">{fmtPaisa(it.landedUnitPaisa)}</td>
+                    <td className="num text-[var(--muted)]">{layer ? fmtMicro(layer.qtyRemainingMicro, it.unit) : "—"}</td>
                   </tr>
                 );
               })}
             </tbody>
             <tfoot>
-              <tr className="bg-[#faf9f7] font-bold">
-                <td colSpan={3} className="px-3 py-2 text-right text-[12px] uppercase tracking-wider text-[#6f6a62]">Goods subtotal</td>
+              <tr className="bg-[var(--surface-subtle)] font-bold">
+                <td colSpan={3} className="px-3 py-2 text-right text-[12px] uppercase tracking-wider text-[var(--muted)]">Goods subtotal</td>
                 <td className="num px-3 py-2">{fmtPaisa(grn.subtotalPaisa)}</td>
                 <td colSpan={2} />
               </tr>
@@ -102,7 +102,7 @@ export default async function GrnDetail({
 
       <div className="grid gap-4 lg:grid-cols-2">
         <div className="card">
-          <div className="border-b border-[#e5e2db] px-4 py-3"><h2 className="section-title">Charges on this receipt</h2></div>
+          <div className="border-b border-[var(--line)] px-4 py-3"><h2 className="section-title">Charges on this receipt</h2></div>
           <table className="table">
             <thead><tr><th>Charge</th><th>Treatment</th><th className="num">Amount</th></tr></thead>
             <tbody>
@@ -121,7 +121,7 @@ export default async function GrnDetail({
         </div>
 
         <div className="card">
-          <div className="border-b border-[#e5e2db] px-4 py-3"><h2 className="section-title">Payments against this GRN</h2></div>
+          <div className="border-b border-[var(--line)] px-4 py-3"><h2 className="section-title">Payments against this GRN</h2></div>
           <table className="table">
             <thead><tr><th>Date</th><th>Method</th><th className="num">Amount</th></tr></thead>
             <tbody>
@@ -131,7 +131,7 @@ export default async function GrnDetail({
               {pays.length === 0 ? <tr><td colSpan={3}><div className="empty">Nothing paid yet — this is normal; GRN does not pay</div></td></tr> : null}
             </tbody>
           </table>
-          {grn.notes ? <div className="border-t border-[#f0eee9] px-4 py-2 text-[12px] text-[#6f6a62]">{grn.notes}</div> : null}
+          {grn.notes ? <div className="border-t border-[var(--surface-sunken)] px-4 py-2 text-[12px] text-[var(--muted)]">{grn.notes}</div> : null}
         </div>
       </div>
     </div>

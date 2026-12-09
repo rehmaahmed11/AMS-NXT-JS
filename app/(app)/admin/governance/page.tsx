@@ -39,8 +39,8 @@ export default async function GovernancePage({
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-lg font-bold tracking-tight">Audit &amp; backups</h1>
-          <p className="text-[13px] text-[#6f6a62]">Who did what, and a real copy of the database on disk</p>
+          <h1 className="page-title">Audit &amp; backups</h1>
+          <p className="text-[13px] text-[var(--muted)]">Who did what, and a real copy of the database on disk</p>
         </div>
         <Link href="/admin/data" className="btn-ghost">Data lab</Link>
       </div>
@@ -51,7 +51,7 @@ export default async function GovernancePage({
       <div className="grid gap-4 lg:grid-cols-3">
         <form action={takeSnapshot} className="card card-pad space-y-3">
           <h2 className="section-title">Take a snapshot</h2>
-          <p className="text-[12px] text-[#6f6a62]">
+          <p className="text-[12px] text-[var(--muted)]">
             Copies the SQLite file to <span className="font-mono">backups/</span> with its write-ahead log.
             Restoring is a plain file copy — no special tool needed.
           </p>
@@ -60,15 +60,15 @@ export default async function GovernancePage({
         </form>
 
         <div className="card">
-          <div className="border-b border-[#e5e2db] px-4 py-3"><h2 className="section-title">Snapshots on disk</h2></div>
-          <div className="divide-y divide-[#f0eee9] max-h-64 overflow-y-auto">
+          <div className="border-b border-[var(--line)] px-4 py-3"><h2 className="section-title">Snapshots on disk</h2></div>
+          <div className="divide-y divide-[var(--surface-sunken)] max-h-64 overflow-y-auto">
             {backups.map((b) => (
               <div key={b.fileName} className="flex items-center justify-between px-4 py-1.5">
                 <div className="min-w-0">
                   <div className="truncate font-mono text-[11px]">{b.fileName}</div>
-                  <div className="text-[10px] text-[#8a857d]">{dateLabel(b.modifiedAt)}</div>
+                  <div className="text-[10px] text-[var(--muted)]">{dateLabel(b.modifiedAt)}</div>
                 </div>
-                <span className="shrink-0 text-[11px] text-[#6f6a62]">{bytes(b.sizeBytes)}</span>
+                <span className="shrink-0 text-[11px] text-[var(--muted)]">{bytes(b.sizeBytes)}</span>
               </div>
             ))}
             {backups.length === 0 ? <div className="empty">No snapshots yet</div> : null}
@@ -76,15 +76,15 @@ export default async function GovernancePage({
         </div>
 
         <div className="card">
-          <div className="border-b border-[#e5e2db] px-4 py-3"><h2 className="section-title">Backup runs</h2></div>
-          <div className="divide-y divide-[#f0eee9] max-h-64 overflow-y-auto">
+          <div className="border-b border-[var(--line)] px-4 py-3"><h2 className="section-title">Backup runs</h2></div>
+          <div className="divide-y divide-[var(--surface-sunken)] max-h-64 overflow-y-auto">
             {backupHistory.map((b) => (
               <div key={b.id} className="px-4 py-1.5">
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-[11px]">{b.fileName || b.triggerType}</span>
                   <span className={b.status === "OK" ? "badge-green" : "badge-red"}>{b.status}</span>
                 </div>
-                <div className="text-[10px] text-[#8a857d]">{dateLabel(b.finishedAt ?? b.startedAt)}</div>
+                <div className="text-[10px] text-[var(--muted)]">{dateLabel(b.finishedAt ?? b.startedAt)}</div>
               </div>
             ))}
             {backupHistory.length === 0 ? <div className="empty">No backup runs</div> : null}
@@ -102,18 +102,18 @@ export default async function GovernancePage({
       </div>
 
       <div className="card">
-        <div className="border-b border-[#e5e2db] px-4 py-3"><h2 className="section-title">Audit trail</h2></div>
+        <div className="border-b border-[var(--line)] px-4 py-3"><h2 className="section-title">Audit trail</h2></div>
         <div className="scroll-x">
           <table className="table">
             <thead><tr><th>When</th><th>User</th><th>Module</th><th>Action</th><th className="hidden sm:table-cell">Entity</th></tr></thead>
             <tbody>
               {logs.map((l) => (
                 <tr key={l.id}>
-                  <td className="whitespace-nowrap text-[11px] text-[#6f6a62]">{l.timestamp.toLocaleString("en-GB")}</td>
+                  <td className="whitespace-nowrap text-[11px] text-[var(--muted)]">{l.timestamp.toLocaleString("en-GB")}</td>
                   <td className="text-[12px] font-medium">{l.username || "system"}</td>
                   <td><span className="badge-gray">{l.module || "—"}</span></td>
                   <td className="text-[12px] font-semibold">{l.action}</td>
-                  <td className="hidden sm:table-cell font-mono text-[11px] text-[#8a857d]">
+                  <td className="hidden sm:table-cell font-mono text-[11px] text-[var(--muted)]">
                     {l.entityType}{l.entityId ? ` #${l.entityId}` : ""}
                   </td>
                 </tr>
@@ -126,15 +126,15 @@ export default async function GovernancePage({
 
       <div className="grid gap-4 lg:grid-cols-2">
         <div className="card">
-          <div className="border-b border-[#e5e2db] px-4 py-3"><h2 className="section-title">Active sessions</h2></div>
+          <div className="border-b border-[var(--line)] px-4 py-3"><h2 className="section-title">Active sessions</h2></div>
           <table className="table">
             <thead><tr><th>User</th><th>Started</th><th>Last seen</th><th>State</th></tr></thead>
             <tbody>
               {sessions.map((s) => (
                 <tr key={s.id}>
                   <td className="text-[12px] font-medium">{userOf.get(s.userId)?.username ?? s.userId}</td>
-                  <td className="text-[11px] text-[#6f6a62]">{s.createdAt.toLocaleString("en-GB")}</td>
-                  <td className="text-[11px] text-[#6f6a62]">{s.lastSeenAt.toLocaleString("en-GB")}</td>
+                  <td className="text-[11px] text-[var(--muted)]">{s.createdAt.toLocaleString("en-GB")}</td>
+                  <td className="text-[11px] text-[var(--muted)]">{s.lastSeenAt.toLocaleString("en-GB")}</td>
                   <td>{s.endedAt ? <span className="badge-gray">Ended</span> : <span className="badge-green">Live</span>}</td>
                 </tr>
               ))}
@@ -144,12 +144,12 @@ export default async function GovernancePage({
         </div>
 
         <div className="card">
-          <div className="border-b border-[#e5e2db] px-4 py-3"><h2 className="section-title">Activity feed</h2></div>
-          <div className="divide-y divide-[#f0eee9] max-h-64 overflow-y-auto">
+          <div className="border-b border-[var(--line)] px-4 py-3"><h2 className="section-title">Activity feed</h2></div>
+          <div className="divide-y divide-[var(--surface-sunken)] max-h-64 overflow-y-auto">
             {activity.map((a) => (
               <div key={a.id} className="flex items-center justify-between px-4 py-1.5">
-                <div className="text-[12px]"><b>{a.username || "system"}</b> <span className="text-[#6f6a62]">{a.module}.{a.action}</span></div>
-                <span className="text-[10px] text-[#8a857d]">{a.occurredAt.toLocaleTimeString("en-GB")}</span>
+                <div className="text-[12px]"><b>{a.username || "system"}</b> <span className="text-[var(--muted)]">{a.module}.{a.action}</span></div>
+                <span className="text-[10px] text-[var(--muted)]">{a.occurredAt.toLocaleTimeString("en-GB")}</span>
               </div>
             ))}
             {activity.length === 0 ? <div className="empty">No activity recorded</div> : null}
@@ -158,9 +158,9 @@ export default async function GovernancePage({
       </div>
 
       {me.role === "ROOT" ? (
-        <form action={wipeOperationalData} className="card card-pad space-y-3 border-[#f3c6c1]">
-          <h2 className="section-title text-[#a3231a]">Danger zone — wipe operational data</h2>
-          <p className="text-[12px] text-[#6f6a62]">
+        <form action={wipeOperationalData} className="card card-pad space-y-3 border-[#f1d3d3]">
+          <h2 className="section-title text-[var(--danger)]">Danger zone — wipe operational data</h2>
+          <p className="text-[12px] text-[var(--muted)]">
             Deletes sales, GRNs, stock movements, money postings and bookings. Keeps users, masters, settings
             and the audit trail. A snapshot is taken automatically before anything is deleted.
           </p>
@@ -177,7 +177,7 @@ export default async function GovernancePage({
         <div className="card card-pad">
           <h2 className="section-title mb-2">System locks</h2>
           {systemLocks.map((l) => (
-            <div key={l.id} className="text-[12px] text-[#6f6a62]">{l.name}: {l.status} {l.owner ? `· ${l.owner}` : ""}</div>
+            <div key={l.id} className="text-[12px] text-[var(--muted)]">{l.name}: {l.status} {l.owner ? `· ${l.owner}` : ""}</div>
           ))}
         </div>
       ) : null}

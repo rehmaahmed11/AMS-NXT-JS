@@ -56,7 +56,7 @@ export default function BookingForm({
       <div className="card flex flex-wrap items-center justify-between gap-4 p-4">
         <div className="flex gap-6">
           <div><div className="kpi-label">Booking value</div><div className="text-lg font-bold tabular-nums">{fmtPaisa(total)}</div></div>
-          <div><div className="kpi-label">Advance</div><div className="text-lg font-bold tabular-nums text-[#8f3620]">{fmtPaisa(adv)}</div></div>
+          <div><div className="kpi-label">Advance</div><div className="text-lg font-bold tabular-nums text-[var(--brand)]">{fmtPaisa(adv)}</div></div>
           <div><div className="kpi-label">Balance on delivery</div><div className="text-lg font-bold tabular-nums">{fmtPaisa(total - adv)}</div></div>
         </div>
         <div className="flex gap-2">

@@ -15,8 +15,8 @@ export default async function ServicesPage({ searchParams }: { searchParams: { o
     <div className="mx-auto max-w-3xl space-y-4">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-lg font-bold tracking-tight">Non-stock services</h1>
-          <p className="text-[13px] text-[#6f6a62]">Services can be billed and booked but never received, counted or converted as stock.</p>
+          <h1 className="page-title">Non-stock services</h1>
+          <p className="text-[13px] text-[var(--muted)]">Services can be billed and booked but never received, counted or converted as stock.</p>
         </div>
         <Link href="/materials" className="btn-ghost btn-sm">← Materials</Link>
       </div>

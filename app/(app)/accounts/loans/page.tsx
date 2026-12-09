@@ -26,8 +26,8 @@ export default async function LoansPage({ searchParams }: { searchParams: { ok?:
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-lg font-bold tracking-tight">Loans</h1>
-          <p className="text-[13px] text-[#6f6a62]">{money(totalBorrowed)} owed on loans</p>
+          <h1 className="page-title">Loans</h1>
+          <p className="text-[13px] text-[var(--muted)]">{money(totalBorrowed)} owed on loans</p>
         </div>
         <Link href="/accounts" className="btn-ghost">← Accounts</Link>
       </div>
@@ -36,7 +36,7 @@ export default async function LoansPage({ searchParams }: { searchParams: { ok?:
       <Banner kind="error">{searchParams.error}</Banner>
 
       <div className="card">
-        <div className="border-b border-[#e5e2db] px-4 py-3"><h2 className="section-title">Loan parties</h2></div>
+        <div className="border-b border-[var(--line)] px-4 py-3"><h2 className="section-title">Loan parties</h2></div>
         <div className="scroll-x">
           <table className="table">
             <thead><tr><th>Party</th><th className="hidden sm:table-cell">Phone</th><th className="num">Owed</th></tr></thead>
@@ -44,8 +44,8 @@ export default async function LoansPage({ searchParams }: { searchParams: { ok?:
               {withBal.map((p) => (
                 <tr key={p.id}>
                   <td className="font-medium">{p.name}</td>
-                  <td className="hidden sm:table-cell text-[#4a453f]">{p.phone || "—"}</td>
-                  <td className="num font-semibold">{p.balance > 0 ? <span className="text-[#a3231a]">{fmtPaisa(p.balance)}</span> : <span className="text-[#8a857d]">0.00</span>}</td>
+                  <td className="hidden sm:table-cell text-[#35443e]">{p.phone || "—"}</td>
+                  <td className="num font-semibold">{p.balance > 0 ? <span className="text-[var(--danger)]">{fmtPaisa(p.balance)}</span> : <span className="text-[var(--muted)]">0.00</span>}</td>
                 </tr>
               ))}
               {withBal.length === 0 ? <tr><td colSpan={3}><div className="empty">No loan parties</div></td></tr> : null}
@@ -92,15 +92,15 @@ export default async function LoansPage({ searchParams }: { searchParams: { ok?:
         </form>
 
         <div className="card">
-          <div className="border-b border-[#e5e2db] px-4 py-3"><h2 className="section-title">Recent movements</h2></div>
-          <div className="divide-y divide-[#f0eee9] max-h-[400px] overflow-y-auto">
+          <div className="border-b border-[var(--line)] px-4 py-3"><h2 className="section-title">Recent movements</h2></div>
+          <div className="divide-y divide-[var(--surface-sunken)] max-h-[400px] overflow-y-auto">
             {movements.map((m) => (
               <div key={m.id} className="clamp flex items-center justify-between px-4 py-2">
                 <div>
                   <div className="text-[13px]">{pName.get(m.partyId)}</div>
-                  <div className="text-[11px] text-[#8a857d]">{dateLabel(m.date)} · {m.direction === "RECEIVED" ? "borrowed" : "repaid"} · {aName.get(m.accountId ?? 0) ?? "—"}</div>
+                  <div className="text-[11px] text-[var(--muted)]">{dateLabel(m.date)} · {m.direction === "RECEIVED" ? "borrowed" : "repaid"} · {aName.get(m.accountId ?? 0) ?? "—"}</div>
                 </div>
-                <span className={`text-[13px] font-semibold tabular-nums ${m.direction === "RECEIVED" ? "text-[#a3231a]" : "text-[#1f6b33]"}`}>{fmtPaisa(m.amountPaisa)}</span>
+                <span className={`text-[13px] font-semibold tabular-nums ${m.direction === "RECEIVED" ? "text-[var(--danger)]" : "text-[var(--success)]"}`}>{fmtPaisa(m.amountPaisa)}</span>
               </div>
             ))}
             {movements.length === 0 ? <div className="empty">No movements yet</div> : null}

@@ -25,8 +25,8 @@ export default async function MastersPage({ searchParams }: { searchParams: { ok
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-lg font-bold tracking-tight">Lists &amp; categories</h1>
-          <p className="text-[13px] text-[#6f6a62]">Shared lookup lists used across the app</p>
+          <h1 className="page-title">Lists &amp; categories</h1>
+          <p className="text-[13px] text-[var(--muted)]">Shared lookup lists used across the app</p>
         </div>
         <Link href="/admin/users" className="btn-ghost">← Admin</Link>
       </div>
@@ -80,14 +80,14 @@ export default async function MastersPage({ searchParams }: { searchParams: { ok
 function List({ title, items }: { title: string; items: string[] }) {
   return (
     <div className="card">
-      <div className="border-b border-[#e5e2db] px-4 py-2.5">
+      <div className="border-b border-[var(--line)] px-4 py-2.5">
         <h2 className="section-title">{title}</h2>
       </div>
-      <div className="divide-y divide-[#f0eee9] max-h-52 overflow-y-auto">
+      <div className="divide-y divide-[var(--surface-sunken)] max-h-52 overflow-y-auto">
         {items.map((i, idx) => (
           <div key={idx} className="px-4 py-1.5 text-[12px] text-[#3a3631]">{i}</div>
         ))}
-        {items.length === 0 ? <div className="px-4 py-3 text-[12px] text-[#a8a29a]">empty</div> : null}
+        {items.length === 0 ? <div className="px-4 py-3 text-[12px] text-[var(--faint)]">empty</div> : null}
       </div>
     </div>
   );

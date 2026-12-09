@@ -29,8 +29,8 @@ export default async function GrnList({
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-lg font-bold tracking-tight">Goods receiving (GRN)</h1>
-          <p className="text-[13px] text-[#6f6a62]">{live.length} live GRNs · {money(totalGoods)} goods received</p>
+          <h1 className="page-title">Goods receiving (GRN)</h1>
+          <p className="text-[13px] text-[var(--muted)]">{live.length} live GRNs · {money(totalGoods)} goods received</p>
         </div>
         <div className="flex gap-2">
           <Link href="/grn/payables" className="btn-ghost">Payables</Link>
@@ -44,11 +44,11 @@ export default async function GrnList({
       <div className="grid gap-3 sm:grid-cols-3">
         <div className="kpi"><div className="kpi-label">Goods value</div><div className="kpi-value">{money(totalGoods)}</div></div>
         <div className="kpi"><div className="kpi-label">Capitalised in stock</div><div className="kpi-value">{money(totalLanded)}</div><div className="kpi-sub">Freight &amp; handling</div></div>
-        <div className="kpi"><div className="kpi-label">Expensed at receipt</div><div className="kpi-value text-[#a3231a]">{money(totalExpense)}</div><div className="kpi-sub">Not in stock cost</div></div>
+        <div className="kpi"><div className="kpi-label">Expensed at receipt</div><div className="kpi-value text-[var(--danger)]">{money(totalExpense)}</div><div className="kpi-sub">Not in stock cost</div></div>
       </div>
 
       <div className="card">
-        <div className="border-b border-[#e5e2db] p-3">
+        <div className="border-b border-[var(--line)] p-3">
           <form action="/grn" className="flex gap-2">
             <input name="q" defaultValue={q} className="input max-w-xs" placeholder="Search GRN or invoice no…" />
             <button className="btn-ghost">Search</button>
@@ -71,9 +71,9 @@ export default async function GrnList({
                   <td className="font-mono text-[12px]"><Link href={`/grn/${g.id}`} className="link">{g.grnNo}</Link></td>
                   <td className="whitespace-nowrap text-[12px]">{dateLabel(g.date)}</td>
                   <td className="max-w-[170px] truncate">{supName.get(g.supplierId) ?? "—"}</td>
-                  <td className="hidden md:table-cell font-mono text-[11px] text-[#6f6a62]">{g.invoiceNo || "—"}</td>
+                  <td className="hidden md:table-cell font-mono text-[11px] text-[var(--muted)]">{g.invoiceNo || "—"}</td>
                   <td className="num">{fmtPaisa(g.subtotalPaisa)}</td>
-                  <td className="num text-[#6f6a62]">{fmtPaisa(g.landedPaisa)}</td>
+                  <td className="num text-[var(--muted)]">{fmtPaisa(g.landedPaisa)}</td>
                   <td className="num font-semibold">{fmtPaisa(g.totalPaisa)}</td>
                   <td>{g.isVoid ? <span className="badge-red">Void</span> : <span className="badge-green">Live</span>}</td>
                 </tr>

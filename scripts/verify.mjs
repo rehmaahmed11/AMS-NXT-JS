@@ -1,5 +1,7 @@
 // End-to-end assertions against the domain services, run outside the UI.
 import { PrismaClient } from "@prisma/client";
+import { toPaisa } from "../lib/money.ts";
+import { clientBalance, supplierBalance } from "../lib/ledger.ts";
 const prisma = new PrismaClient();
 let pass = 0, fail = 0;
 function check(name, cond, detail = "") {
@@ -12,18 +14,6 @@ const M = (u) => Math.round(u * 1e6);
 
 async function main() {
   console.log("\n== money arithmetic ==");
-  const money = await import("/home/user/ams-next/lib/money.ts").catch(() => null);
-  // exercise the same rules the app uses, inline
-  const toPaisa = (s) => {
-    const raw = String(s).replace(/,/g, "");
-    const neg = raw.startsWith("-");
-    const body = neg ? raw.slice(1) : raw;
-    const [i, f = ""] = body.split(".");
-    const f3 = (f + "000").slice(0, 3);
-    let c = BigInt(i || "0") * 100n + BigInt(f3.slice(0, 2));
-    if (Number(f3[2]) >= 5) c += 1n;
-    return Number(neg ? -c : c);
-  };
   check("1.005 rounds half-up to 1.01", toPaisa("1.005") === 101, toPaisa("1.005"));
   check("1.004 rounds down to 1.00", toPaisa("1.004") === 100, toPaisa("1.004"));
   check("comma text parses", toPaisa("1,234.56") === 123456);
@@ -40,6 +30,38 @@ async function main() {
   const salesSum = sales.reduce((a, b) => a + b.totalPaisa, 0);
   console.log(`  info  ${sales.length} live bills totalling ${(salesSum/100).toFixed(2)}`);
 
+  const clients = await prisma.client.findMany();
+  let badClientBalances = 0;
+  for (const client of clients) {
+    const billed = await prisma.directSale.aggregate({
+      where: { clientId: client.id, isVoid: false },
+      _sum: { totalPaisa: true },
+    });
+    const clientTx = await prisma.accountTransaction.findMany({
+      where: { partyType: "CLIENT", partyId: client.id, isVoid: false },
+      select: { direction: true, amountPaisa: true },
+    });
+    const paid = clientTx.filter((t) => t.direction === "IN").reduce((a, b) => a + b.amountPaisa, 0);
+    const refunded = clientTx.filter((t) => t.direction === "OUT").reduce((a, b) => a + b.amountPaisa, 0);
+    const returned = await prisma.materialReturn.aggregate({
+      where: { clientId: client.id, isVoid: false },
+      _sum: { totalPaisa: true },
+    });
+    const waived = await prisma.waiveOff.aggregate({
+      where: { clientId: client.id },
+      _sum: { amountPaisa: true },
+    });
+    const expected = client.openingBalancePaisa + (billed._sum.totalPaisa ?? 0) + refunded - paid - (returned._sum.totalPaisa ?? 0) - (waived._sum.amountPaisa ?? 0);
+    if ((await clientBalance(client.id)) !== expected) badClientBalances++;
+  }
+  check("client balances match the client ledger", badClientBalances === 0, `${badClientBalances} clients off`);
+
+  const datedClient = clients.find((client) => client.openingBalanceDate);
+  if (datedClient) {
+    const beforeOpening = new Date(datedClient.openingBalanceDate.getTime() - 86_400_000);
+    check("client opening balance is excluded before its date", (await clientBalance(datedClient.id, beforeOpening)) === 0);
+  }
+
   console.log("\n== stock layer integrity ==");
   const layers = await prisma.grnAllocation.findMany();
   const overConsumed = layers.filter((l) => l.qtyRemainingMicro > l.qtyInMicro);
@@ -49,6 +71,24 @@ async function main() {
   const grnIn = moves.filter((m) => m.kind === "GRN").reduce((a, b) => a + b.qtyMicro, 0);
   const layerIn = layers.filter((l) => l.grnId > 0).reduce((a, b) => a + b.qtyInMicro, 0);
   check("GRN stock movements match layer quantities", grnIn === layerIn, `${grnIn} vs ${layerIn}`);
+
+  const sumByMaterialUnit = (rows, qtyField) => {
+    const totals = new Map();
+    for (const row of rows) {
+      const key = `${row.materialId}:${row.unit}`;
+      totals.set(key, (totals.get(key) ?? 0) + row[qtyField]);
+    }
+    return totals;
+  };
+  const movementTotals = sumByMaterialUnit(moves, "qtyMicro");
+  const layerTotals = sumByMaterialUnit(layers, "qtyRemainingMicro");
+  const stockKeys = new Set([...movementTotals.keys(), ...layerTotals.keys()]);
+  const badStock = [...stockKeys].filter((key) => (movementTotals.get(key) ?? 0) !== (layerTotals.get(key) ?? 0));
+  check(
+    "stock movements reconcile with FIFO layers by material and unit",
+    badStock.length === 0,
+    badStock.map((key) => `${key}: movements=${movementTotals.get(key) ?? 0}, layers=${layerTotals.get(key) ?? 0}`).join("; "),
+  );
 
   console.log("\n== booking rules ==");
   const bookings = await prisma.booking.findMany();
@@ -81,6 +121,11 @@ async function main() {
 
   console.log("\n== supplier obligation ==");
   const suppliers = await prisma.supplier.findMany();
+  const datedSupplier = suppliers.find((supplier) => supplier.openingBalanceDate);
+  if (datedSupplier) {
+    const beforeOpening = new Date(datedSupplier.openingBalanceDate.getTime() - 86_400_000);
+    check("supplier opening balance is excluded before its date", (await supplierBalance(datedSupplier.id, beforeOpening)) === 0);
+  }
   for (const s of suppliers) {
     const grns = await prisma.grn.aggregate({ where: { supplierId: s.id, isVoid: false }, _sum: { totalPaisa: true } });
     const pays = await prisma.supplierPayment.aggregate({ where: { supplierId: s.id, isVoid: false }, _sum: { amountPaisa: true } });

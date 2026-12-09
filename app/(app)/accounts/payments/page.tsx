@@ -34,8 +34,8 @@ export default async function PaymentsPage({
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-lg font-bold tracking-tight">Receipts &amp; payments</h1>
-          <p className="text-[13px] text-[#6f6a62]">Manual money movements not tied to a bill</p>
+          <h1 className="page-title">Receipts &amp; payments</h1>
+          <p className="text-[13px] text-[var(--muted)]">Manual money movements not tied to a bill</p>
         </div>
         <Link href="/accounts" className="btn-ghost">← Accounts</Link>
       </div>
@@ -84,12 +84,12 @@ export default async function PaymentsPage({
 
         <div className="space-y-4">
           <div className="grid gap-3 sm:grid-cols-2">
-            <div className="kpi"><div className="kpi-label">Recent money in</div><div className="kpi-value text-[#1f6b33]">{money(totalIn)}</div></div>
-            <div className="kpi"><div className="kpi-label">Recent money out</div><div className="kpi-value text-[#a3231a]">{money(totalOut)}</div></div>
+            <div className="kpi"><div className="kpi-label">Recent money in</div><div className="kpi-value text-[var(--success)]">{money(totalIn)}</div></div>
+            <div className="kpi"><div className="kpi-label">Recent money out</div><div className="kpi-value text-[var(--danger)]">{money(totalOut)}</div></div>
           </div>
 
           <div className="card">
-            <div className="border-b border-[#e5e2db] px-4 py-3"><h2 className="section-title">Recent movements</h2></div>
+            <div className="border-b border-[var(--line)] px-4 py-3"><h2 className="section-title">Recent movements</h2></div>
             <div className="scroll-x">
               <table className="table">
                 <thead><tr><th>Date</th><th>Account</th><th>Party / note</th><th>Source</th><th className="num">In</th><th className="num">Out</th><th /></tr></thead>
@@ -102,8 +102,8 @@ export default async function PaymentsPage({
                         {t.partyType === "CLIENT" ? cName.get(t.partyId ?? 0) : t.partyType === "SUPPLIER" ? sName.get(t.partyId ?? 0) : t.notes || t.reference || "—"}
                       </td>
                       <td><span className="badge-gray">{t.sourceType || "—"}</span></td>
-                      <td className="num text-[#1f6b33]">{t.direction === "IN" ? fmtPaisa(t.amountPaisa) : ""}</td>
-                      <td className="num text-[#a3231a]">{t.direction === "OUT" ? fmtPaisa(t.amountPaisa) : ""}</td>
+                      <td className="num text-[var(--success)]">{t.direction === "IN" ? fmtPaisa(t.amountPaisa) : ""}</td>
+                      <td className="num text-[var(--danger)]">{t.direction === "OUT" ? fmtPaisa(t.amountPaisa) : ""}</td>
                       <td className="text-right">
                         {t.isVoid ? <span className="badge-red">Void</span> : (
                           <form action={voidPosting}>

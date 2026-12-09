@@ -128,16 +128,7 @@ export async function clientBalance(clientId: number, upTo?: Date) {
 
   const sales = await prisma.directSale.aggregate({
     where: { clientId, isVoid: false, ...(dateFilter ? { date: dateFilter } : {}) },
-    _sum: { duePaisa: true },
-  });
-  const receipts = await prisma.accountTransaction.aggregate({
-    where: {
-      isVoid: false,
-      partyType: "CLIENT",
-      partyId: clientId,
-      ...(dateFilter ? { date: dateFilter } : {}),
-    },
-    _sum: { amountPaisa: true },
+    _sum: { totalPaisa: true },
   });
   // IN = client paid us (reduces), OUT = refund to client (increases)
   const txRows = await prisma.accountTransaction.findMany({
@@ -151,7 +142,6 @@ export async function clientBalance(clientId: number, upTo?: Date) {
   });
   const paidIn = txRows.filter((r) => r.direction === "IN").reduce((a, b) => a + b.amountPaisa, 0);
   const refunded = txRows.filter((r) => r.direction === "OUT").reduce((a, b) => a + b.amountPaisa, 0);
-  void receipts;
 
   const returns = await prisma.materialReturn.aggregate({
     where: { clientId, isVoid: false, ...(dateFilter ? { date: dateFilter } : {}) },
@@ -162,9 +152,13 @@ export async function clientBalance(clientId: number, upTo?: Date) {
     _sum: { amountPaisa: true },
   });
 
+  const opened = client.openingBalanceDate && upTo && client.openingBalanceDate > upTo
+    ? 0
+    : client.openingBalancePaisa;
+
   return (
-    client.openingBalancePaisa +
-    (sales._sum.duePaisa ?? 0) +
+    opened +
+    (sales._sum.totalPaisa ?? 0) +
     refunded -
     paidIn -
     (returns._sum.totalPaisa ?? 0) -
@@ -189,7 +183,11 @@ export async function supplierBalance(supplierId: number, upTo?: Date) {
   });
   const paid = pays.reduce((a, b) => a + b.amountPaisa, 0);
 
-  return supplier.openingBalancePaisa + (grns._sum.totalPaisa ?? 0) - paid;
+  const opened = supplier.openingBalanceDate && upTo && supplier.openingBalanceDate > upTo
+    ? 0
+    : supplier.openingBalancePaisa;
+
+  return opened + (grns._sum.totalPaisa ?? 0) - paid;
 }
 
 /** Delivery person position: positive means we owe the driver. */

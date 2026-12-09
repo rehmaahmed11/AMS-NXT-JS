@@ -28,8 +28,8 @@ export default async function MovementsPage({
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-lg font-bold tracking-tight">Movement ledger</h1>
-          <p className="text-[13px] text-[#6f6a62]">Every in and out, with its cost basis</p>
+          <h1 className="page-title">Movement ledger</h1>
+          <p className="text-[13px] text-[var(--muted)]">Every in and out, with its cost basis</p>
         </div>
         <Link href="/stock" className="btn-ghost">← Stock</Link>
       </div>
@@ -50,13 +50,13 @@ export default async function MovementsPage({
             <tbody>
               {moves.map((m) => (
                 <tr key={m.id}>
-                  <td className="whitespace-nowrap text-[12px] text-[#6f6a62]">{dateLabel(m.date)}</td>
+                  <td className="whitespace-nowrap text-[12px] text-[var(--muted)]">{dateLabel(m.date)}</td>
                   <td className="font-medium">{matName.get(m.materialId) ?? `#${m.materialId}`}</td>
                   <td><span className="badge-gray">{m.kind}</span></td>
-                  <td className="font-mono text-[11px] text-[#6f6a62]">
+                  <td className="font-mono text-[11px] text-[var(--muted)]">
                     {m.sourceType}{m.sourceId ? ` #${m.sourceId}` : ""}
                   </td>
-                  <td className={`num font-semibold ${m.qtyMicro < 0 ? "text-[#a3231a]" : "text-[#1f6b33]"}`}>
+                  <td className={`num font-semibold ${m.qtyMicro < 0 ? "text-[var(--danger)]" : "text-[var(--success)]"}`}>
                     {m.qtyMicro > 0 ? "+" : ""}{fmtMicro(m.qtyMicro, m.unit)}
                   </td>
                   <td className="num">{fmtPaisa(m.ratePaisa)}</td>

@@ -88,8 +88,8 @@ export default async function RegisterPage({
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-lg font-bold tracking-tight">Unified register</h1>
-          <p className="text-[13px] text-[#6f6a62]">
+          <h1 className="page-title">Unified register</h1>
+          <p className="text-[13px] text-[var(--muted)]">
             {dateLabel(from)} → {dateLabel(to)} · {filtered.length} entries
           </p>
         </div>
@@ -108,12 +108,12 @@ export default async function RegisterPage({
       </div>
 
       <div className="grid gap-3 sm:grid-cols-3">
-        <div className="kpi"><div className="kpi-label">Money in</div><div className="kpi-value text-[#1f6b33]">{fmtPaisa(totalIn)}</div></div>
-        <div className="kpi"><div className="kpi-label">Money out</div><div className="kpi-value text-[#a3231a]">{fmtPaisa(totalOut)}</div></div>
+        <div className="kpi"><div className="kpi-label">Money in</div><div className="kpi-value text-[var(--success)]">{fmtPaisa(totalIn)}</div></div>
+        <div className="kpi"><div className="kpi-label">Money out</div><div className="kpi-value text-[var(--danger)]">{fmtPaisa(totalOut)}</div></div>
         <div className="kpi"><div className="kpi-label">Net</div><div className="kpi-value">{fmtPaisa(totalIn - totalOut)}</div></div>
       </div>
 
-      <div className="rounded-lg border border-[#e5e2db] bg-[#faf9f7] px-3 py-2 text-[11px] text-[#6f6a62]">
+      <div className="rounded-lg border border-[var(--line)] bg-[var(--surface-subtle)] px-3 py-2 text-[11px] text-[var(--muted)]">
         Source documents, party obligations, stock movements and money postings are different things. This register
         lists them side by side so they can be read together — never summed as if they were one number.
       </div>
@@ -125,17 +125,17 @@ export default async function RegisterPage({
             <tbody>
               {filtered.map((r, i) => (
                 <tr key={i}>
-                  <td className="whitespace-nowrap text-[12px] text-[#6f6a62]">{dateLabel(r.date)}</td>
+                  <td className="whitespace-nowrap text-[12px] text-[var(--muted)]">{dateLabel(r.date)}</td>
                   <td><span className="badge-gray">{r.kind}</span></td>
                   <td className="font-mono text-[11px]">
                     {r.href ? <Link href={r.href} className="link">{r.ref}</Link> : r.ref}
                   </td>
                   <td className="max-w-[220px] truncate">
                     {r.party}
-                    {r.note ? <span className="text-[11px] text-[#8a857d]"> · {r.note}</span> : null}
+                    {r.note ? <span className="text-[11px] text-[var(--muted)]"> · {r.note}</span> : null}
                   </td>
-                  <td className="num text-[#1f6b33]">{r.inPaisa ? fmtPaisa(r.inPaisa) : ""}</td>
-                  <td className="num text-[#a3231a]">{r.outPaisa ? fmtPaisa(r.outPaisa) : ""}</td>
+                  <td className="num text-[var(--success)]">{r.inPaisa ? fmtPaisa(r.inPaisa) : ""}</td>
+                  <td className="num text-[var(--danger)]">{r.outPaisa ? fmtPaisa(r.outPaisa) : ""}</td>
                 </tr>
               ))}
               {filtered.length === 0 ? <tr><td colSpan={6}><div className="empty">Nothing in this period</div></td></tr> : null}

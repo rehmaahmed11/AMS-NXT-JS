@@ -158,7 +158,7 @@ export default function LineEditor({
                       </select>
                     )}
                     {showStock && m ? (
-                      <div className="mt-1 text-[11px] text-[#8a857d]">
+                      <div className="mt-1 text-[11px] text-[var(--muted)]">
                         In stock:{" "}
                         {stockFor ? fmtMicro(stockFor.qtyMicro, r.unit) : fmtMicro(0, r.unit)}
                         {m.isBagConvertible ? ` · ${m.kgPerBag} kg/bag` : ""}
@@ -176,7 +176,7 @@ export default function LineEditor({
                   </td>
                   <td>
                     {r.isService ? (
-                      <span className="text-[12px] text-[#8a857d]">—</span>
+                      <span className="text-[12px] text-[var(--muted)]">—</span>
                     ) : (
                       <select
                         className="select"
@@ -204,7 +204,7 @@ export default function LineEditor({
                   <td>
                     <button
                       type="button"
-                      className="rounded p-1 text-[#a8a29a] hover:bg-[#fdecea] hover:text-[#a3231a]"
+                      className="rounded p-1 text-[var(--faint)] hover:bg-[var(--danger-soft)] hover:text-[var(--danger)]"
                       onClick={() => setRows((rs) => (rs.length > 1 ? rs.filter((x) => x.key !== r.key) : rs))}
                       aria-label="Remove line"
                     >
@@ -216,8 +216,8 @@ export default function LineEditor({
             })}
           </tbody>
           <tfoot>
-            <tr className="bg-[#faf9f7]">
-              <td colSpan={4} className="px-3 py-2 text-right text-[12px] font-semibold uppercase tracking-wider text-[#6f6a62]">
+            <tr className="bg-[var(--surface-subtle)]">
+              <td colSpan={4} className="px-3 py-2 text-right text-[12px] font-semibold uppercase tracking-wider text-[var(--muted)]">
                 Subtotal
               </td>
               <td className="num px-3 py-2 font-bold">{fmtPaisa(totals.subtotalPaisa)}</td>

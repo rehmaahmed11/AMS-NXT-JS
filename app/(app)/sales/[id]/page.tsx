@@ -37,12 +37,12 @@ export default async function SaleDetail({
       <div className="flex flex-wrap items-start justify-between gap-3 no-print">
         <div>
           <div className="flex items-center gap-2">
-            <Link href="/sales" className="text-[12px] text-[#8a857d] hover:text-[#bf4726]">Sales</Link>
+            <Link href="/sales" className="text-[12px] text-[var(--muted)] hover:text-[var(--brand)]">Sales</Link>
             <span className="text-[#c9c5bc]">/</span>
             <h1 className="font-mono text-lg font-bold tracking-tight">{sale.billNo}</h1>
             {sale.isVoid ? <span className="badge-red">Void</span> : sale.duePaisa > 0 ? <span className="badge-amber">Unpaid</span> : <span className="badge-green">Paid</span>}
           </div>
-          <p className="mt-0.5 text-[13px] text-[#6f6a62]">
+          <p className="mt-0.5 text-[13px] text-[var(--muted)]">
             {dateLabel(sale.date)} · {sale.clientName} · {sale.category.replace("_", " ")}
           </p>
         </div>
@@ -63,13 +63,13 @@ export default async function SaleDetail({
 
       <div className="grid gap-3 sm:grid-cols-4 no-print">
         <div className="kpi"><div className="kpi-label">Bill total</div><div className="kpi-value">{money(sale.totalPaisa)}</div></div>
-        <div className="kpi"><div className="kpi-label">Received</div><div className="kpi-value text-[#1f6b33]">{money(sale.paidNowPaisa)}</div></div>
-        <div className="kpi"><div className="kpi-label">Outstanding</div><div className={`kpi-value ${sale.duePaisa > 0 ? "text-[#a3231a]" : ""}`}>{money(sale.duePaisa)}</div></div>
-        <div className="kpi"><div className="kpi-label">Gross margin</div><div className="kpi-value text-[#1f6b33]">{money(margin)}</div><div className="kpi-sub">{pct(margin, sale.totalPaisa)}% · FIFO cost {money(sale.costPaisa)}</div></div>
+        <div className="kpi"><div className="kpi-label">Received</div><div className="kpi-value text-[var(--success)]">{money(sale.paidNowPaisa)}</div></div>
+        <div className="kpi"><div className="kpi-label">Outstanding</div><div className={`kpi-value ${sale.duePaisa > 0 ? "text-[var(--danger)]" : ""}`}>{money(sale.duePaisa)}</div></div>
+        <div className="kpi"><div className="kpi-label">Gross margin</div><div className="kpi-value text-[var(--success)]">{money(margin)}</div><div className="kpi-sub">{pct(margin, sale.totalPaisa)}% · FIFO cost {money(sale.costPaisa)}</div></div>
       </div>
 
       <div className="card">
-        <div className="border-b border-[#e5e2db] px-4 py-3"><h2 className="section-title">Items</h2></div>
+        <div className="border-b border-[var(--line)] px-4 py-3"><h2 className="section-title">Items</h2></div>
         <div className="scroll-x">
           <table className="table">
             <thead><tr><th>Item</th><th className="num">Qty</th><th className="num">Rate</th><th className="num">Amount</th><th className="num">Cost (FIFO)</th><th className="num">Margin</th></tr></thead>
@@ -80,25 +80,25 @@ export default async function SaleDetail({
                   <td className="num">{it.unit === "SERVICE" ? "—" : fmtMicro(it.qtyMicro, it.unit)}</td>
                   <td className="num">{fmtPaisa(it.ratePaisa)}</td>
                   <td className="num font-semibold">{fmtPaisa(it.amountPaisa)}</td>
-                  <td className="num text-[#6f6a62]">{fmtPaisa(it.costPaisa)}</td>
-                  <td className="num text-[#1f6b33]">{fmtPaisa(it.amountPaisa - it.costPaisa)}</td>
+                  <td className="num text-[var(--muted)]">{fmtPaisa(it.costPaisa)}</td>
+                  <td className="num text-[var(--success)]">{fmtPaisa(it.amountPaisa - it.costPaisa)}</td>
                 </tr>
               ))}
             </tbody>
             <tfoot>
-              <tr className="bg-[#faf9f7]">
-                <td colSpan={3} className="px-3 py-2 text-right text-[12px] uppercase tracking-wider text-[#6f6a62]">Subtotal</td>
+              <tr className="bg-[var(--surface-subtle)]">
+                <td colSpan={3} className="px-3 py-2 text-right text-[12px] uppercase tracking-wider text-[var(--muted)]">Subtotal</td>
                 <td className="num px-3 py-2 font-bold">{fmtPaisa(sale.subtotalPaisa)}</td>
                 <td className="num px-3 py-2">{fmtPaisa(sale.costPaisa)}</td>
                 <td className="num px-3 py-2">{fmtPaisa(sale.subtotalPaisa - sale.costPaisa)}</td>
               </tr>
               {sale.discountPaisa ? (
-                <tr><td colSpan={3} className="px-3 py-1 text-right text-[12px] text-[#6f6a62]">Discount</td><td className="num px-3 py-1 text-[#a3231a]">−{fmtPaisa(sale.discountPaisa)}</td><td colSpan={2} /></tr>
+                <tr><td colSpan={3} className="px-3 py-1 text-right text-[12px] text-[var(--muted)]">Discount</td><td className="num px-3 py-1 text-[var(--danger)]">−{fmtPaisa(sale.discountPaisa)}</td><td colSpan={2} /></tr>
               ) : null}
               {sale.freightPaisa ? (
-                <tr><td colSpan={3} className="px-3 py-1 text-right text-[12px] text-[#6f6a62]">Delivery charge</td><td className="num px-3 py-1">{fmtPaisa(sale.freightPaisa)}</td><td colSpan={2} /></tr>
+                <tr><td colSpan={3} className="px-3 py-1 text-right text-[12px] text-[var(--muted)]">Delivery charge</td><td className="num px-3 py-1">{fmtPaisa(sale.freightPaisa)}</td><td colSpan={2} /></tr>
               ) : null}
-              <tr className="bg-[#1c1a17] text-white"><td colSpan={3} className="px-3 py-2 text-right text-[12px] font-bold uppercase tracking-wider">Bill total</td><td className="num px-3 py-2 font-bold">{fmtPaisa(sale.totalPaisa)}</td><td colSpan={2} /></tr>
+              <tr className="bg-[var(--ink)] text-white"><td colSpan={3} className="px-3 py-2 text-right text-[12px] font-bold uppercase tracking-wider">Bill total</td><td className="num px-3 py-2 font-bold">{fmtPaisa(sale.totalPaisa)}</td><td colSpan={2} /></tr>
             </tfoot>
           </table>
         </div>
@@ -108,7 +108,7 @@ export default async function SaleDetail({
         <div className="card card-pad space-y-3">
           <h2 className="section-title">Take a payment</h2>
           {sale.duePaisa <= 0 || sale.isVoid ? (
-            <p className="text-[13px] text-[#8a857d]">
+            <p className="text-[13px] text-[var(--muted)]">
               {sale.isVoid ? "This bill is void." : "This bill is fully settled."}
             </p>
           ) : (
@@ -141,7 +141,7 @@ export default async function SaleDetail({
         </div>
 
         <div className="card">
-          <div className="border-b border-[#e5e2db] px-4 py-3"><h2 className="section-title">Money movement on this bill</h2></div>
+          <div className="border-b border-[var(--line)] px-4 py-3"><h2 className="section-title">Money movement on this bill</h2></div>
           <table className="table">
             <thead><tr><th>Date</th><th>Type</th><th className="num">Amount</th><th>Status</th></tr></thead>
             <tbody>
@@ -156,7 +156,7 @@ export default async function SaleDetail({
               {payments.length === 0 ? <tr><td colSpan={4}><div className="empty">No money posted against this bill</div></td></tr> : null}
             </tbody>
           </table>
-          <div className="border-t border-[#f0eee9] px-4 py-3 text-[12px] text-[#6f6a62]">
+          <div className="border-t border-[var(--surface-sunken)] px-4 py-3 text-[12px] text-[var(--muted)]">
             {sale.bookingId && booking ? (
               <div>Delivers booking <Link href={`/bookings/${booking.id}`} className="link">{booking.bookingNo}</Link>. The advance is a liability, not revenue.</div>
             ) : null}
@@ -166,7 +166,7 @@ export default async function SaleDetail({
         </div>
       </div>
 
-      <div className="card card-pad text-[12px] text-[#6f6a62] no-print">
+      <div className="card card-pad text-[12px] text-[var(--muted)] no-print">
         <b>Bill identity:</b> {sale.billNo} · issued {dateLabel(sale.date)} · {sale.createdBy || "system"}
         {client ? ` · ${client.name}` : ""}
         {settings?.companyName ? ` · ${settings.companyName}` : ""}

@@ -20,8 +20,8 @@ export default async function NewReturn({ searchParams }: { searchParams: { erro
     <div className="mx-auto max-w-4xl space-y-4">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-lg font-bold tracking-tight">Record a return</h1>
-          <p className="text-[13px] text-[#6f6a62]">
+          <h1 className="page-title">Record a return</h1>
+          <p className="text-[13px] text-[var(--muted)]">
             Return credit, stock coming back and a cash refund are three separate effects.
           </p>
         </div>

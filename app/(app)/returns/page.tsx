@@ -20,8 +20,8 @@ export default async function ReturnsPage({ searchParams }: { searchParams: { ok
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-lg font-bold tracking-tight">Returns</h1>
-          <p className="text-[13px] text-[#6f6a62]">
+          <h1 className="page-title">Returns</h1>
+          <p className="text-[13px] text-[var(--muted)]">
             {live.length} returns · {fmtPaisa(live.reduce((a, b) => a + b.totalPaisa, 0))} credited
           </p>
         </div>
@@ -42,8 +42,8 @@ export default async function ReturnsPage({ searchParams }: { searchParams: { ok
                   <td className="whitespace-nowrap text-[12px]">{dateLabel(r.date)}</td>
                   <td>{r.clientId ? cName.get(r.clientId) ?? "—" : "—"}</td>
                   <td className="num font-semibold">{fmtPaisa(r.totalPaisa)}</td>
-                  <td className="num text-[#6f6a62]">{r.items.length}</td>
-                  <td className="max-w-[180px] truncate text-[#6f6a62]">{r.reason || "—"}</td>
+                  <td className="num text-[var(--muted)]">{r.items.length}</td>
+                  <td className="max-w-[180px] truncate text-[var(--muted)]">{r.reason || "—"}</td>
                 </tr>
               ))}
               {returns.length === 0 ? <tr><td colSpan={6}><div className="empty">No returns yet</div></td></tr> : null}

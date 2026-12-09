@@ -70,12 +70,12 @@ export default function GrnForm({
                 onChange={(e) => setLanded(e.target.value)} placeholder="0.00" />
             </Field>
           </div>
-          {unitCostHint ? <div className="text-[11px] text-[#6f6a62]">{unitCostHint}</div> : null}
+          {unitCostHint ? <div className="text-[11px] text-[var(--muted)]">{unitCostHint}</div> : null}
         </div>
 
         <div className="card card-pad space-y-3">
           <h2 className="section-title">Expensed charges — immediate expense</h2>
-          <p className="text-[12px] text-[#6f6a62]">
+          <p className="text-[12px] text-[var(--muted)]">
             Unloading labour and similar costs hit profit once, at receipt. They never enter stock cost,
             and paying the supplier later is not a second expense.
           </p>
@@ -103,8 +103,8 @@ export default function GrnForm({
         <div className="flex flex-wrap gap-6">
           <div><div className="kpi-label">Goods</div><div className="text-lg font-bold tabular-nums">{fmtPaisa(subtotal)}</div></div>
           <div><div className="kpi-label">Capitalised</div><div className="text-lg font-bold tabular-nums">{fmtPaisa(landedPaisa)}</div></div>
-          <div><div className="kpi-label">Expensed</div><div className="text-lg font-bold tabular-nums text-[#a3231a]">{fmtPaisa(expensePaisa)}</div></div>
-          <div><div className="kpi-label">Supplier credit</div><div className="text-lg font-bold tabular-nums text-[#8f3620]">{fmtPaisa(total)}</div></div>
+          <div><div className="kpi-label">Expensed</div><div className="text-lg font-bold tabular-nums text-[var(--danger)]">{fmtPaisa(expensePaisa)}</div></div>
+          <div><div className="kpi-label">Supplier credit</div><div className="text-lg font-bold tabular-nums text-[var(--brand)]">{fmtPaisa(total)}</div></div>
         </div>
         <div className="flex gap-2">
           <a href="/grn" className="btn-ghost">Cancel</a>

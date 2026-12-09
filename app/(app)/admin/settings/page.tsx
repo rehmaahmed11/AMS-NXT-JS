@@ -15,8 +15,8 @@ export default async function SettingsPage({ searchParams }: { searchParams: { o
     <div className="mx-auto max-w-3xl space-y-4">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-lg font-bold tracking-tight">Company settings</h1>
-          <p className="text-[13px] text-[#6f6a62]">These print on every bill and QR link</p>
+          <h1 className="page-title">Company settings</h1>
+          <p className="text-[13px] text-[var(--muted)]">These print on every bill and QR link</p>
         </div>
         <Link href="/admin/users" className="btn-ghost">← Users</Link>
       </div>
@@ -45,7 +45,7 @@ export default async function SettingsPage({ searchParams }: { searchParams: { o
         <label className="flex items-center gap-2 text-[13px]">
           <input type="checkbox" name="allowNegativeStock" defaultChecked={s?.allowNegativeStock ?? false} className="h-4 w-4" /> Allow selling below zero stock
         </label>
-        <div className="rounded-lg bg-[#faf9f7] p-3 text-[11px] text-[#6f6a62] sm:col-span-2">
+        <div className="rounded-lg bg-[var(--surface-subtle)] p-3 text-[11px] text-[var(--muted)] sm:col-span-2">
           Negative stock hides a real problem. Leave it off and receive goods before selling them —
           the counter will tell you exactly what is short.
         </div>

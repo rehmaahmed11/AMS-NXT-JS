@@ -34,8 +34,8 @@ export default async function PayablesPage({
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-lg font-bold tracking-tight">Purchase payables</h1>
-          <p className="text-[13px] text-[#6f6a62]">{money(totalPayable)} owed across {withBal.filter((s) => s.balance > 0).length} suppliers</p>
+          <h1 className="page-title">Purchase payables</h1>
+          <p className="text-[13px] text-[var(--muted)]">{money(totalPayable)} owed across {withBal.filter((s) => s.balance > 0).length} suppliers</p>
         </div>
         <Link href="/grn" className="btn-ghost">← GRNs</Link>
       </div>
@@ -45,15 +45,15 @@ export default async function PayablesPage({
 
       <div className="grid gap-4 lg:grid-cols-[1fr_360px]">
         <div className="card">
-          <div className="border-b border-[#e5e2db] px-4 py-3"><h2 className="section-title">Supplier balances</h2></div>
+          <div className="border-b border-[var(--line)] px-4 py-3"><h2 className="section-title">Supplier balances</h2></div>
           <div className="scroll-x">
             <table className="table">
               <thead><tr><th>Supplier</th><th className="num">Payable</th><th /></tr></thead>
               <tbody>
                 {withBal.map((s) => (
-                  <tr key={s.id} className={selectedId === s.id ? "bg-[#fbe4da]/40" : ""}>
-                    <td><Link href={`/suppliers/${s.id}`} className="font-medium hover:text-[#bf4726]">{s.name}</Link></td>
-                    <td className="num font-semibold">{s.balance > 0 ? <span className="text-[#a3231a]">{fmtPaisa(s.balance)}</span> : <span className="text-[#8a857d]">0.00</span>}</td>
+                  <tr key={s.id} className={selectedId === s.id ? "bg-[var(--brand-soft)]/40" : ""}>
+                    <td><Link href={`/suppliers/${s.id}`} className="font-medium hover:text-[var(--brand)]">{s.name}</Link></td>
+                    <td className="num font-semibold">{s.balance > 0 ? <span className="text-[var(--danger)]">{fmtPaisa(s.balance)}</span> : <span className="text-[var(--muted)]">0.00</span>}</td>
                     <td className="text-right"><Link href={`/grn/payables?supplier=${s.id}`} className="btn-ghost btn-sm">Select</Link></td>
                   </tr>
                 ))}
@@ -95,14 +95,14 @@ export default async function PayablesPage({
           <Field label="Reference"><input name="reference" className="input" placeholder="Cheque / FT no." /></Field>
           <Field label="Notes"><input name="notes" className="input" /></Field>
           <SubmitButton pendingText="Posting…">Post payment</SubmitButton>
-          <p className="text-[11px] text-[#8a857d]">
+          <p className="text-[11px] text-[var(--muted)]">
             A supplier payment settles an obligation. It is not a second expense.
           </p>
         </form>
       </div>
 
       <div className="card">
-        <div className="border-b border-[#e5e2db] px-4 py-3"><h2 className="section-title">Recent supplier payments</h2></div>
+        <div className="border-b border-[var(--line)] px-4 py-3"><h2 className="section-title">Recent supplier payments</h2></div>
         <div className="scroll-x">
           <table className="table">
             <thead><tr><th>Date</th><th>Supplier</th><th className="hidden sm:table-cell">Method</th><th className="hidden md:table-cell">Reference</th><th className="num">Amount</th><th /></tr></thead>
@@ -112,7 +112,7 @@ export default async function PayablesPage({
                   <td className="whitespace-nowrap text-[12px]">{dateLabel(p.date)}</td>
                   <td>{supName.get(p.supplierId) ?? "—"}</td>
                   <td className="hidden sm:table-cell"><span className="badge-gray">{p.method}</span></td>
-                  <td className="hidden md:table-cell font-mono text-[11px] text-[#6f6a62]">{p.reference || "—"}</td>
+                  <td className="hidden md:table-cell font-mono text-[11px] text-[var(--muted)]">{p.reference || "—"}</td>
                   <td className="num font-semibold">{fmtPaisa(p.amountPaisa)}</td>
                   <td className="text-right">
                     <form action={voidSupplierPayment}>

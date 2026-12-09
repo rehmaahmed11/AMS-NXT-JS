@@ -2,7 +2,8 @@
 
 import { useFormStatus } from "react-dom";
 import Link from "next/link";
-import { useEffect, useState, useRef } from "react";
+import { AlertCircle, CheckCircle2, Loader2, Search, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 
 export function SubmitButton({
   children,
@@ -21,10 +22,12 @@ export function SubmitButton({
       type="submit"
       className={className}
       disabled={pending}
+      aria-busy={pending}
       onClick={(e) => {
         if (confirm && !window.confirm(confirm)) e.preventDefault();
       }}
     >
+      {pending ? <Loader2 size={15} className="animate-spin" /> : null}
       {pending ? pendingText : children}
     </button>
   );
@@ -45,14 +48,19 @@ export function Field({
     <div className={className}>
       <label className="label">{label}</label>
       {children}
-      {hint ? <p className="mt-1 text-[11px] text-[#8a857d]">{hint}</p> : null}
+      {hint ? <p className="mt-1.5 text-[11px] leading-4 text-[var(--muted)]">{hint}</p> : null}
     </div>
   );
 }
 
 export function Banner({ kind, children }: { kind: "error" | "ok"; children: React.ReactNode }) {
   if (!children) return null;
-  return <div className={kind === "error" ? "error-box" : "ok-box"}>{children}</div>;
+  const Icon = kind === "error" ? AlertCircle : CheckCircle2;
+  return (
+    <div className={kind === "error" ? "error-box" : "ok-box"} role={kind === "error" ? "alert" : "status"}>
+      <Icon size={16} className="mt-0.5 shrink-0" />{children}
+    </div>
+  );
 }
 
 export function Badge({ tone, children }: { tone: string; children: React.ReactNode }) {
@@ -72,26 +80,47 @@ export function Modal({
   children: React.ReactNode;
   wide?: boolean;
 }) {
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
       if (e.key === "Escape") onClose();
+      if (e.key === "Tab" && dialogRef.current) {
+        const focusable = dialogRef.current.querySelectorAll<HTMLElement>('button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), a[href], [tabindex="0"]');
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last?.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first?.focus(); }
+      }
     }
-    if (open) document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
+    if (open) {
+      document.addEventListener("keydown", onKey);
+      const previous = document.activeElement as HTMLElement | null;
+      document.body.style.overflow = "hidden";
+      closeRef.current?.focus();
+      return () => {
+        document.removeEventListener("keydown", onKey);
+        document.body.style.overflow = "";
+        previous?.focus();
+      };
+    }
   }, [open, onClose]);
 
   if (!open) return null;
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/40 p-4 sm:p-8">
+    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-[#0b1512]/50 p-4 backdrop-blur-[2px] sm:p-8" onMouseDown={onClose}>
       <div
-        className={`card w-full ${wide ? "max-w-4xl" : "max-w-lg"} shadow-2xl`}
-        onClick={(e) => e.stopPropagation()}
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label={title}
+        className={`card w-full shadow-2xl ${wide ? "max-w-4xl" : "max-w-lg"}`}
+        onMouseDown={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between border-b border-[#e5e2db] px-5 py-3">
-          <h3 className="text-sm font-bold">{title}</h3>
-          <button onClick={onClose} className="rounded p-1 text-[#8a857d] hover:bg-[#f4f2ee]">
-            ✕
-          </button>
+        <div className="flex items-center justify-between border-b border-[var(--line)] px-5 py-4">
+          <h3 className="text-[14px] font-semibold tracking-tight">{title}</h3>
+          <button ref={closeRef} onClick={onClose} className="flex h-7 w-7 items-center justify-center rounded-md text-[var(--muted)] hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)]" aria-label="Close dialog"><X size={16} /></button>
         </div>
         <div className="p-5">{children}</div>
       </div>
@@ -111,14 +140,14 @@ export function SearchBox({
   return (
     <div className="relative">
       <input
-        className="input pl-8"
+        className="input pl-9"
         value={value}
         placeholder={placeholder}
+        aria-label={placeholder}
         onChange={(e) => onChange(e.target.value)}
       />
-      <span className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-[#a8a29a]">
-        ⌕
-      </span>
+      <Search size={15} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--faint)]" />
+      {value ? <button type="button" onClick={() => onChange("")} className="absolute right-2 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded text-[var(--muted)] hover:bg-[var(--surface-sunken)]" aria-label="Clear search"><X size={13} /></button> : null}
     </div>
   );
 }
@@ -153,29 +182,22 @@ export function Tabs({
   base: string;
 }) {
   return (
-    <div className="flex flex-wrap gap-1 border-b border-[#e5e2db]">
-      {tabs.map((t) => {
-        const on = t.key === active;
+    <nav aria-label="Record views" className="flex flex-wrap gap-1 overflow-x-auto border-b border-[var(--line)]">
+      {tabs.map((tab) => {
+        const on = tab.key === active;
         return (
           <Link
-            key={t.key}
-            href={`${base}${base.includes("?") ? "&" : "?"}tab=${t.key}`}
-            className={`-mb-px border-b-2 px-3 py-2 text-sm font-semibold transition ${
-              on
-                ? "border-[#bf4726] text-[#bf4726]"
-                : "border-transparent text-[#6f6a62] hover:text-[#1c1a17]"
-            }`}
+            key={tab.key}
+            href={`${base}${base.includes("?") ? "&" : "?"}tab=${tab.key}`}
+            aria-current={on ? "page" : undefined}
+            className={`-mb-px whitespace-nowrap border-b-2 px-3 py-2.5 text-[12px] font-semibold transition-colors ${on ? "border-[var(--brand)] text-[var(--brand)]" : "border-transparent text-[var(--muted)] hover:border-[var(--line-strong)] hover:text-[var(--ink)]"}`}
           >
-            {t.label}
-            {typeof t.count === "number" ? (
-              <span className="ml-1.5 rounded-full bg-[#f0eeea] px-1.5 py-0.5 text-[11px] text-[#5d5851]">
-                {t.count}
-              </span>
-            ) : null}
+            {tab.label}
+            {typeof tab.count === "number" ? <span className="ml-1.5 rounded-full bg-[var(--surface-sunken)] px-1.5 py-0.5 text-[10px] text-[var(--muted)]">{tab.count}</span> : null}
           </Link>
         );
       })}
-    </div>
+    </nav>
   );
 }
 
@@ -186,9 +208,8 @@ export function Money({ paisa, className = "" }: { paisa: number; className?: st
   const r = Math.floor(abs / 100);
   const c = abs % 100;
   return (
-    <span className={`tabular-nums ${neg ? "text-[#a3231a]" : ""} ${className}`}>
-      {neg ? "−" : ""}
-      {r.toLocaleString("en-PK")}.{String(c).padStart(2, "0")}
+    <span className={`tabular-nums ${neg ? "text-[var(--danger)]" : ""} ${className}`}>
+      {neg ? "−" : ""}{r.toLocaleString("en-PK")}.{String(c).padStart(2, "0")}
     </span>
   );
 }

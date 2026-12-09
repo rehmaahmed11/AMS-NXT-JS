@@ -25,8 +25,8 @@ export default async function BillsPage({
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-lg font-bold tracking-tight">Bills &amp; printing</h1>
-          <p className="text-[13px] text-[#6f6a62]">
+          <h1 className="page-title">Bills &amp; printing</h1>
+          <p className="text-[13px] text-[var(--muted)]">
             {countOf.get("PENDING") ?? 0} awaiting print · {countOf.get("PRINTED") ?? 0} printed · {all} total
           </p>
         </div>
@@ -57,7 +57,7 @@ export default async function BillsPage({
             <tbody>
               {pending.map((b) => (
                 <tr key={b.id}>
-                  <td className="text-[12px] text-[#8a857d]">{b.entrySeq}</td>
+                  <td className="text-[12px] text-[var(--muted)]">{b.entrySeq}</td>
                   <td className="font-mono text-[12px]">
                     {b.sourceModule === "sales" ? (
                       <Link href={`/sales/${b.sourceId}`} className="link">{b.sourceBillNo}</Link>

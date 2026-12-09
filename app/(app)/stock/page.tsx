@@ -48,8 +48,8 @@ export default async function StockPage({
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-lg font-bold tracking-tight">Stock summary</h1>
-          <p className="text-[13px] text-[#6f6a62]">
+          <h1 className="page-title">Stock summary</h1>
+          <p className="text-[13px] text-[var(--muted)]">
             {rows.length} material-unit positions · every unit is its own dimension
           </p>
         </div>
@@ -74,7 +74,7 @@ export default async function StockPage({
       </div>
 
       <div className="card">
-        <div className="border-b border-[#e5e2db] px-4 py-3"><h2 className="section-title">On hand by unit</h2></div>
+        <div className="border-b border-[var(--line)] px-4 py-3"><h2 className="section-title">On hand by unit</h2></div>
         <div className="scroll-x">
           <table className="table">
             <thead>
@@ -97,10 +97,10 @@ export default async function StockPage({
                       {below ? <span className="badge-red ml-1.5">Low</span> : null}
                     </td>
                     <td><span className="badge-gray">{r.unit}</span></td>
-                    <td className={`num font-semibold ${r.qtyMicro < 0 ? "text-[#a3231a]" : ""}`}>
+                    <td className={`num font-semibold ${r.qtyMicro < 0 ? "text-[var(--danger)]" : ""}`}>
                       {fmtMicro(r.qtyMicro, r.unit)}
                     </td>
-                    <td className="hidden sm:table-cell num text-[#6f6a62]">
+                    <td className="hidden sm:table-cell num text-[var(--muted)]">
                       {r.layers.map((l) => (
                         <div key={l.id} className="text-[11px]">
                           {fmtMicro(l.qtyRemainingMicro)} @ {fmtPaisa(l.unitCostPaisa)}
@@ -108,8 +108,8 @@ export default async function StockPage({
                       ))}
                       {r.layers.length === 0 ? "—" : null}
                     </td>
-                    <td className="hidden md:table-cell text-[12px] text-[#6f6a62]">{r.lastMove ? dateLabel(r.lastMove) : "—"}</td>
-                    <td className="num text-[12px] text-[#8a857d]">
+                    <td className="hidden md:table-cell text-[12px] text-[var(--muted)]">{r.lastMove ? dateLabel(r.lastMove) : "—"}</td>
+                    <td className="num text-[12px] text-[var(--muted)]">
                       {r.material && r.material.minStockMicro > 0 ? fmtMicro(r.material.minStockMicro) : "—"}
                     </td>
                   </tr>
@@ -123,7 +123,7 @@ export default async function StockPage({
 
       <div className="card card-pad">
         <h2 className="section-title mb-2">How stock value is decided</h2>
-        <ul className="space-y-1 text-[12px] text-[#6f6a62]">
+        <ul className="space-y-1 text-[12px] text-[var(--muted)]">
           <li>• Every receipt creates a cost layer at <b>rate + its share of capitalised landed charges</b>.</li>
           <li>• Issues consume the oldest layer first, so profit uses real historic cost, not today&apos;s price.</li>
           <li>• Expensed GRN charges never enter these layers — they hit profit at receipt.</li>

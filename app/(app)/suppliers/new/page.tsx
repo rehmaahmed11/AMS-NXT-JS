@@ -11,7 +11,7 @@ export default async function NewSupplier() {
   return (
     <div className="mx-auto max-w-3xl space-y-4">
       <div className="flex items-center justify-between">
-        <h1 className="text-lg font-bold tracking-tight">New supplier</h1>
+        <h1 className="page-title">New supplier</h1>
         <Link href="/suppliers" className="btn-ghost">← Back</Link>
       </div>
       <SupplierForm action={saveSupplier} today={dateInput(new Date())} initial={{ isActive: true }} />

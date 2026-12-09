@@ -5,16 +5,23 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ink: "#0f172a",
+        ink: "#17211e",
+        muted: "#68746f",
+        canvas: "#f4f5f1",
+        forest: {
+          50: "#edf5f1", 100: "#d7e9e0", 200: "#afd2c3",
+          300: "#7fb6a2", 400: "#4f9781", 500: "#2f7d64",
+          600: "#1f6f5c", 700: "#185a4b", 800: "#16483c", 900: "#123a30",
+        },
+        // Legacy semantic alias kept for existing screens.
         brick: {
-          50: "#fdf3ef", 100: "#fbe4da", 200: "#f6c7b3",
-          300: "#efa084", 400: "#e67a55", 500: "#d95d33",
-          600: "#bf4726", 700: "#9a3720", 800: "#7a2e1e",
-          900: "#61281c",
+          50: "#edf5f1", 100: "#d7e9e0", 200: "#afd2c3",
+          300: "#7fb6a2", 400: "#4f9781", 500: "#2f7d64",
+          600: "#1f6f5c", 700: "#185a4b", 800: "#16483c", 900: "#123a30",
         },
       },
       fontFamily: {
-        sans: ["Inter", "system-ui", "Segoe UI", "sans-serif"],
+        sans: ["Inter Variable", "Inter", "system-ui", "Segoe UI", "sans-serif"],
         mono: ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
       },
     },

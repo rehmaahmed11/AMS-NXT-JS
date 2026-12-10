@@ -3,23 +3,15 @@ import { notFound } from "next/navigation";
 import { prisma } from "@/lib/db";
 import { pageUser } from "@/lib/guard";
 import { clientBalance } from "@/lib/ledger";
+import { buildClientLedgerRows, type ClientLedgerRow } from "@/lib/client-ledger";
 import { fmtPaisa, money } from "@/lib/money";
 import { dateInput, dateLabel } from "@/lib/helpers";
 import { Banner } from "@/components/ui";
 import { saveClient, toggleClient } from "../actions";
 import ClientForm from "../ClientForm";
 
+import CsrfInput from "@/components/CsrfInput";
 export const dynamic = "force-dynamic";
-
-type LedgerRow = {
-  date: Date;
-  kind: string;
-  ref: string;
-  debit: number; // increases what client owes
-  credit: number; // decreases
-  href?: string;
-  note?: string;
-};
 
 export default async function ClientDetail({
   params,
@@ -34,98 +26,36 @@ export default async function ClientDetail({
   if (!client) notFound();
 
   const cats = await prisma.clientCategory.findMany({ orderBy: { name: "asc" } });
-  const [sales, txs, returns, waives, bookings, promises] = await Promise.all([
+  const [sales, txs, returns, waives, bookings, promises, advanceApplications] = await Promise.all([
     prisma.directSale.findMany({ where: { clientId: id }, orderBy: { date: "asc" } }),
     prisma.accountTransaction.findMany({
       where: { partyType: "CLIENT", partyId: id },
       orderBy: { date: "asc" },
     }),
+
     prisma.materialReturn.findMany({ where: { clientId: id } }),
     prisma.waiveOff.findMany({ where: { clientId: id } }),
     prisma.booking.findMany({ where: { clientId: id }, orderBy: { date: "asc" } }),
+
     prisma.paymentPromise.findMany({ where: { clientId: id }, orderBy: { dueAt: "desc" }, take: 5 }),
+    prisma.bookingAdvanceAllocation.findMany({
+      where: { booking: { clientId: id } },
+      orderBy: { date: "asc" },
+    }),
   ]);
 
   const balance = await clientBalance(id);
 
   // ── build the ledger ──
-  const rows: LedgerRow[] = [];
-
-  if (client.openingBalancePaisa !== 0) {
-    rows.push({
-      date: client.openingBalanceDate ?? client.createdAt,
-      kind: "Opening",
-      ref: "—",
-      debit: client.openingBalancePaisa > 0 ? client.openingBalancePaisa : 0,
-      credit: client.openingBalancePaisa < 0 ? -client.openingBalancePaisa : 0,
-    });
-  }
-
-  for (const s of sales) {
-    if (s.isVoid) continue;
-    rows.push({
-      date: s.date,
-      kind: `Sale (${s.category.replace("_", " ")})`,
-      ref: s.billNo,
-      debit: s.totalPaisa,
-      credit: 0,
-      href: `/sales/${s.id}`,
-    });
-    if (s.paidNowPaisa > 0) {
-      // the cash side is already in txs below; nothing to add here
-    }
-  }
-
-  for (const b of bookings) {
-    if (b.status === "CANCELLED") continue;
-    rows.push({
-      date: b.date,
-      kind: "Booking (not revenue)",
-      ref: b.bookingNo,
-      debit: 0,
-      credit: 0,
-      href: `/bookings/${b.id}`,
-      note: `Advance ${fmtPaisa(b.advancePaisa)} held`,
-    });
-  }
-
-  for (const r of returns) {
-    if (r.isVoid) continue;
-    rows.push({
-      date: r.date,
-      kind: "Return credit",
-      ref: r.returnNo,
-      debit: 0,
-      credit: r.totalPaisa,
-      href: `/returns/${r.id}`,
-    });
-  }
-
-  for (const w of waives) {
-    rows.push({
-      date: w.date,
-      kind: "Waive off",
-      ref: w.reason || "—",
-      debit: 0,
-      credit: w.amountPaisa,
-    });
-  }
-
-  for (const t of txs) {
-    if (t.isVoid) continue;
-    // Booking advances and sale receipts both land here; direction decides the effect
-    const isReceipt = t.direction === "IN";
-    rows.push({
-      date: t.date,
-      kind: `${isReceipt ? "Receipt" : "Refund"} · ${t.sourceType.replace("_", " ")}`,
-      ref: t.reference || `#${t.id}`,
-      debit: isReceipt ? 0 : t.amountPaisa,
-      credit: isReceipt ? t.amountPaisa : 0,
-      note: t.notes,
-    });
-  }
-
-  rows.sort((a, b) => a.date.getTime() - b.date.getTime());
+  const rows: ClientLedgerRow[] = buildClientLedgerRows({
+    client,
+    sales,
+    txs,
+    returns,
+    waives,
+    bookings,
+    advanceApplications,
+  });
 
   let running = 0;
   const withRunning = rows.map((r) => {
@@ -169,6 +99,7 @@ export default async function ClientDetail({
             Edit
           </Link>
           <form action={toggleClient}>
+      <CsrfInput />
             <input type="hidden" name="id" value={id} />
             <button className={client.isActive ? "btn-ghost btn-sm" : "btn-primary btn-sm"}>
               {client.isActive ? "Suspend" : "Restore"}

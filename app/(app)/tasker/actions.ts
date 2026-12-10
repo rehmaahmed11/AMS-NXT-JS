@@ -27,7 +27,7 @@ const FLOW: Record<string, string[]> = {
 
 export async function createTask(fd: FormData) {
   let user;
-  try { user = await writeUser("tasker"); }
+  try { user = await writeUser("tasker", fd); }
   catch (e) { back("/tasker", "error", (e as Error).message); }
   if (user.role !== "ADMIN" && user.role !== "ROOT")
     back("/tasker", "error", "Only administrators can create tasks.");
@@ -80,7 +80,7 @@ export async function createTask(fd: FormData) {
 
 export async function advanceTask(fd: FormData) {
   let user;
-  try { user = await writeUser("tasker"); }
+  try { user = await writeUser("tasker", fd); }
   catch (e) { back("/tasker", "error", (e as Error).message); }
 
   const id = int(fd, "id");
@@ -115,7 +115,7 @@ export async function advanceTask(fd: FormData) {
 
 export async function cancelTask(fd: FormData) {
   let user;
-  try { user = await writeUser("tasker"); }
+  try { user = await writeUser("tasker", fd); }
   catch (e) { back("/tasker", "error", (e as Error).message); }
   if (user.role !== "ADMIN" && user.role !== "ROOT")
     back("/tasker", "error", "Only administrators can cancel tasks.");
@@ -140,7 +140,7 @@ export async function cancelTask(fd: FormData) {
 
 export async function deleteTask(fd: FormData) {
   let user;
-  try { user = await writeUser("tasker"); }
+  try { user = await writeUser("tasker", fd); }
   catch (e) { back("/tasker", "error", (e as Error).message); }
   if (user.role !== "ADMIN" && user.role !== "ROOT")
     back("/tasker", "error", "Only administrators can delete tasks.");
@@ -166,7 +166,7 @@ export async function deleteTask(fd: FormData) {
 
 export async function resetDeadline(fd: FormData) {
   let user;
-  try { user = await writeUser("tasker"); }
+  try { user = await writeUser("tasker", fd); }
   catch (e) { back("/tasker", "error", (e as Error).message); }
   const id = int(fd, "id");
   const t = await prisma.taskerTask.findUnique({ where: { id } });

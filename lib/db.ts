@@ -1,5 +1,6 @@
 import { PrismaClient } from "@prisma/client";
 import { PrismaD1 } from "@prisma/adapter-d1";
+import { createLocalClient } from "./prisma-client";
 
 declare global {
   interface CloudflareEnv {
@@ -19,9 +20,7 @@ function isCloudflareRuntime() {
 }
 
 function createLocalPrisma() {
-  return new PrismaClient({
-    log: process.env.NODE_ENV === "development" ? ["error", "warn"] : ["error"],
-  });
+  return createLocalClient();
 }
 
 async function createD1Prisma() {

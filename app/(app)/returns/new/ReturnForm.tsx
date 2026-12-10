@@ -1,25 +1,40 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { fmtPaisa, toPaisa } from "@/lib/money";
 import { Field, SubmitButton } from "@/components/ui";
 import LineEditor, { type MaterialOpt } from "@/components/LineEditor";
 import { createReturn } from "../actions";
 
+import CsrfInput from "@/components/CsrfInput";
 export default function ReturnForm({
-  clients, accounts, sales, materials, today,
+  clients, accounts, sales, materials, services, today,
 }: {
   clients: { id: number; name: string }[];
   accounts: { id: number; name: string; kind: string }[];
   sales: { id: number; billNo: string; clientId: number | null; clientName: string }[];
   materials: MaterialOpt[];
+  services: { id: number; name: string; ratePaisa: number }[];
   today: string;
 }) {
   const [subtotal, setSubtotal] = useState(0);
   const [refund, setRefund] = useState("");
+  const catalog = useMemo(() => [
+    ...materials,
+    ...services.map((service) => ({
+      id: service.id,
+      serviceName: service.name,
+      name: service.name,
+      unit: "SERVICE",
+      ratePaisa: service.ratePaisa,
+      isBagConvertible: false,
+      kgPerBag: 0,
+    })),
+  ], [materials, services]);
 
   return (
     <form action={createReturn} className="space-y-4">
+      <CsrfInput />
       <div className="card card-pad grid gap-4 sm:grid-cols-3">
         <Field label="Client">
           <select name="clientId" className="select" defaultValue="">
@@ -38,7 +53,8 @@ export default function ReturnForm({
 
       <div className="card card-pad space-y-3">
         <h2 className="section-title">Returned items</h2>
-        <LineEditor materials={materials} onTotals={(t) => setSubtotal(t.subtotalPaisa)} />
+        <LineEditor materials={catalog} allowService onTotals={(t) => setSubtotal(t.subtotalPaisa)} />
+        <p className="text-[11px] text-[var(--muted)]">Credit is calculated from the original supplied line and its discount, not the rate typed here. Select the original bill for service returns.</p>
       </div>
 
       <div className="grid gap-4 lg:grid-cols-2">

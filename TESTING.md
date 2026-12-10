@@ -19,14 +19,16 @@ npx tsx prisma/seed.ts
 
 npx tsx scripts/verify.mjs
 npx tsx scripts/fifo-test.mjs
+npx tsx scripts/accounting-test.mjs
 ```
 
 Expected results:
 
 | Suite | Expected |
 |---|---:|
-| `verify.mjs` | 18 passed, 0 failed |
+| `verify.mjs` | 19 passed, 0 failed |
 | `fifo-test.mjs` | 12 passed, 0 failed |
+| `accounting-test.mjs` | 29 passed, 0 failed |
 
 Start the app against the same database:
 
@@ -46,9 +48,9 @@ Expected results:
 
 | Suite | Expected |
 |---|---:|
-| `ui-flow.mjs` | 9 passed, 0 failed |
+| `ui-flow.mjs` | 14 passed, 0 failed |
 | `perms-test.mjs` | 11 passed, 0 failed |
-| `full-chain.mjs` | 28 passed, 0 failed |
+| `full-chain.mjs` | 53 passed, 0 failed |
 
 Finally, rerun the invariant check after the mutating end-to-end chain:
 
@@ -60,7 +62,7 @@ Static and production-build checks:
 
 ```bash
 npx tsc --noEmit --pretty false --incremental false
-DATABASE_URL="file:$PWD/prisma/ams-test.db" npm run build:next
+DATABASE_URL="file:$PWD/prisma/ams-test.db" npm run build
 ```
 
 ## 2. Demo logins
@@ -128,6 +130,8 @@ Sign in as `admin` and exercise these flows in order.
 3. Confirm no cash is paid out.
 4. Record a separate return with a cash refund.
 5. Confirm both the return credit and the refund are posted as separate effects.
+6. Open the return from the client ledger or money register and confirm `/returns?open=<id>` shows its detail card.
+7. Confirm the client statement closing balance matches the client KPI after the return.
 
 ### Cement conversion
 

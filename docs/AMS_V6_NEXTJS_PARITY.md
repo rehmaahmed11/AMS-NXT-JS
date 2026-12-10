@@ -52,7 +52,7 @@ Do not treat the current Cloudflare deployment as a production accounting replac
 | API route handlers | 2 | `POST /api/login`, `POST /api/logout` |
 | Server-action files | 15 | Includes `app/login/actions.ts` |
 | Exported server actions | 61 | Excludes the two API route handlers |
-| Prisma models | 97 | Includes audit, import, backup, compatibility and unused models |
+| Prisma models | 107 | Includes audit, import, backup, compatibility and unused models |
 | Module permission keys | 20 | `none/read/write`; ROOT and ADMIN implicitly write |
 | Python reference route rules | 665 | Live Flask map; includes aliases and disabled compatibility routes |
 | Python reference tables | 99 | Runtime SQLAlchemy inspection |
@@ -64,9 +64,9 @@ The matrix in §4 tracks 225 requirements:
 
 | Status | Count |
 |---|---:|
-| Implemented | 12 |
+| Implemented | 18 |
 | Partial | 62 |
-| Missing | 121 |
+| Missing | 115 |
 | Broken | 28 |
 | Blocked | 1 |
 | Disabled-by-design | 1 |
@@ -74,10 +74,10 @@ The matrix in §4 tracks 225 requirements:
 | Severity | Count |
 |---|---:|
 | P0 — Blocker | 26 |
-| P1 — Critical | 113 |
-| P2 — High | 62 |
+| P1 — Critical | 108 |
+| P2 — High | 61 |
 | P3 — Medium | 12 |
-| No severity (aligned/disabled) | 12 |
+| No severity (aligned/disabled) | 18 |
 
 These counts measure source-derived requirements, not screens. One screen can satisfy several requirements or violate several at once.
 
@@ -279,7 +279,7 @@ A P0 item blocks production accounting use even if its screen renders successful
 | GRN-08 | Paid-charge and billing-route safeguards | Missing | P1 | No charge payment linkage/validation. |
 | GRN-09 | Supplier expense payment oldest-charge-first | Missing | P1 | No GRN expense payment action. |
 | GRN-10 | Exact obligation or oldest-first split vouchers | Broken | P1 | `paySupplier()` accepts arbitrary amount and optional GRN; no obligation allocation. |
-| GRN-11 | Excess requires explicit advance | Missing | P1 | No payable/advance validation. |
+| GRN-11 | Excess requires explicit advance | Implemented | — | `paySupplier()` rejects non-advance over-settlement; advances allocate oldest-first to later GRNs without new cash. |
 | GRN-12 | Services/Open Cement rejected | Partial | P1 | Action requires active material but no service/Open Cement type check. |
 | GRN-13 | Legacy landed-rate fallback | Missing | P2 | No legacy costing mode. |
 | GRN-14 | GRN consumption read-only projection | Missing | P2 | No consumption report/API. |
@@ -307,13 +307,13 @@ A P0 item blocks production accounting use even if its screen renders successful
 
 | ID | Requirement | Status | Severity | Current evidence / gap |
 |---|---|---|---|---|
-| DEL-01 | Driver balance = opening + rent − settlements | Partial | P1 | `driverBalance()` uses rent/payment aggregates but ignores opening date cutoff and waive-offs. |
-| DEL-02 | Rent grouping/per-allocation/per-driver payments | Partial | P2 | Manual rent and driver payment exist; no allocation/group workflow. |
-| DEL-03 | FIFO payment allocations | Missing | P1 | No driver payment allocation table/actions. |
-| DEL-04 | Idempotency/revision/liquidity/period guards | Missing | P1 | Only generic posting/liquidity. |
-| DEL-05 | Waive-off cannot create credit | Missing | P1 | No driver waive-off workflow. |
-| DEL-06 | Payment edit/void/delete reversal | Missing | P1 | No driver payment edit/void action. |
-| DEL-07 | Driver waive-off P&L gain | Missing | P2 | P&L does not include driver waive-offs. |
+| DEL-01 | Driver balance = opening + rent − settlements | Implemented | — | `driverBalanceTx()` applies the opening-date cutoff and subtracts active payments and waive-offs. |
+| DEL-02 | Rent grouping/per-allocation/per-driver payments | Partial | P2 | Per-driver rent and FIFO allocations exist; there is no multi-rent grouping workflow. |
+| DEL-03 | FIFO payment allocations | Implemented | — | `DriverPaymentAllocation` and `allocateDriverSettlementTx()` settle opening balance and rents oldest-first. |
+| DEL-04 | Idempotency/revision/liquidity/period guards | Partial | P1 | Replay, revision, void and liquidity guards exist; dedicated accounting-period locks are still absent. |
+| DEL-05 | Waive-off cannot create credit | Implemented | — | Driver waive-offs are capped at the outstanding obligation and allocated FIFO. |
+| DEL-06 | Payment edit/void/delete reversal | Implemented | — | Payment revision voids the old cash posting and allocations before posting the replacement; void restores obligations. |
+| DEL-07 | Driver waive-off P&L gain | Implemented | — | `lib/pnl.ts` includes active driver waive-offs as a non-cash gain. |
 
 ### 4.11 Cash flow and reconciliation
 
@@ -584,7 +584,7 @@ There are 61 exported actions in 15 `actions.ts` files. The two API route POST h
 
 ### 7.1 Logical model assessment
 
-The source has 99 tables and the target has 97 models, but the counts are not evidence of near-parity. After normalizing naming and aliases:
+The source has 99 tables and the target has 107 models, but the counts are not evidence of near-parity. After normalizing naming and aliases:
 
 - Python `payment` has **no dedicated target model**; target represents money in `AccountTransaction` and sale/supplier/driver rows.
 - Python `entry` has **no dedicated target model**; target uses `StockMovement`.

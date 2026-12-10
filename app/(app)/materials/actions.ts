@@ -14,7 +14,7 @@ function back(path: string, kind: "ok" | "error", msg: string): never {
 
 export async function saveMaterial(fd: FormData) {
   let user;
-  try { user = await writeUser("materials"); }
+  try { user = await writeUser("materials", fd); }
   catch (e) { back("/materials", "error", (e as Error).message); }
 
   const id = Number(fd.get("id") || 0);
@@ -32,7 +32,18 @@ export async function saveMaterial(fd: FormData) {
     kgPerBag: int(fd, "kgPerBag", 50) || 50,
     minStockMicro: toMicro(str(fd, "minStock")),
     isActive: fd.get("isActive") === null ? true : bool(fd, "isActive"),
+    isService: bool(fd, "isService"),
+    sourceMaterialId: int(fd, "sourceMaterialId") || null,
   };
+  if (data.isService) back("/materials", "error", "Use the Services catalogue for non-stock services.");
+  if (data.sourceMaterialId === id) back("/materials", "error", "A material cannot be its own open-cement output.");
+  if (data.sourceMaterialId) {
+    const source = await prisma.material.findUnique({ where: { id: data.sourceMaterialId } });
+    if (!source || source.isService || !source.isActive || source.unit !== "KG")
+      back("/materials", "error", "The open-cement output must be an active KG stock material.");
+  }
+  if (data.isBagConvertible && !data.sourceMaterialId)
+    back("/materials", "error", "Link an active KG open-cement material before enabling bag conversion.");
 
   const dup = await prisma.material.findFirst({ where: { name, id: { not: id || undefined } } });
   if (dup) back("/materials", "error", `A material called "${name}" already exists.`);
@@ -51,7 +62,7 @@ export async function saveMaterial(fd: FormData) {
 
 export async function toggleMaterial(fd: FormData) {
   let user;
-  try { user = await writeUser("materials"); }
+  try { user = await writeUser("materials", fd); }
   catch (e) { back("/materials", "error", (e as Error).message); }
   const id = Number(fd.get("id"));
   const m = await prisma.material.findUnique({ where: { id } });
@@ -64,7 +75,7 @@ export async function toggleMaterial(fd: FormData) {
 
 export async function saveMaterialCategory(fd: FormData) {
   let user;
-  try { user = await writeUser("materials"); }
+  try { user = await writeUser("materials", fd); }
   catch (e) { back("/materials/categories", "error", (e as Error).message); }
   const name = str(fd, "name");
   if (!name) back("/materials/categories", "error", "Category name is required.");
@@ -77,7 +88,7 @@ export async function saveMaterialCategory(fd: FormData) {
 
 export async function saveService(fd: FormData) {
   let user;
-  try { user = await writeUser("materials"); }
+  try { user = await writeUser("materials", fd); }
   catch (e) { back("/materials/services", "error", (e as Error).message); }
   const id = Number(fd.get("id") || 0);
   const name = str(fd, "name");
@@ -90,7 +101,7 @@ export async function saveService(fd: FormData) {
 }
 
 export async function toggleService(fd: FormData) {
-  try { await writeUser("materials"); } catch (e) { back("/materials/services", "error", (e as Error).message); }
+  try { await writeUser("materials", fd); } catch (e) { back("/materials/services", "error", (e as Error).message); }
   const id = Number(fd.get("id"));
   const s = await prisma.service.findUnique({ where: { id } });
   if (!s) back("/materials/services", "error", "Service not found.");

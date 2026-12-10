@@ -2,6 +2,7 @@
 
 import { Field, SubmitButton } from "@/components/ui";
 
+import CsrfInput from "@/components/CsrfInput";
 type Cat = { id: number; name: string };
 
 export default function ClientForm({
@@ -30,6 +31,7 @@ export default function ClientForm({
   const i = initial ?? {};
   return (
     <form action={action} className="card card-pad space-y-4">
+      <CsrfInput />
       {i.id ? <input type="hidden" name="id" value={i.id} /> : null}
 
       <div className="grid gap-4 sm:grid-cols-2">

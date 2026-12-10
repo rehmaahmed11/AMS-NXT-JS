@@ -4,6 +4,7 @@ import { pageUser } from "@/lib/guard";
 import { Banner, Field, SubmitButton } from "@/components/ui";
 import { saveSettings } from "../actions";
 
+import CsrfInput from "@/components/CsrfInput";
 export const dynamic = "force-dynamic";
 
 export default async function SettingsPage({ searchParams }: { searchParams: { ok?: string; error?: string } }) {
@@ -27,6 +28,7 @@ export default async function SettingsPage({ searchParams }: { searchParams: { o
       {!isAdmin ? <div className="error-box">Administrators only.</div> : null}
 
       <form action={saveSettings} className="card card-pad grid gap-4 sm:grid-cols-2">
+      <CsrfInput />
         <Field label="Company name *" className="sm:col-span-2"><input name="companyName" className="input" defaultValue={s?.companyName} required /></Field>
         <Field label="Tagline" className="sm:col-span-2"><input name="tagline" className="input" defaultValue={s?.tagline} /></Field>
         <Field label="Address" className="sm:col-span-2"><input name="address" className="input" defaultValue={s?.address} /></Field>

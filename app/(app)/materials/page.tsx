@@ -6,16 +6,18 @@ import { fmtMicro } from "@/lib/units";
 import { Banner } from "@/components/ui";
 import { saveMaterial, toggleMaterial } from "./actions";
 
+import CsrfInput from "@/components/CsrfInput";
 export const dynamic = "force-dynamic";
 
 export default async function MaterialsPage({
   searchParams,
 }: { searchParams: { ok?: string; error?: string; edit?: string } }) {
   await pageUser("materials");
-  const [materials, cats, moves] = await Promise.all([
+  const [materials, cats, moves, outputMaterials] = await Promise.all([
     prisma.material.findMany({ orderBy: { name: "asc" } }),
     prisma.materialCategory.findMany({ orderBy: { name: "asc" } }),
     prisma.stockMovement.findMany({ select: { materialId: true, unit: true, qtyMicro: true } }),
+    prisma.material.findMany({ where: { unit: "KG", isService: false, isActive: true }, orderBy: { name: "asc" } }),
   ]);
   const catName = new Map(cats.map((c) => [c.id, c.name]));
   const onHand = new Map<string, number>();
@@ -77,6 +79,7 @@ export default async function MaterialsPage({
                         <div className="flex justify-end gap-1">
                           <Link href={`/materials?edit=${m.id}`} className="btn-ghost btn-sm">Edit</Link>
                           <form action={toggleMaterial}>
+      <CsrfInput />
                             <input type="hidden" name="id" value={m.id} />
                             <button className="btn-ghost btn-sm">{m.isActive ? "Suspend" : "Restore"}</button>
                           </form>
@@ -94,6 +97,7 @@ export default async function MaterialsPage({
         <div className="card card-pad h-fit">
           <h2 className="section-title mb-3">{editing ? `Edit: ${editing.name}` : "Add material"}</h2>
           <form action={saveMaterial} className="space-y-3">
+      <CsrfInput />
             {editing ? <input type="hidden" name="id" value={editing.id} /> : null}
             <div>
               <label className="label">Name *</label>
@@ -135,6 +139,13 @@ export default async function MaterialsPage({
               <div className="mt-2">
                 <label className="label">KG per bag</label>
                 <input name="kgPerBag" className="input num" inputMode="numeric" defaultValue={editing?.kgPerBag ?? 50} />
+              </div>
+              <div className="mt-2">
+                <label className="label">Open cement output material</label>
+                <select name="sourceMaterialId" className="select" defaultValue={editing?.sourceMaterialId ?? ""}>
+                  <option value="">— required for conversion —</option>
+                  {outputMaterials.filter((material) => material.id !== editing?.id).map((material) => <option key={material.id} value={material.id}>{material.name}</option>)}
+                </select>
               </div>
             </div>
             <label className="flex items-center gap-2 text-[13px]">

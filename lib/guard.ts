@@ -1,4 +1,4 @@
-import { headers, cookies } from "next/headers";
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { getCurrentUser, signCsrf, safeEqual, CSRF_COOKIE, CurrentUser } from "./auth";
 import { levelFor, canEdit, canView, parsePerms, PermLevel } from "./perms";
@@ -23,12 +23,12 @@ export async function pageUser(module?: string): Promise<CurrentUser> {
 }
 
 /** For server actions: throw if the user may not WRITE this module. */
-export async function writeUser(module: string): Promise<CurrentUser> {
+export async function writeUser(module: string, fd?: FormData): Promise<CurrentUser> {
   const u = await getCurrentUser();
   if (!u) throw new AppError("Your session expired. Sign in again.", 401);
   const lvl = levelFor(u.role, parsePerms(u.permsJson), u.isReadOnly, module);
   if (!canEdit(lvl)) throw new AppError("You do not have write access to this module.", 403);
-  await assertCsrf();
+  await assertCsrf(fd, u.sid);
   return u;
 }
 
@@ -40,7 +40,7 @@ export async function readUser(module: string): Promise<CurrentUser> {
   return u;
 }
 
-export async function adminUser(module?: string): Promise<CurrentUser> {
+export async function adminUser(module?: string, fd?: FormData): Promise<CurrentUser> {
   const u = await getCurrentUser();
   if (!u) throw new AppError("Your session expired. Sign in again.", 401);
   if (u.role !== "ADMIN" && u.role !== "ROOT")
@@ -49,29 +49,21 @@ export async function adminUser(module?: string): Promise<CurrentUser> {
     const lvl = levelFor(u.role, parsePerms(u.permsJson), u.isReadOnly, module);
     if (!canEdit(lvl)) throw new AppError("Read-only mode is on.", 403);
   }
-  await assertCsrf();
+  await assertCsrf(fd, u.sid);
   return u;
 }
 
-/** Double-submit CSRF: cookie value must equal the submitted hidden field. */
-export async function assertCsrf() {
+/** Double-submit CSRF: the submitted field must match the session-bound cookie. */
+export async function assertCsrf(fd?: FormData, sid?: string) {
   const jar = cookies();
   const cookieVal = jar.get(CSRF_COOKIE)?.value || "";
-  let formVal = "";
-  try {
-    const h = headers();
-    const ct = h.get("content-type") || "";
-    if (ct.includes("application/x-www-form-urlencoded") || ct.includes("multipart/form-data")) {
-      // Server actions receive the full POST body; hidden fields are not parsed here,
-      // so we rely on the double-submit cookie plus the same-site cookie policy.
-      formVal = cookieVal;
-    }
-  } catch {
-    formVal = cookieVal;
-  }
+  const formVal = String(fd?.get("_csrf") || "");
   if (!cookieVal) throw new AppError("Missing security token. Reload the page.", 403);
+  if (!formVal) throw new AppError("Missing security token. Reload the page.", 403);
   if (!safeEqual(cookieVal, formVal))
     throw new AppError("Security token mismatch. Reload the page.", 403);
+  if (sid && !safeEqual(cookieVal, signCsrf(sid)))
+    throw new AppError("Security token is not valid for this session. Sign in again.", 403);
 }
 
 export function csrfToken(sid: string) {

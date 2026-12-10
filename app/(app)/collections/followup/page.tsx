@@ -5,6 +5,7 @@ import { dateLabel } from "@/lib/helpers";
 import { Banner, Field, SubmitButton } from "@/components/ui";
 import { createFollowupTab, addFollowupNote, deleteFollowupNote } from "../actions";
 
+import CsrfInput from "@/components/CsrfInput";
 export const dynamic = "force-dynamic";
 
 export default async function FollowupPage({
@@ -25,14 +26,16 @@ export default async function FollowupPage({
     const allow = JSON.parse(t.allowlist || "[]") as string[];
     return allow.includes(user.username);
   });
-  const activeTabId = Number(searchParams.tab || 0) || (visibleTabs[0]?.id ?? 0);
+  const requestedTabId = Number(searchParams.tab || 0);
+  const activeTab = visibleTabs.find((t) => t.id === requestedTabId);
+  const inaccessibleTab = Boolean(requestedTabId && !activeTab);
+  const activeTabId = activeTab?.id ?? (requestedTabId ? -1 : (visibleTabs[0]?.id ?? -1));
 
   const notes = await prisma.clientFollowupNote.findMany({
-    where: activeTabId ? { tabId: activeTabId } : {},
+    where: { tabId: activeTabId },
     orderBy: { createdAt: "desc" },
     take: 100,
   });
-  const activeTab = visibleTabs.find((t) => t.id === activeTabId);
 
   return (
     <div className="space-y-4">
@@ -47,7 +50,7 @@ export default async function FollowupPage({
       </div>
 
       <Banner kind="ok">{searchParams.ok}</Banner>
-      <Banner kind="error">{searchParams.error}</Banner>
+      <Banner kind="error">{searchParams.error || (inaccessibleTab ? "That follow-up tab does not exist or is not shared with you." : "")}</Banner>
 
       <div className="flex flex-wrap gap-1">
         {visibleTabs.map((t) => (
@@ -56,6 +59,7 @@ export default async function FollowupPage({
           </Link>
         ))}
         <form action={createFollowupTab} className="ml-auto flex gap-1">
+      <CsrfInput />
           <input name="name" className="input input-sm h-8 w-40 text-[12px]" placeholder="New tab" />
           <label className="flex items-center gap-1 text-[11px] text-[var(--muted)]">
             <input type="checkbox" name="isPrivate" className="h-3.5 w-3.5" defaultChecked /> private
@@ -67,6 +71,7 @@ export default async function FollowupPage({
       <div className="grid gap-4 lg:grid-cols-[1fr_340px]">
         <div className="space-y-3">
           <form action={addFollowupNote} className="card card-pad space-y-3">
+      <CsrfInput />
             <h2 className="section-title">Add a note{activeTab ? ` · ${activeTab.name}` : ""}</h2>
             <input type="hidden" name="tabId" value={activeTabId || ""} />
             <div className="grid gap-3 sm:grid-cols-2">
@@ -93,6 +98,7 @@ export default async function FollowupPage({
                     <div className="mt-1 text-[11px] text-[var(--muted)]">{n.addedBy} · {dateLabel(n.createdAt)}</div>
                   </div>
                   <form action={deleteFollowupNote}>
+      <CsrfInput />
                     <input type="hidden" name="id" value={n.id} />
                     <button className="text-[11px] text-[var(--faint)] hover:text-[var(--danger)]">delete</button>
                   </form>

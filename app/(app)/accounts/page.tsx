@@ -7,6 +7,7 @@ import { dateInput, dateLabel } from "@/lib/helpers";
 import { Banner, Field, SubmitButton } from "@/components/ui";
 import { saveAccount, toggleAccount, reconcileAccount } from "./actions";
 
+import CsrfInput from "@/components/CsrfInput";
 export const dynamic = "force-dynamic";
 
 export default async function AccountsPage({
@@ -21,9 +22,9 @@ export default async function AccountsPage({
   ]);
   const withBal = await Promise.all(accounts.map(async (a) => ({ ...a, balance: await accountBalance(prisma as never, a.id) })));
   const editing = searchParams.edit ? accounts.find((a) => a.id === Number(searchParams.edit)) : null;
-  const cashTotal = withBal.filter((a) => a.kind === "CASH").reduce((s, a) => s + a.balance, 0);
-  const bankTotal = withBal.filter((a) => a.kind === "BANK").reduce((s, a) => s + a.balance, 0);
-  const catName = new Map(cats.map((c) => [c.id, c.name]));
+  const operating = withBal.filter((a) => a.role === "OPERATING");
+  const cashTotal = operating.filter((a) => a.kind === "CASH").reduce((s, a) => s + a.balance, 0);
+  const bankTotal = operating.filter((a) => a.kind === "BANK").reduce((s, a) => s + a.balance, 0);
   const accName = new Map(accounts.map((a) => [a.id, a.name]));
 
   return (
@@ -61,10 +62,10 @@ export default async function AccountsPage({
                       <Link href={`/accounts/ledger/${a.id}`} className="font-medium hover:text-[var(--brand)]">{a.name}</Link>
                       {a.number ? <div className="font-mono text-[11px] text-[var(--muted)]">{a.number}</div> : null}
                     </td>
-                    <td><span className={a.kind === "CASH" ? "badge-brick" : "badge-blue"}>{a.kind}</span></td>
+                    <td><span className={a.kind === "CASH" ? "badge-brick" : a.kind === "BANK" ? "badge-blue" : "badge-gray"}>{a.role === "OPERATING" ? a.kind : a.role.replace("_", " ")}</span></td>
                     <td className="num font-semibold">{a.balance < 0 ? <span className="text-[var(--danger)]">{fmtPaisa(a.balance)}</span> : fmtPaisa(a.balance)}</td>
                     <td>{a.isActive ? <span className="badge-green">Active</span> : <span className="badge-gray">Suspended</span>}</td>
-                    <td className="text-right"><Link href={`/accounts?edit=${a.id}`} className="btn-ghost btn-sm">Edit</Link></td>
+                    <td className="text-right">{a.role === "OPERATING" ? <Link href={`/accounts?edit=${a.id}`} className="btn-ghost btn-sm">Edit</Link> : <span className="badge-gray">Reserved</span>}</td>
                   </tr>
                 ))}
                 {withBal.length === 0 ? <tr><td colSpan={5}><div className="empty">No accounts yet</div></td></tr> : null}
@@ -75,6 +76,7 @@ export default async function AccountsPage({
 
         <div className="space-y-4">
           <form action={saveAccount} className="card card-pad space-y-3">
+      <CsrfInput />
             <h2 className="section-title">{editing ? `Edit: ${editing.name}` : "Add account"}</h2>
             {editing ? <input type="hidden" name="id" value={editing.id} /> : null}
             <Field label="Name *"><input name="name" className="input" defaultValue={editing?.name} required /></Field>
@@ -96,11 +98,12 @@ export default async function AccountsPage({
           </form>
 
           <form action={reconcileAccount} className="card card-pad space-y-3">
+      <CsrfInput />
             <h2 className="section-title">Reconcile an account</h2>
             <Field label="Account *">
               <select name="accountId" className="select" required defaultValue="">
                 <option value="">— pick —</option>
-                {withBal.filter((a) => a.isActive).map((a) => <option key={a.id} value={a.id}>{a.name} · book {fmtPaisa(a.balance)}</option>)}
+                {operating.filter((a) => a.isActive).map((a) => <option key={a.id} value={a.id}>{a.name} · book {fmtPaisa(a.balance)}</option>)}
               </select>
             </Field>
             <Field label="Actual counted (Rs) *"><input name="actual" className="input num" inputMode="decimal" required /></Field>
@@ -120,11 +123,11 @@ export default async function AccountsPage({
               {recents.map((r) => (
                 <tr key={r.id}>
                   <td className="text-[12px]">{dateLabel(r.date)}</td>
-                  <td>{accName.get(r.accountId)} {catName.get(0) ?? ""}</td>
+                  <td>{accName.get(r.accountId)}</td>
                   <td className="num">{fmtPaisa(r.bookPaisa)}</td>
                   <td className="num">{fmtPaisa(r.actualPaisa)}</td>
                   <td className={`num font-semibold ${r.differencePaisa < 0 ? "text-[var(--danger)]" : r.differencePaisa > 0 ? "text-[var(--success)]" : ""}`}>{fmtPaisa(r.differencePaisa)}</td>
-                  <td>{r.status === "RESOLVED" ? <span className="badge-green">Matched</span> : <span className="badge-amber">Open</span>}</td>
+                  <td>{r.differencePaisa === 0 ? <span className="badge-green">Matched</span> : <span className="badge-blue">Adjusted</span>}</td>
                 </tr>
               ))}
               {recents.length === 0 ? <tr><td colSpan={6}><div className="empty">No reconciliations yet</div></td></tr> : null}

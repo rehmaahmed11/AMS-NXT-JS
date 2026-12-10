@@ -7,11 +7,11 @@ import { Field, SubmitButton } from "@/components/ui";
 import LineEditor, { newLine, type MaterialOpt } from "@/components/LineEditor";
 import { createGrn } from "../actions";
 
+import CsrfInput from "@/components/CsrfInput";
 export default function GrnForm({
-  suppliers, accounts, materials, today, defaultSupplierId,
+  suppliers, materials, today, defaultSupplierId,
 }: {
   suppliers: { id: number; name: string; openingBalancePaisa: number }[];
-  accounts: { id: number; name: string; kind: string }[];
   materials: MaterialOpt[];
   today: string;
   defaultSupplierId: string;
@@ -23,7 +23,8 @@ export default function GrnForm({
 
   const landedPaisa = toPaisa(landed);
   const expensePaisa = toPaisa(expense);
-  const total = subtotal + landedPaisa;
+  const [supplierBilled, setSupplierBilled] = useState(false);
+  const total = subtotal + landedPaisa + (supplierBilled ? expensePaisa : 0);
 
   const unitCostHint = (() => {
     if (!subtotal || !landedPaisa) return null;
@@ -33,6 +34,7 @@ export default function GrnForm({
 
   return (
     <form action={createGrn} className="space-y-4">
+      <CsrfInput />
       <div className="card card-pad grid gap-4 sm:grid-cols-4">
         <Field label="Supplier *">
           <select name="supplierId" className="select" required defaultValue={defaultSupplierId}>
@@ -74,10 +76,10 @@ export default function GrnForm({
         </div>
 
         <div className="card card-pad space-y-3">
-          <h2 className="section-title">Expensed charges — immediate expense</h2>
+          <h2 className="section-title">Expensed charges — no stock cost</h2>
           <p className="text-[12px] text-[var(--muted)]">
-            Unloading labour and similar costs hit profit once, at receipt. They never enter stock cost,
-            and paying the supplier later is not a second expense.
+            These costs hit profit once and never enter stock cost. A GRN never pays a supplier.
+            Only supplier-billed charges increase the payable; pay your own bill separately in Cash flow.
           </p>
           <div className="grid grid-cols-2 gap-3">
             <Field label="Charge label"><input name="expenseLabel" className="input" defaultValue="Unloading" /></Field>
@@ -85,12 +87,10 @@ export default function GrnForm({
               <input name="expenseCharge" className="input num" inputMode="decimal" value={expense}
                 onChange={(e) => setExpense(e.target.value)} placeholder="0.00" />
             </Field>
-            <Field label="Pay from account" className="col-span-2">
-              <select name="expenseAccountId" className="select" defaultValue="">
-                <option value="">— only needed if amount is set —</option>
-                {accounts.map((a) => <option key={a.id} value={a.id}>{a.name} ({a.kind})</option>)}
-              </select>
-            </Field>
+            <label className="col-span-2 flex items-start gap-2 text-[12px]">
+              <input type="checkbox" name="expenseSupplierBilled" checked={supplierBilled} onChange={(e) => setSupplierBilled(e.target.checked)} className="mt-0.5 h-4 w-4" />
+              <span><b>Billed by this supplier.</b> Include it in the GRN payable. Leave unchecked for a separate operating expense.</span>
+            </label>
           </div>
         </div>
       </div>

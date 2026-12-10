@@ -83,6 +83,18 @@ export function allocateProportionally(totalPaisa: number, weights: number[]): n
   return out;
 }
 
+/** Prorate a paisa total by an integer part/whole ratio, half-up. */
+export function proratePaisa(totalPaisa: number, part: number, whole: number): number {
+  if (!whole || !part) return 0;
+  const n = BigInt(Math.trunc(totalPaisa)) * BigInt(Math.trunc(part));
+  const d = BigInt(Math.trunc(whole));
+  const neg = n < 0n;
+  const a = neg ? -n : n;
+  let q = a / d;
+  if ((a % d) * 2n >= d) q += 1n;
+  return Number(neg ? -q : q);
+}
+
 export function sumPaisa(values: number[]): number {
   return values.reduce((a, b) => a + Math.trunc(b || 0), 0);
 }

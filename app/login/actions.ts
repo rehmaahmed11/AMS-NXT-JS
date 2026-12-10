@@ -3,7 +3,8 @@
 import { redirect } from "next/navigation";
 import { cookies } from "next/headers";
 import { prisma } from "@/lib/db";
-import { hashPassword, verifyPassword, newSid, SESSION_COOKIE, CSRF_COOKIE, signCsrf } from "@/lib/auth";
+import { hashPassword, verifyPassword, newSid, SESSION_COOKIE, CSRF_COOKIE, signCsrf, sessionTtlSeconds, authCookieOptions } from "@/lib/auth";
+import { assertLoginAllowed, clearLoginFailures, loginKey, recordLoginFailure } from "@/lib/login-throttle";
 
 export async function loginAction(fd: FormData) {
   const username = String(fd.get("username") || "").trim().toLowerCase();
@@ -13,18 +14,29 @@ export async function loginAction(fd: FormData) {
     redirect("/login?error=" + encodeURIComponent("Enter your username and password."));
   }
 
+  const throttleKey = await loginKey(username);
+  try {
+    await assertLoginAllowed(throttleKey);
+  } catch (e) {
+    redirect("/login?error=" + encodeURIComponent((e as Error).message));
+  }
   const user = await prisma.user.findUnique({ where: { username } });
   if (!user || !verifyPassword(password, user.passwordHash)) {
+    await recordLoginFailure(throttleKey);
     redirect("/login?error=" + encodeURIComponent("Wrong username or password."));
   }
   if (!user.isActive) {
+    await recordLoginFailure(throttleKey);
     redirect("/login?error=" + encodeURIComponent("This account is suspended. Contact the administrator."));
   }
 
+  const settings = await prisma.settings.findUnique({ where: { id: 1 } });
+  const ttl = sessionTtlSeconds(settings?.sessionHours);
   const sid = newSid();
   await prisma.session.create({
-    data: { sid, userId: user.id, lastSeenAt: new Date() },
+    data: { sid, userId: user.id, lastSeenAt: new Date(), expiresAt: new Date(Date.now() + ttl * 1000) },
   });
+  await clearLoginFailures(throttleKey);
   await prisma.user.update({ where: { id: user.id }, data: { lastLoginAt: new Date() } });
   await prisma.activitySession.create({
     data: { activitySid: sid, username: user.username, userId: user.id, startedAt: new Date() },
@@ -34,18 +46,8 @@ export async function loginAction(fd: FormData) {
   });
 
   const jar = cookies();
-  jar.set(SESSION_COOKIE, sid, {
-    httpOnly: true,
-    sameSite: "lax",
-    path: "/",
-    maxAge: 60 * 60 * 12,
-  });
-  jar.set(CSRF_COOKIE, signCsrf(sid), {
-    httpOnly: false,
-    sameSite: "lax",
-    path: "/",
-    maxAge: 60 * 60 * 12,
-  });
+  jar.set(SESSION_COOKIE, sid, authCookieOptions(ttl));
+  jar.set(CSRF_COOKIE, signCsrf(sid), { ...authCookieOptions(ttl), httpOnly: false });
 
   redirect("/");
 }

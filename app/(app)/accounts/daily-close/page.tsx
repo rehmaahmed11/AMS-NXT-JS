@@ -5,8 +5,9 @@ import { accountBalance } from "@/lib/ledger";
 import { fmtPaisa, money } from "@/lib/money";
 import { dateInput, dateLabel } from "@/lib/helpers";
 import { Banner, Field, SubmitButton } from "@/components/ui";
-import { closeDay, resolveDifference, lockDay } from "./actions";
+import { closeDay, resolveDifference, lockDay, unlockDay } from "./actions";
 
+import CsrfInput from "@/components/CsrfInput";
 export const dynamic = "force-dynamic";
 
 export default async function DailyClosePage({
@@ -16,12 +17,13 @@ export default async function DailyClosePage({
   const day = searchParams.date ? new Date(searchParams.date) : new Date();
 
   const [accounts, diffs, locks, positions] = await Promise.all([
-    prisma.account.findMany({ where: { isActive: true }, orderBy: { name: "asc" } }),
+    prisma.account.findMany({ where: { isActive: true, role: "OPERATING" }, orderBy: { name: "asc" } }),
     prisma.cashDayDifference.findMany({ orderBy: [{ positionDate: "desc" }, { id: "desc" }], take: 30 }),
     prisma.cashDayLock.findMany({ orderBy: { lockDate: "desc" }, take: 10 }),
     prisma.cashDayAccountPosition.findMany({ orderBy: [{ positionDate: "desc" }], take: 30 }),
   ]);
-  const withBal = await Promise.all(accounts.map(async (a) => ({ ...a, balance: await accountBalance(prisma as never, a.id) })));
+  const dayEnd = new Date(day.getTime() + 864e5 - 1);
+  const withBal = await Promise.all(accounts.map(async (a) => ({ ...a, balance: await accountBalance(prisma as never, a.id, dayEnd) })));
   const aName = new Map(accounts.map((a) => [a.id, a.name]));
   const openDiffs = diffs.filter((d) => d.status === "OPEN");
   const totalShort = openDiffs.filter((d) => d.kind === "SHORT").reduce((a, b) => a + b.amountPaisa, 0);
@@ -49,6 +51,7 @@ export default async function DailyClosePage({
       <div className="grid gap-4 lg:grid-cols-[360px_1fr]">
         <div className="space-y-4">
           <form action={closeDay} className="card card-pad space-y-3">
+      <CsrfInput />
             <h2 className="section-title">Close a day</h2>
             <Field label="Date *"><input type="date" name="date" className="input" defaultValue={dateInput(day)} required /></Field>
             <Field label="Account *">
@@ -65,6 +68,7 @@ export default async function DailyClosePage({
           </form>
 
           <form action={lockDay} className="card card-pad space-y-3">
+      <CsrfInput />
             <h2 className="section-title">Lock a day</h2>
             <Field label="Date *"><input type="date" name="date" className="input" defaultValue={dateInput(day)} required /></Field>
             <Field label="Notes"><input name="notes" className="input" /></Field>
@@ -89,6 +93,7 @@ export default async function DailyClosePage({
                       <td className="text-right">
                         {d.status === "OPEN" ? (
                           <form action={resolveDifference}>
+      <CsrfInput />
                             <input type="hidden" name="id" value={d.id} />
                             <input type="hidden" name="accountId" value={d.accountId} />
                             <button className="btn-ghost btn-sm">Post adjustment</button>
@@ -128,7 +133,11 @@ export default async function DailyClosePage({
                 {locks.map((l) => (
                   <div key={l.id} className="flex items-center justify-between px-4 py-2">
                     <span className="text-[12px]">{dateLabel(l.lockDate)}</span>
-                    <span className="text-[11px] text-[var(--muted)]">{l.lockedBy}</span>
+                    <div className="flex items-center gap-2">
+                      <span className="text-[11px] text-[var(--muted)]">{l.lockedBy}</span>
+                      <form action={unlockDay}>
+      <CsrfInput /><input type="hidden" name="date" value={dateInput(l.lockDate)} /><button className="btn-ghost btn-sm">Unlock</button></form>
+                    </div>
                   </div>
                 ))}
                 {locks.length === 0 ? <div className="empty">No locked days</div> : null}

@@ -6,7 +6,32 @@ import { prisma } from "./db";
 export const SESSION_COOKIE = "ams_sid";
 export const CSRF_COOKIE = "ams_csrf";
 
-const SECRET = process.env.SESSION_SECRET || "dev-only-change-me-ams-v6";
+const developmentSecret = randomBytes(32).toString("hex");
+
+function sessionSecret(): string {
+  const configured = process.env.SESSION_SECRET?.trim();
+  if (configured) return configured;
+  if (process.env.NODE_ENV === "production") {
+    throw new Error("SESSION_SECRET must be configured before authentication can be used in production.");
+  }
+  return developmentSecret;
+}
+
+export function sessionTtlSeconds(configuredHours?: number): number {
+  const hours = Number(configuredHours ?? process.env.SESSION_TTL_HOURS ?? 12);
+  const safeHours = Number.isFinite(hours) ? Math.min(168, Math.max(1, hours)) : 12;
+  return Math.trunc(safeHours * 3600);
+}
+
+export function authCookieOptions(maxAge: number) {
+  return {
+    httpOnly: true,
+    sameSite: "lax" as const,
+    secure: process.env.COOKIE_SECURE === "1" || (process.env.COOKIE_SECURE !== "0" && process.env.NODE_ENV === "production"),
+    path: "/",
+    maxAge,
+  };
+}
 
 export function hashPassword(plain: string): string {
   return bcrypt.hashSync(plain, 10);
@@ -25,7 +50,7 @@ export function newSid(): string {
 }
 
 export function signCsrf(sid: string): string {
-  return createHmac("sha256", SECRET).update(sid).digest("hex");
+  return createHmac("sha256", sessionSecret()).update(sid).digest("hex");
 }
 
 export function safeEqual(a: string, b: string): boolean {
@@ -57,9 +82,9 @@ export async function getCurrentUser(): Promise<CurrentUser | null> {
   });
   if (!session || session.endedAt) return null;
 
-  const hours = 12;
   const ageMs = Date.now() - session.createdAt.getTime();
-  if (ageMs > hours * 3600_000) return null;
+  if (session.expiresAt && session.expiresAt.getTime() <= Date.now()) return null;
+  if (!session.expiresAt && ageMs > sessionTtlSeconds() * 1000) return null;
 
   if (!session.user.isActive) return null;
 

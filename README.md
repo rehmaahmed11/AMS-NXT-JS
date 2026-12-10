@@ -123,7 +123,7 @@ discloses any line that was issued without a recorded cost.
 
 - **Client balance** = opening + billed sales − receipts + refunds − return credits − waive-offs
 - **Supplier balance** = opening + GRN totals − payments
-- **Driver balance** = opening + rent owed − payments
+- **Driver balance** = opening + rent owed − payments − waive-offs
 - **Account balance** = opening + money in − money out (voided postings excluded)
 
 Every money movement goes through one function (`lib/ledger.ts → postMoney`) which refuses to
@@ -148,16 +148,17 @@ npx prisma db push --force-reset
 npx tsx prisma/seed.ts
 
 # 2. Domain and cost-engine checks
-npx tsx scripts/verify.mjs      # 18 checks: arithmetic, ledgers, stock, bookings, audit
-npx tsx scripts/fifo-test.mjs   # 12 checks: FIFO ordering, shortfalls, conversion, guards
+npx tsx scripts/verify.mjs        # 19 checks: arithmetic, ledgers, statements, stock, bookings, audit
+npx tsx scripts/fifo-test.mjs     # 12 checks: FIFO ordering, shortfalls, conversion, guards
+npx tsx scripts/accounting-test.mjs # 29 checks: reconciliation, replay, advances, driver FIFO, P&L
 
 # 3. Start the app against the same test database
-npm run dev
+DATABASE_URL="file:$PWD/prisma/ams-test.db" npm run dev
 
 # 4. In another terminal
-npx tsx scripts/ui-flow.mjs     #  9 checks: auth gates and all 48 screens render
-npx tsx scripts/perms-test.mjs  # 11 checks: restricted-user enforcement
-npx tsx scripts/full-chain.mjs  # 28 checks: real server actions end to end
+npx tsx scripts/ui-flow.mjs       # 14 checks: auth gates, all 48 screens, accounting views, return links
+npx tsx scripts/perms-test.mjs    # 11 checks: restricted-user enforcement
+DATABASE_URL="file:$PWD/prisma/ams-test.db" npx tsx scripts/full-chain.mjs # 53 checks: real server actions end to end
 ```
 
 `full-chain.mjs` and `ui-flow.mjs` drive the running app the way a browser does — they post real
@@ -205,7 +206,7 @@ lib/
   seq.ts            document numbering per namespace and year
   backup.ts         file-level SQLite snapshots
 prisma/
-  schema.prisma     97 tables
+  schema.prisma     107 models
   seed.ts           demo data
 scripts/            verification harnesses
 ```
@@ -218,14 +219,15 @@ All suites pass on a freshly seeded database:
 
 | Suite | Result |
 |---|---|
-| `verify.mjs` — domain invariants | 18 / 18 |
+| `verify.mjs` — domain invariants | 19 / 19 |
 | `fifo-test.mjs` — cost engine | 12 / 12 |
-| `full-chain.mjs` — real UI actions, end to end | 28 / 28 |
-| `ui-flow.mjs` — auth gates + all 48 screens | 9 / 9 |
+| `accounting-test.mjs` — reconciliation, advances, driver FIFO, P&L | 29 / 29 |
+| `full-chain.mjs` — real UI actions, end to end | 53 / 53 |
+| `ui-flow.mjs` — auth gates + all 48 screens + deep links | 14 / 14 |
 | `perms-test.mjs` — restricted-user enforcement | 11 / 11 |
 | first-run `/setup` flow | 5 / 5 |
 | `npx tsc --noEmit` | clean |
-| `npm run build:next` | succeeds |
+| `npm run build` | succeeds |
 
 `scripts/reset-demo.mjs` clears operational tables but keeps users and masters. It does **not**
 reseed demo data; use the fresh-database commands above when you need a repeatable test run.

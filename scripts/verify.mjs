@@ -1,8 +1,9 @@
 // End-to-end assertions against the domain services, run outside the UI.
-import { PrismaClient } from "@prisma/client";
+import { createLocalClient } from "../lib/prisma-client.ts";
 import { toPaisa } from "../lib/money.ts";
 import { clientBalance, supplierBalance } from "../lib/ledger.ts";
-const prisma = new PrismaClient();
+import { buildClientLedgerRows } from "../lib/client-ledger.ts";
+const prisma = createLocalClient();
 let pass = 0, fail = 0;
 function check(name, cond, detail = "") {
   if (cond) { pass++; console.log(`  PASS  ${name}`); }
@@ -23,9 +24,9 @@ async function main() {
   const sales = await prisma.directSale.findMany({ where: { isVoid: false } });
   let badDue = 0;
   for (const s of sales) {
-    if (s.paidNowPaisa + s.duePaisa !== s.totalPaisa) badDue++;
+    if (s.paidNowPaisa + s.advanceAppliedPaisa + s.duePaisa + s.returnCreditPaisa !== s.totalPaisa) badDue++;
   }
-  check("every bill: paid + due = total", badDue === 0, `${badDue} bills off`);
+  check("every bill: paid + advance + due + return credit = total", badDue === 0, `${badDue} bills off`);
 
   const salesSum = sales.reduce((a, b) => a + b.totalPaisa, 0);
   console.log(`  info  ${sales.length} live bills totalling ${(salesSum/100).toFixed(2)}`);
@@ -55,6 +56,30 @@ async function main() {
     if ((await clientBalance(client.id)) !== expected) badClientBalances++;
   }
   check("client balances match the client ledger", badClientBalances === 0, `${badClientBalances} clients off`);
+
+  let badStatements = 0;
+  for (const client of clients) {
+    const [statementSales, statementTxs, statementReturns, statementWaives, statementBookings, statementAdvances] = await Promise.all([
+      prisma.directSale.findMany({ where: { clientId: client.id }, orderBy: { date: "asc" } }),
+      prisma.accountTransaction.findMany({ where: { partyType: "CLIENT", partyId: client.id }, orderBy: { date: "asc" } }),
+      prisma.materialReturn.findMany({ where: { clientId: client.id } }),
+      prisma.waiveOff.findMany({ where: { clientId: client.id } }),
+      prisma.booking.findMany({ where: { clientId: client.id }, orderBy: { date: "asc" } }),
+      prisma.bookingAdvanceAllocation.findMany({ where: { booking: { clientId: client.id } }, orderBy: { date: "asc" } }),
+    ]);
+    const statementRows = buildClientLedgerRows({
+      client,
+      sales: statementSales,
+      txs: statementTxs,
+      returns: statementReturns,
+      waives: statementWaives,
+      bookings: statementBookings,
+      advanceApplications: statementAdvances,
+    });
+    const statementClosing = statementRows.reduce((sum, row) => sum + row.debit - row.credit, 0);
+    if (statementClosing !== await clientBalance(client.id)) badStatements += 1;
+  }
+  check("client statement rows reconcile to the canonical balance", badStatements === 0, `${badStatements} statements off`);
 
   const datedClient = clients.find((client) => client.openingBalanceDate);
   if (datedClient) {

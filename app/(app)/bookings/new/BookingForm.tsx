@@ -1,17 +1,19 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { fmtPaisa, toPaisa } from "@/lib/money";
 import { Field, SubmitButton } from "@/components/ui";
 import LineEditor, { type MaterialOpt } from "@/components/LineEditor";
 import { createBooking } from "../actions";
 
+import CsrfInput from "@/components/CsrfInput";
 export default function BookingForm({
-  clients, accounts, materials, today,
+  clients, accounts, materials, services, today,
 }: {
   clients: { id: number; name: string }[];
   accounts: { id: number; name: string; kind: string }[];
   materials: MaterialOpt[];
+  services: { id: number; name: string; ratePaisa: number }[];
   today: string;
 }) {
   const [subtotal, setSubtotal] = useState(0);
@@ -19,9 +21,22 @@ export default function BookingForm({
   const [advance, setAdvance] = useState("");
   const total = subtotal - Math.min(toPaisa(discount), subtotal);
   const adv = Math.min(toPaisa(advance), total);
+  const catalog = useMemo(() => [
+    ...materials,
+    ...services.map((service) => ({
+      id: service.id,
+      serviceName: service.name,
+      name: service.name,
+      unit: "SERVICE",
+      ratePaisa: service.ratePaisa,
+      isBagConvertible: false,
+      kgPerBag: 0,
+    })),
+  ], [materials, services]);
 
   return (
     <form action={createBooking} className="space-y-4">
+      <CsrfInput />
       <div className="card card-pad grid gap-4 sm:grid-cols-3">
         <Field label="Client *">
           <select name="clientId" className="select" required defaultValue="">
@@ -35,7 +50,7 @@ export default function BookingForm({
 
       <div className="card card-pad space-y-3">
         <h2 className="section-title">Materials to reserve</h2>
-        <LineEditor materials={materials} showStock unitEditable onTotals={(t) => setSubtotal(t.subtotalPaisa)} />
+        <LineEditor materials={catalog} showStock allowService unitEditable onTotals={(t) => setSubtotal(t.subtotalPaisa)} />
       </div>
 
       <div className="card card-pad grid gap-4 sm:grid-cols-3">

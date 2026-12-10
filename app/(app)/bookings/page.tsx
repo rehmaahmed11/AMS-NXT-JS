@@ -26,8 +26,8 @@ export default async function BookingsPage({
   const cName = new Map(clients.map((c) => [c.id, c.name]));
 
   const open = bookings.filter((b) => b.status === "OPEN" || b.status === "PARTIAL");
-  const advances = open.reduce((a, b) => a + b.advancePaisa, 0);
-  const undelivered = open.reduce((a, b) => a + Math.max(0, b.totalPaisa - b.advancePaisa - b.deliveredPaisa), 0);
+  const advances = open.reduce((a, b) => a + Math.max(0, Math.min(b.totalPaisa - b.deliveredPaisa, b.advancePaisa - b.deliveredPaisa)), 0);
+  const undelivered = open.reduce((a, b) => a + Math.max(0, b.totalPaisa - b.deliveredPaisa), 0);
 
   return (
     <div className="space-y-4">
@@ -62,9 +62,14 @@ export default async function BookingsPage({
             <thead><tr><th>Booking</th><th>Date</th><th>Client</th><th className="num">Total</th><th className="num">Advance</th><th className="num">Delivered</th><th>Progress</th><th>Status</th></tr></thead>
             <tbody>
               {bookings.map((b) => {
-                const required = b.items.reduce((a, i) => a + i.qtyMicro, 0);
-                const done = b.allocations.reduce((a, i) => a + i.qtyMicro, 0);
-                const pctDone = required ? Math.round((done / required) * 100) : 0;
+                // Progress is value-based: micro quantities from KG, bags and
+                // service lines are never added together.
+                const itemProgress = b.items.length
+                  ? b.items.reduce((sum, item) => sum + (item.qtyMicro ? item.allocatedMicro / item.qtyMicro : 0), 0) / b.items.length
+                  : 0;
+                const pctDone = b.totalPaisa > 0
+                  ? Math.round((b.deliveredPaisa / b.totalPaisa) * 100)
+                  : Math.round(itemProgress * 100);
                 return (
                   <tr key={b.id}>
                     <td className="font-mono text-[12px]"><Link href={`/bookings/${b.id}`} className="link">{b.bookingNo}</Link></td>

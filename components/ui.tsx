@@ -5,6 +5,7 @@ import Link from "next/link";
 import { AlertCircle, CheckCircle2, Loader2, Search, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
+import CsrfInput from "@/components/CsrfInput";
 export function SubmitButton({
   children,
   className = "btn-primary",
@@ -233,6 +234,7 @@ export function ConfirmForm({
         if (!window.confirm(message)) e.preventDefault();
       }}
     >
+      <CsrfInput />
       {children}
     </form>
   );

@@ -6,6 +6,7 @@ import { dateLabel } from "@/lib/helpers";
 import { Banner, Field, SubmitButton } from "@/components/ui";
 import { saveUser, toggleUser, toggleReadOnly } from "../actions";
 
+import CsrfInput from "@/components/CsrfInput";
 export const dynamic = "force-dynamic";
 
 export default async function UsersPage({
@@ -61,8 +62,10 @@ export default async function UsersPage({
                     <td className="text-right">
                       <div className="flex justify-end gap-1">
                         <Link href={`/admin/users?edit=${u.id}`} className="btn-ghost btn-sm">Edit</Link>
-                        <form action={toggleReadOnly}><input type="hidden" name="id" value={u.id} /><button className="btn-ghost btn-sm">{u.isReadOnly ? "Unlock" : "Lock"}</button></form>
-                        <form action={toggleUser}><input type="hidden" name="id" value={u.id} /><button className="btn-ghost btn-sm">{u.isActive ? "Suspend" : "Restore"}</button></form>
+                        <form action={toggleReadOnly}>
+      <CsrfInput /><input type="hidden" name="id" value={u.id} /><button className="btn-ghost btn-sm">{u.isReadOnly ? "Unlock" : "Lock"}</button></form>
+                        <form action={toggleUser}>
+      <CsrfInput /><input type="hidden" name="id" value={u.id} /><button className="btn-ghost btn-sm">{u.isActive ? "Suspend" : "Restore"}</button></form>
                       </div>
                     </td>
                   </tr>
@@ -74,6 +77,7 @@ export default async function UsersPage({
       </div>
 
       <form action={saveUser} className="card card-pad space-y-4">
+      <CsrfInput />
         <h2 className="section-title">{editing ? `Edit ${editing.username}` : "Add a user"}</h2>
         {editing ? <input type="hidden" name="id" value={editing.id} /> : null}
 

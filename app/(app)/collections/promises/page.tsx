@@ -7,6 +7,7 @@ import { dateInput, dateLabel } from "@/lib/helpers";
 import { Banner, Field, SubmitButton } from "@/components/ui";
 import { createPromise, resolvePromise } from "../actions";
 
+import CsrfInput from "@/components/CsrfInput";
 export const dynamic = "force-dynamic";
 
 export default async function PromisesPage({
@@ -59,6 +60,7 @@ export default async function PromisesPage({
 
       <div className="grid gap-4 lg:grid-cols-[360px_1fr]">
         <form action={createPromise} className="card card-pad h-fit space-y-3">
+      <CsrfInput />
           <h2 className="section-title">Record a promise</h2>
           <Field label="Client *">
             <select name="clientId" className="select" required defaultValue="">
@@ -107,8 +109,10 @@ export default async function PromisesPage({
                         <td className="text-right">
                           {p.status === "OPEN" ? (
                             <div className="flex justify-end gap-1">
-                              <form action={resolvePromise}><input type="hidden" name="id" value={p.id} /><input type="hidden" name="status" value="KEPT" /><button className="btn-ghost btn-sm">Kept</button></form>
-                              <form action={resolvePromise}><input type="hidden" name="id" value={p.id} /><input type="hidden" name="status" value="BROKEN" /><button className="btn-ghost btn-sm">Broken</button></form>
+                              <form action={resolvePromise}>
+      <CsrfInput /><input type="hidden" name="id" value={p.id} /><input type="hidden" name="status" value="KEPT" /><button className="btn-ghost btn-sm">Kept</button></form>
+                              <form action={resolvePromise}>
+      <CsrfInput /><input type="hidden" name="id" value={p.id} /><input type="hidden" name="status" value="BROKEN" /><button className="btn-ghost btn-sm">Broken</button></form>
                             </div>
                           ) : <span className="text-[11px] text-[var(--muted)]">{p.resolvedAt ? dateLabel(p.resolvedAt) : ""}</span>}
                         </td>

@@ -4,6 +4,7 @@ import { pageUser } from "@/lib/guard";
 import { Banner } from "@/components/ui";
 import { saveMaterialCategory } from "../actions";
 
+import CsrfInput from "@/components/CsrfInput";
 export const dynamic = "force-dynamic";
 
 export default async function MaterialCategories({ searchParams }: { searchParams: { ok?: string; error?: string } }) {
@@ -21,6 +22,7 @@ export default async function MaterialCategories({ searchParams }: { searchParam
       <Banner kind="ok">{searchParams.ok}</Banner>
       <Banner kind="error">{searchParams.error}</Banner>
       <form action={saveMaterialCategory} className="card flex gap-2 p-3">
+      <CsrfInput />
         <input name="name" className="input" placeholder="New category name" required />
         <button className="btn-primary whitespace-nowrap">Add</button>
       </form>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { randomUUID } from "node:crypto";
 import { prisma } from "@/lib/db";
 import { pageUser } from "@/lib/guard";
 import { dateInput } from "@/lib/helpers";
@@ -9,14 +10,29 @@ export const dynamic = "force-dynamic";
 
 export default async function NewSalePage({
   searchParams,
-}: { searchParams: { clientId?: string; bookingId?: string; error?: string; taskId?: string } }) {
-  await pageUser("sales");
+}: { searchParams: { clientId?: string; bookingId?: string; error?: string; ok?: string; taskId?: string; draft?: string } }) {
+  const user = await pageUser("sales");
+  const draft = searchParams.draft
+    ? await prisma.directSaleDraft.findFirst({ where: { id: Number(searchParams.draft), createdBy: user.username } })
+    : null;
+  let draftValues: Record<string, string> = {};
+  if (draft) {
+    try {
+      const entries = JSON.parse(draft.payload) as [string, string][];
+      draftValues = Object.fromEntries(entries);
+    } catch { /* ignore a malformed draft */ }
+  }
+  let draftLines: { materialId: string; qty: string; unit: string; rate: string; description?: string; serviceId?: string; isService?: boolean }[] = [];
+  try {
+    const parsed = JSON.parse(draftValues.lines || "[]");
+    if (Array.isArray(parsed)) draftLines = parsed;
+  } catch { /* start with a blank line */ }
 
   const [clients, materials, accounts, drivers, bookings, moves, services, settings, task] =
     await Promise.all([
       prisma.client.findMany({ where: { isActive: true }, orderBy: { name: "asc" } }),
-      prisma.material.findMany({ where: { isActive: true }, orderBy: { name: "asc" } }),
-      prisma.account.findMany({ where: { isActive: true }, orderBy: { name: "asc" } }),
+      prisma.material.findMany({ where: { isActive: true, isService: false }, orderBy: { name: "asc" } }),
+      prisma.account.findMany({ where: { isActive: true, role: "OPERATING" }, orderBy: { name: "asc" } }),
       prisma.deliveryPerson.findMany({ where: { isActive: true }, orderBy: { name: "asc" } }),
       prisma.booking.findMany({
         where: { status: { in: ["OPEN", "PARTIAL"] } },
@@ -43,7 +59,7 @@ export default async function NewSalePage({
     stockByMat.set(String(m.materialId), arr);
   }
 
-  const preselected = task
+  const preselected = draftLines.length ? draftLines : task
     ? task.items.map((it: { materialId: number; qtyMicro: number; unit: string }) => ({
         materialId: String(it.materialId),
         qty: (it.qtyMicro / 1e6).toString(),
@@ -64,6 +80,7 @@ export default async function NewSalePage({
         <Link href="/sales" className="btn-ghost btn-sm">← Register</Link>
       </div>
 
+      <Banner kind="ok">{searchParams.ok}</Banner>
       <Banner kind="error">{searchParams.error}</Banner>
       {task ? (
         <div className="ok-box">
@@ -96,8 +113,16 @@ export default async function NewSalePage({
           phone: settings?.phone ?? "",
           allowNegative: settings?.allowNegativeStock ?? false,
         }}
-        defaultClientId={searchParams.clientId ?? ""}
-        defaultBookingId={searchParams.bookingId ?? ""}
+        defaultClientId={draftValues.clientId || searchParams.clientId || ""}
+        defaultBookingId={draftValues.bookingId || searchParams.bookingId || ""}
+        defaultCategory={draftValues.category}
+        defaultDate={draftValues.date}
+        defaultDiscount={draftValues.discount}
+        defaultFreight={draftValues.freight}
+        defaultPaid={draftValues.paidNow}
+        defaultNotes={draftValues.notes}
+        draftId={draft?.id}
+        draftKey={draft?.key || `draft-${randomUUID()}`}
         preselected={preselected}
       />
     </div>

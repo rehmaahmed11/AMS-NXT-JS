@@ -1,6 +1,7 @@
 "use client";
 import { Field, SubmitButton } from "@/components/ui";
 
+import CsrfInput from "@/components/CsrfInput";
 export default function SupplierForm({
   action, today, initial,
 }: {
@@ -11,6 +12,7 @@ export default function SupplierForm({
   const i = (initial ?? {}) as Record<string, string | number | boolean | null | undefined>;
   return (
     <form action={action} className="card card-pad space-y-4">
+      <CsrfInput />
       {i.id ? <input type="hidden" name="id" value={String(i.id)} /> : null}
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label="Supplier name *" className="sm:col-span-2">

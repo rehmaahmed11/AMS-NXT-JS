@@ -5,6 +5,7 @@ import { fmtPaisa } from "@/lib/money";
 import { Banner } from "@/components/ui";
 import { saveService, toggleService } from "../actions";
 
+import CsrfInput from "@/components/CsrfInput";
 export const dynamic = "force-dynamic";
 
 export default async function ServicesPage({ searchParams }: { searchParams: { ok?: string; error?: string } }) {
@@ -24,6 +25,7 @@ export default async function ServicesPage({ searchParams }: { searchParams: { o
       <Banner kind="error">{searchParams.error}</Banner>
 
       <form action={saveService} className="card flex flex-wrap gap-2 p-3">
+      <CsrfInput />
         <input name="name" className="input flex-1" placeholder="Service name" required />
         <input name="rate" className="input num w-32" inputMode="decimal" placeholder="Rate" />
         <button className="btn-primary whitespace-nowrap">Add service</button>
@@ -40,6 +42,7 @@ export default async function ServicesPage({ searchParams }: { searchParams: { o
                 <td>{s.isActive ? <span className="badge-green">Active</span> : <span className="badge-gray">Suspended</span>}</td>
                 <td className="text-right">
                   <form action={toggleService}>
+      <CsrfInput />
                     <input type="hidden" name="id" value={s.id} />
                     <button className="btn-ghost btn-sm">{s.isActive ? "Suspend" : "Restore"}</button>
                   </form>

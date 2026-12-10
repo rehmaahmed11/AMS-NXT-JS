@@ -20,6 +20,8 @@ export type PostArgs = {
   notes?: string;
   createdBy?: string;
   allowNegative?: boolean;
+  allowReserved?: boolean;
+  skipPositionSync?: boolean;
 };
 
 export async function postMoney(
@@ -32,6 +34,8 @@ export async function postMoney(
   const account = await tx.account.findUnique({ where: { id: args.accountId } });
   if (!account) throw new Error("Account not found.");
   if (!account.isActive) throw new Error("That account is inactive.");
+  if (account.role !== "OPERATING" && !args.allowReserved)
+    throw new Error("That is a reserved reconciliation account and cannot be used for ordinary money movements.");
 
   if (args.direction === "OUT" && !args.allowNegative) {
     const bal = await accountBalance(tx, args.accountId);
@@ -60,6 +64,10 @@ export async function postMoney(
       createdBy: args.createdBy || "",
     },
   });
+  if (!args.skipPositionSync && !["CASH_DIFF", "RECONCILIATION"].includes(args.sourceType)) {
+    const { synchronizeAccountPositions } = await import("./reconciliation");
+    await synchronizeAccountPositions(tx, args.accountId, args.date);
+  }
   return row.id;
 }
 
@@ -103,6 +111,8 @@ export async function voidMoney(
     where: { id: txId },
     data: { isVoid: true, voidedAt: new Date() },
   });
+  const { synchronizeAccountPositions } = await import("./reconciliation");
+  await synchronizeAccountPositions(tx, row.accountId, row.date);
   await tx.accountingAuditLog.create({
     data: {
       action: "VOID",
@@ -119,92 +129,68 @@ export async function voidMoney(
  * Client receivable position: positive means the client owes us.
  * Opening + billed sales - receipts + refunds - returns credit - waived.
  */
-export async function clientBalance(clientId: number, upTo?: Date) {
-  const { prisma } = await import("./db");
-  const client = await prisma.client.findUnique({ where: { id: clientId } });
+export async function clientBalanceTx(tx: Prisma.TransactionClient, clientId: number, upTo?: Date) {
+  const client = await tx.client.findUnique({ where: { id: clientId } });
   if (!client) return 0;
 
   const dateFilter = upTo ? { lte: upTo } : undefined;
+  const [sales, txRows, returns, waive] = await Promise.all([
+    tx.directSale.aggregate({
+      where: { clientId, isVoid: false, ...(dateFilter ? { date: dateFilter } : {}) },
+      _sum: { totalPaisa: true },
+    }),
+    tx.accountTransaction.findMany({
+      where: { isVoid: false, partyType: "CLIENT", partyId: clientId, ...(dateFilter ? { date: dateFilter } : {}) },
+      select: { direction: true, amountPaisa: true },
+    }),
+    tx.materialReturn.aggregate({
+      where: { clientId, isVoid: false, ...(dateFilter ? { date: dateFilter } : {}) },
+      _sum: { totalPaisa: true },
+    }),
+    tx.waiveOff.aggregate({
+      where: { clientId, ...(dateFilter ? { date: dateFilter } : {}) },
+      _sum: { amountPaisa: true },
+    }),
+  ]);
+  const paidIn = txRows.filter((row) => row.direction === "IN").reduce((sum, row) => sum + row.amountPaisa, 0);
+  const refunded = txRows.filter((row) => row.direction === "OUT").reduce((sum, row) => sum + row.amountPaisa, 0);
+  const opened = client.openingBalanceDate && upTo && client.openingBalanceDate > upTo ? 0 : client.openingBalancePaisa;
+  return opened + (sales._sum.totalPaisa ?? 0) + refunded - paidIn - (returns._sum.totalPaisa ?? 0) - (waive._sum.amountPaisa ?? 0);
+}
 
-  const sales = await prisma.directSale.aggregate({
-    where: { clientId, isVoid: false, ...(dateFilter ? { date: dateFilter } : {}) },
-    _sum: { totalPaisa: true },
-  });
-  // IN = client paid us (reduces), OUT = refund to client (increases)
-  const txRows = await prisma.accountTransaction.findMany({
-    where: {
-      isVoid: false,
-      partyType: "CLIENT",
-      partyId: clientId,
-      ...(dateFilter ? { date: dateFilter } : {}),
-    },
-    select: { direction: true, amountPaisa: true },
-  });
-  const paidIn = txRows.filter((r) => r.direction === "IN").reduce((a, b) => a + b.amountPaisa, 0);
-  const refunded = txRows.filter((r) => r.direction === "OUT").reduce((a, b) => a + b.amountPaisa, 0);
-
-  const returns = await prisma.materialReturn.aggregate({
-    where: { clientId, isVoid: false, ...(dateFilter ? { date: dateFilter } : {}) },
-    _sum: { totalPaisa: true },
-  });
-  const waive = await prisma.waiveOff.aggregate({
-    where: { clientId, ...(dateFilter ? { date: dateFilter } : {}) },
-    _sum: { amountPaisa: true },
-  });
-
-  const opened = client.openingBalanceDate && upTo && client.openingBalanceDate > upTo
-    ? 0
-    : client.openingBalancePaisa;
-
-  return (
-    opened +
-    (sales._sum.totalPaisa ?? 0) +
-    refunded -
-    paidIn -
-    (returns._sum.totalPaisa ?? 0) -
-    (waive._sum.amountPaisa ?? 0)
-  );
+export async function clientBalance(clientId: number, upTo?: Date) {
+  const { prisma } = await import("./db");
+  return clientBalanceTx(prisma, clientId, upTo);
 }
 
 /** Supplier payable position: positive means we owe the supplier. */
-export async function supplierBalance(supplierId: number, upTo?: Date) {
-  const { prisma } = await import("./db");
-  const supplier = await prisma.supplier.findUnique({ where: { id: supplierId } });
+export async function supplierBalanceTx(tx: Prisma.TransactionClient, supplierId: number, upTo?: Date) {
+  const supplier = await tx.supplier.findUnique({ where: { id: supplierId } });
   if (!supplier) return 0;
   const dateFilter = upTo ? { lte: upTo } : undefined;
+  const [grns, pays] = await Promise.all([
+    tx.grn.aggregate({
+      where: { supplierId, isVoid: false, ...(dateFilter ? { date: dateFilter } : {}) },
+      _sum: { totalPaisa: true },
+    }),
+    tx.supplierPayment.aggregate({
+      where: { supplierId, isVoid: false, ...(dateFilter ? { date: dateFilter } : {}) },
+      _sum: { amountPaisa: true },
+    }),
+  ]);
+  const opened = supplier.openingBalanceDate && upTo && supplier.openingBalanceDate > upTo ? 0 : supplier.openingBalancePaisa;
+  return opened + (grns._sum.totalPaisa ?? 0) - (pays._sum.amountPaisa ?? 0);
+}
 
-  const grns = await prisma.grn.aggregate({
-    where: { supplierId, isVoid: false, ...(dateFilter ? { date: dateFilter } : {}) },
-    _sum: { totalPaisa: true },
-  });
-  const pays = await prisma.supplierPayment.findMany({
-    where: { supplierId, isVoid: false, ...(dateFilter ? { date: dateFilter } : {}) },
-    select: { amountPaisa: true },
-  });
-  const paid = pays.reduce((a, b) => a + b.amountPaisa, 0);
-
-  const opened = supplier.openingBalanceDate && upTo && supplier.openingBalanceDate > upTo
-    ? 0
-    : supplier.openingBalancePaisa;
-
-  return opened + (grns._sum.totalPaisa ?? 0) - paid;
+export async function supplierBalance(supplierId: number, upTo?: Date) {
+  const { prisma } = await import("./db");
+  return supplierBalanceTx(prisma, supplierId, upTo);
 }
 
 /** Delivery person position: positive means we owe the driver. */
-export async function driverBalance(deliveryPersonId: number) {
-  const { prisma } = await import("./db");
-  const dp = await prisma.deliveryPerson.findUnique({ where: { id: deliveryPersonId } });
-  if (!dp) return 0;
-
-  const rents = await prisma.deliveryRent.aggregate({
-    where: { deliveryPersonId },
-    _sum: { rentPaisa: true },
-  });
-  const pays = await prisma.deliveryPersonPayment.aggregate({
-    where: { deliveryPersonId, isVoid: false },
-    _sum: { amountPaisa: true },
-  });
-  return dp.openingBalancePaisa + (rents._sum.rentPaisa ?? 0) - (pays._sum.amountPaisa ?? 0);
+export async function driverBalance(deliveryPersonId: number, upTo?: Date) {
+  const [{ prisma }, { driverBalanceTx }] = await Promise.all([import("./db"), import("./driver-ledger")]);
+  return driverBalanceTx(prisma, deliveryPersonId, upTo);
 }
 
 export async function loanBalance(partyId: number) {

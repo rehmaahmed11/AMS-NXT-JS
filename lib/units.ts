@@ -50,6 +50,25 @@ export function numberToMicro(n: number): number {
   return Math.round(n * MICRO);
 }
 
+/** Largest-remainder allocation for integer micro quantities. */
+export function allocateMicro(totalMicro: number, weights: number[]): number[] {
+  const sum = weights.reduce((a, b) => a + Math.max(0, Math.trunc(b)), 0);
+  if (sum <= 0) return weights.map(() => 0);
+  const safeTotal = Math.max(0, Math.trunc(totalMicro));
+  const out = weights.map((w) => Math.floor((safeTotal * Math.max(0, Math.trunc(w))) / sum));
+  let remaining = safeTotal - out.reduce((a, b) => a + b, 0);
+  const order = weights
+    .map((w, i) => ({ i, remainder: (safeTotal * Math.max(0, Math.trunc(w))) % sum }))
+    .sort((a, b) => b.remainder - a.remainder || a.i - b.i);
+  let k = 0;
+  while (remaining > 0 && order.length) {
+    out[order[k % order.length].i] += 1;
+    remaining -= 1;
+    k += 1;
+  }
+  return out;
+}
+
 /**
  * Cement bag -> open cement conversion. Cost must be conserved exactly:
  * the KG layer inherits the full cost of the bags consumed.

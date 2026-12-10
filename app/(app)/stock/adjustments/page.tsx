@@ -7,6 +7,7 @@ import { dateInput, dateLabel } from "@/lib/helpers";
 import { Banner, Field, SubmitButton } from "@/components/ui";
 import { createAdjustment } from "../actions";
 
+import CsrfInput from "@/components/CsrfInput";
 export const dynamic = "force-dynamic";
 
 export default async function AdjustmentsPage({
@@ -14,7 +15,7 @@ export default async function AdjustmentsPage({
 }: { searchParams: { ok?: string; error?: string } }) {
   await pageUser("stock");
   const [materials, adjustments] = await Promise.all([
-    prisma.material.findMany({ where: { isActive: true }, orderBy: { name: "asc" } }),
+    prisma.material.findMany({ where: { isActive: true, isService: false }, orderBy: { name: "asc" } }),
     prisma.stockAdjustment.findMany({ orderBy: [{ date: "desc" }, { id: "desc" }], take: 40 }),
   ]);
   const matName = new Map(materials.map((m) => [m.id, m.name]));
@@ -34,6 +35,7 @@ export default async function AdjustmentsPage({
       <Banner kind="error">{searchParams.error}</Banner>
 
       <form action={createAdjustment} className="card card-pad grid gap-3 sm:grid-cols-4">
+      <CsrfInput />
         <Field label="Material *" className="sm:col-span-2">
           <select name="materialId" className="select" required defaultValue="">
             <option value="">— pick material —</option>

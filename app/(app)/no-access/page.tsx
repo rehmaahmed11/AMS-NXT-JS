@@ -2,6 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { ArrowLeft, LogOut, ShieldX } from "lucide-react";
 import { getCurrentUser } from "@/lib/auth";
+import CsrfInput from "@/components/CsrfInput";
 
 export const dynamic = "force-dynamic";
 
@@ -20,7 +21,7 @@ export default async function NoAccessPage() {
         </p>
         <div className="mt-7 flex flex-wrap justify-center gap-2">
           <Link href="/" className="btn-primary"><ArrowLeft size={15} /> Back to dashboard</Link>
-          <form action="/api/logout" method="post"><button className="btn-ghost"><LogOut size={15} /> Switch account</button></form>
+          <form action="/api/logout" method="post"><CsrfInput /><button className="btn-ghost"><LogOut size={15} /> Switch account</button></form>
         </div>
       </div>
     </div>

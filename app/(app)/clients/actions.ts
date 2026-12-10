@@ -14,7 +14,7 @@ function back(path: string, kind: "ok" | "error", msg: string): never {
 export async function saveClient(fd: FormData) {
   let user;
   try {
-    user = await writeUser("clients");
+    user = await writeUser("clients", fd);
   } catch (e) {
     back("/clients", "error", (e as Error).message);
   }
@@ -62,7 +62,7 @@ export async function saveClient(fd: FormData) {
 export async function toggleClient(fd: FormData) {
   let user;
   try {
-    user = await writeUser("clients");
+    user = await writeUser("clients", fd);
   } catch (e) {
     back("/clients", "error", (e as Error).message);
   }
@@ -80,7 +80,7 @@ export async function toggleClient(fd: FormData) {
 export async function saveClientCategory(fd: FormData) {
   let user;
   try {
-    user = await writeUser("clients");
+    user = await writeUser("clients", fd);
   } catch (e) {
     back("/clients/categories", "error", (e as Error).message);
   }

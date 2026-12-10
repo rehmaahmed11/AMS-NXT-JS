@@ -7,6 +7,7 @@ import { dateInput, dateLabel } from "@/lib/helpers";
 import { Banner, Field, SubmitButton } from "@/components/ui";
 import { convertBagsToKg } from "../actions";
 
+import CsrfInput from "@/components/CsrfInput";
 export const dynamic = "force-dynamic";
 
 export default async function ConversionPage({
@@ -20,6 +21,8 @@ export default async function ConversionPage({
     prisma.stockMovement.findMany({ select: { materialId: true, unit: true, qtyMicro: true } }),
   ]);
   const matName = new Map(cements.map((m) => [m.id, m.name]));
+  const linked = await prisma.material.findMany({ where: { id: { in: cements.map((m) => m.sourceMaterialId).filter((id): id is number => Boolean(id)) } }, select: { id: true, name: true } });
+  const outputName = new Map(linked.map((m) => [m.id, m.name]));
   const onHand = new Map<string, number>();
   for (const m of moves) {
     const k = `${m.materialId}:${m.unit}`;
@@ -56,6 +59,7 @@ export default async function ConversionPage({
       </div>
 
       <form action={convertBagsToKg} className="card card-pad grid gap-3 sm:grid-cols-4">
+      <CsrfInput />
         <Field label="Cement material *" className="sm:col-span-2">
           <select name="materialId" className="select" required defaultValue="">
             <option value="">— pick cement —</option>
@@ -76,7 +80,7 @@ export default async function ConversionPage({
         <div className="border-b border-[var(--line)] px-4 py-3"><h2 className="section-title">Conversion history</h2></div>
         <div className="scroll-x">
           <table className="table">
-            <thead><tr><th>Date</th><th>Material</th><th className="num">Bags in</th><th className="num">KG out</th><th className="num">Cost in</th><th className="num">Cost out</th><th>By</th></tr></thead>
+            <thead><tr><th>Date</th><th>Material</th><th>Open cement output</th><th className="num">Bags in</th><th className="num">KG out</th><th className="num">Cost in</th><th className="num">Cost out</th><th>By</th></tr></thead>
             <tbody>
               {conversions.map((c) => (
                 <tr key={c.id}>
@@ -89,7 +93,7 @@ export default async function ConversionPage({
                   <td className="text-[12px] text-[var(--muted)]">{c.createdBy}</td>
                 </tr>
               ))}
-              {conversions.length === 0 ? <tr><td colSpan={7}><div className="empty">No conversions yet</div></td></tr> : null}
+              {conversions.length === 0 ? <tr><td colSpan={8}><div className="empty">No conversions yet</div></td></tr> : null}
             </tbody>
           </table>
         </div>

@@ -126,7 +126,8 @@ export default async function BillPage({
               {sale.discountPaisa ? <tr><td className="py-0.5 text-[var(--muted)]">Discount</td><td className="py-0.5 text-right tabular-nums">−{fmtPaisa(sale.discountPaisa)}</td></tr> : null}
               {sale.freightPaisa ? <tr><td className="py-0.5 text-[var(--muted)]">Delivery</td><td className="py-0.5 text-right tabular-nums">{fmtPaisa(sale.freightPaisa)}</td></tr> : null}
               <tr className="border-t border-[var(--line-strong)] font-bold"><td className="py-1">{isUr ? UR.total : "Total"}</td><td className="py-1 text-right tabular-nums">{fmtPaisa(sale.totalPaisa)}</td></tr>
-              <tr><td className="py-0.5 text-[var(--muted)]">{isUr ? UR.paid : "Paid"}</td><td className="py-0.5 text-right tabular-nums">{fmtPaisa(sale.paidNowPaisa)}</td></tr>
+              {sale.advanceAppliedPaisa ? <tr><td className="py-0.5 text-[var(--muted)]">{isUr ? "ایڈوانس" : "Booking advance"}</td><td className="py-0.5 text-right tabular-nums">{fmtPaisa(sale.advanceAppliedPaisa)}</td></tr> : null}
+              <tr><td className="py-0.5 text-[var(--muted)]">{isUr ? UR.paid : "Paid"}</td><td className="py-0.5 text-right tabular-nums">{fmtPaisa(sale.paidNowPaisa + sale.advanceAppliedPaisa)}</td></tr>
               <tr className="font-bold text-[var(--danger)]"><td className="py-0.5">{isUr ? UR.due : "Balance due"}</td><td className="py-0.5 text-right tabular-nums">{fmtPaisa(sale.duePaisa)}</td></tr>
             </tbody>
           </table>

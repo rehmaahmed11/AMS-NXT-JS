@@ -70,6 +70,26 @@ async function main() {
     if (r.status !== 200) bad.push(`${p}:${r.status}`);
   }
   check(`all ${pages.length} screens return 200`, bad.length === 0, bad.join(" "));
+  const accountingViews = [
+    ["/accounts/cashflow", "Cash flow"],
+    ["/reports/pnl", "Profit"],
+    ["/reports/register", "Unified money register"],
+    ["/reports/ledgers?kind=drivers&asOf=2026-12-05", "as of"],
+  ];
+  for (const [path, marker] of accountingViews) {
+    const view = await req(path);
+    check(`${path} renders its accounting content`, view.status === 200 && view.text.toLowerCase().includes(marker.toLowerCase()));
+  }
+  const returnLink = await req("/clients/4");
+  const returnOpen = /\/returns\?open=(\d+)/.exec(returnLink.text)?.[1];
+  if (returnOpen) {
+    const returnView = await req(`/returns?open=${returnOpen}`);
+    check("return deep link renders its detail card", returnView.status === 200 && returnView.text.includes("Account reduction"));
+  } else {
+    const missingReturn = await req("/returns?open=999999");
+    check("return deep link handles a missing record clearly", missingReturn.status === 200 && missingReturn.text.includes("That return could not be found"));
+  }
+
 
   console.log("\n== public QR pages ==");
   const pub = await req("/public/bill/SALE-2026-000001");

@@ -6,6 +6,7 @@ import { dateLabel } from "@/lib/helpers";
 import { Banner, Field, SubmitButton } from "@/components/ui";
 import { takeSnapshot, wipeOperationalData } from "../actions";
 
+import CsrfInput from "@/components/CsrfInput";
 export const dynamic = "force-dynamic";
 
 function bytes(n: number) {
@@ -50,6 +51,7 @@ export default async function GovernancePage({
 
       <div className="grid gap-4 lg:grid-cols-3">
         <form action={takeSnapshot} className="card card-pad space-y-3">
+      <CsrfInput />
           <h2 className="section-title">Take a snapshot</h2>
           <p className="text-[12px] text-[var(--muted)]">
             Copies the SQLite file to <span className="font-mono">backups/</span> with its write-ahead log.
@@ -159,6 +161,7 @@ export default async function GovernancePage({
 
       {me.role === "ROOT" ? (
         <form action={wipeOperationalData} className="card card-pad space-y-3 border-[#f1d3d3]">
+      <CsrfInput />
           <h2 className="section-title text-[var(--danger)]">Danger zone — wipe operational data</h2>
           <p className="text-[12px] text-[var(--muted)]">
             Deletes sales, GRNs, stock movements, money postings and bookings. Keeps users, masters, settings

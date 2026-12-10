@@ -9,6 +9,7 @@ import { Banner } from "@/components/ui";
 import { saveSupplier, toggleSupplier } from "../actions";
 import SupplierForm from "../SupplierForm";
 
+import CsrfInput from "@/components/CsrfInput";
 export const dynamic = "force-dynamic";
 
 export default async function SupplierDetail({
@@ -61,6 +62,7 @@ export default async function SupplierDetail({
           <Link href={`/grn/payables?supplier=${id}`} className="btn-ghost btn-sm">Pay supplier</Link>
           <Link href={`/suppliers/${id}?edit=1`} className="btn-ghost btn-sm">Edit</Link>
           <form action={toggleSupplier}>
+      <CsrfInput />
             <input type="hidden" name="id" value={id} />
             <button className="btn-ghost btn-sm">{s.isActive ? "Suspend" : "Restore"}</button>
           </form>

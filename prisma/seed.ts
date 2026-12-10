@@ -1,7 +1,7 @@
-import { PrismaClient } from "@prisma/client";
+import { createLocalClient } from "../lib/prisma-client";
 import bcrypt from "bcryptjs";
 
-const prisma = new PrismaClient();
+const prisma = createLocalClient();
 
 const P = (rupees: number) => Math.round(rupees * 100);
 const M = (units: number) => Math.round(units * 1_000_000);
@@ -119,6 +119,10 @@ async function main() {
   const bricks = await prisma.material.create({
     data: { name: "Red Brick A-Grade", categoryId: brickCat.id, unit: "PCS", defaultRatePaisa: P(18) },
   });
+  const openCement = await prisma.material.create({
+    data: { name: "Open Cement (KG)", categoryId: cementCat.id, unit: "KG", defaultRatePaisa: P(28) },
+  });
+  await prisma.material.update({ where: { id: opc.id }, data: { sourceMaterialId: openCement.id } });
 
   await prisma.service.createMany({
     data: [
@@ -516,8 +520,7 @@ async function main() {
   // ── pending bills ──
   await prisma.pendingBill.createMany({
     data: [
-      { entrySeq: 1, billKind: "SALE", sourceModule: "sales", sourceTable: "direct_sale", sourceId: sale1.id, sourceBillNo: sale1.billNo, transactionType: "CASH", amountPaisa: sale1.totalPaisa, status: "PENDING" },
-      { entrySeq: 2, billKind: "SALE", sourceModule: "sales", sourceTable: "direct_sale", sourceId: sale2.id, sourceBillNo: sale2.billNo, transactionType: "CREDIT", amountPaisa: sale2.totalPaisa, status: "PENDING" },
+      { entrySeq: 1, billKind: "SALE", sourceModule: "sales", sourceTable: "direct_sale", sourceId: sale2.id, sourceBillNo: sale2.billNo, transactionType: "CREDIT", amountPaisa: sale2.duePaisa, status: "PENDING" },
     ],
   });
 

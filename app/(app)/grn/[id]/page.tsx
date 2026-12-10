@@ -8,6 +8,7 @@ import { dateLabel } from "@/lib/helpers";
 import { Banner } from "@/components/ui";
 import { voidGrn } from "../actions";
 
+import CsrfInput from "@/components/CsrfInput";
 export const dynamic = "force-dynamic";
 
 export default async function GrnDetail({
@@ -53,6 +54,7 @@ export default async function GrnDetail({
           <Link href={`/grn/payables?supplier=${grn.supplierId}`} className="btn-ghost btn-sm">Pay supplier</Link>
           {canVoid ? (
             <form action={voidGrn}>
+      <CsrfInput />
               <input type="hidden" name="id" value={id} />
               <button className="btn-danger btn-sm" formNoValidate>Void GRN</button>
             </form>

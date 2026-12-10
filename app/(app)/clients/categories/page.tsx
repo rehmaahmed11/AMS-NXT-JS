@@ -4,6 +4,7 @@ import { pageUser } from "@/lib/guard";
 import { Banner } from "@/components/ui";
 import { saveClientCategory } from "../actions";
 
+import CsrfInput from "@/components/CsrfInput";
 export const dynamic = "force-dynamic";
 
 export default async function ClientCategories({
@@ -26,6 +27,7 @@ export default async function ClientCategories({
       <Banner kind="error">{searchParams.error}</Banner>
 
       <form action={saveClientCategory} className="card flex gap-2 p-3">
+      <CsrfInput />
         <input name="name" className="input" placeholder="New category name" required />
         <button className="btn-primary whitespace-nowrap">Add</button>
       </form>

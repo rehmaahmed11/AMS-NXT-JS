@@ -9,6 +9,7 @@ import { pageUser } from "@/lib/guard";
 import { money, fmtPaisa } from "@/lib/money";
 import { fmtMicro } from "@/lib/units";
 import { accountBalance, clientBalance, supplierBalance } from "@/lib/ledger";
+import { profitAndLoss } from "@/lib/pnl";
 
 export const dynamic = "force-dynamic";
 
@@ -30,7 +31,7 @@ export default async function Dashboard() {
     openBookings, promiseDue, taskerOpen, stockMoves, materials,
     recentSales, recentGrns, weekSales,
   ] = await Promise.all([
-    prisma.account.findMany({ where: { isActive: true } }),
+    prisma.account.findMany({ where: { isActive: true, role: "OPERATING" } }),
     prisma.directSale.aggregate({ where: { isVoid: false, date: { gte: today } }, _sum: { totalPaisa: true }, _count: true }),
     prisma.directSale.aggregate({ where: { isVoid: false, date: { gte: monthStart } }, _sum: { totalPaisa: true, costPaisa: true }, _count: true }),
     prisma.grn.aggregate({ where: { isVoid: false, date: { gte: monthStart } }, _sum: { totalPaisa: true }, _count: true }),
@@ -83,8 +84,10 @@ export default async function Dashboard() {
   const nameOf = new Map(materials.map((m) => [m.id, m.name]));
   const stockRows = [...perMaterial.values()].map((v) => ({ ...v, name: nameOf.get(v.id) ?? "Unknown material" })).filter((r) => Math.abs(r.qty) > 0).sort((a, b) => a.name.localeCompare(b.name));
 
-  const grossProfit = (salesMonth._sum.totalPaisa ?? 0) - (salesMonth._sum.costPaisa ?? 0);
-  const bookingOpenValue = openBookings.reduce((a, b) => a + (b.totalPaisa - b.advancePaisa - b.deliveredPaisa), 0);
+  const monthPnl = await profitAndLoss(monthStart, new Date(today.getTime() + 864e5 - 1));
+  const grossProfit = monthPnl.grossProfit;
+  const bookingOpenValue = openBookings.reduce((a, b) => a + Math.max(0, b.totalPaisa - b.deliveredPaisa), 0);
+  const bookingAdvancesHeld = openBookings.reduce((a, b) => a + Math.max(0, Math.min(b.totalPaisa - b.deliveredPaisa, b.advancePaisa - b.deliveredPaisa)), 0);
   const weekDays = Array.from({ length: 7 }, (_, index) => {
     const date = new Date(weekStart);
     date.setDate(date.getDate() + index);
@@ -138,9 +141,9 @@ export default async function Dashboard() {
               </div>
             </div>
             <div className="grid grid-cols-3 gap-3 border-t border-[var(--line)] pt-4 md:grid-cols-1 md:border-l md:border-t-0 md:pl-5 md:pt-0">
-              <PulseStat label="Gross profit" value={money(grossProfit)} note="This month · FIFO" positive />
+              <PulseStat label="Gross profit" value={money(grossProfit)} note="This month · recorded FIFO cost" positive />
               <PulseStat label="Purchases" value={money(grnsMonth._sum.totalPaisa ?? 0)} note={`${grnsMonth._count} GRNs this month`} />
-              <PulseStat label="Booking advances" value={money(openBookings.reduce((a, b) => a + b.advancePaisa, 0))} note={`${money(bookingOpenValue)} undelivered`} />
+              <PulseStat label="Booking advances" value={money(bookingAdvancesHeld)} note={`${money(bookingOpenValue)} undelivered`} />
             </div>
           </div>
         </section>

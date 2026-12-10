@@ -2,11 +2,12 @@
 
 import { useMemo, useState } from "react";
 import { fmtPaisa, toPaisa, mulPaisa } from "@/lib/money";
-import { toMicro, fmtMicro } from "@/lib/units";
+import { toMicro, fmtMicro, numberToMicro, allocateMicro } from "@/lib/units";
 
 export type LineRow = {
   key: string;
   materialId: string;
+  serviceId?: string;
   qty: string;
   unit: string;
   rate: string;
@@ -20,6 +21,7 @@ export type MaterialOpt = {
   name: string;
   unit: string;
   ratePaisa: number;
+  serviceName?: string;
   isBagConvertible: boolean;
   kgPerBag: number;
   stockUnitBalances?: { unit: string; qtyMicro: number }[];
@@ -68,13 +70,27 @@ export default function LineEditor({
   function onMaterial(key: string, value: string) {
     const m = matById.get(value);
     if (!m) return update(key, { materialId: value });
+    const isService = m.serviceName !== undefined;
     update(key, {
       materialId: value,
+      serviceId: isService ? value : undefined,
+      description: isService ? m.serviceName ?? "" : "",
+      isService,
       unit: m.unit,
       rate: m.ratePaisa ? (m.ratePaisa / 100).toFixed(2) : "",
-      isService: false,
     });
   }
+
+  const stockShown = (m: MaterialOpt | undefined, unit: string) => {
+    if (!m) return fmtMicro(0, unit);
+    if (m.stockUnitBalances?.some((stock) => stock.unit === unit))
+      return fmtMicro(m.stockUnitBalances.find((stock) => stock.unit === unit)!.qtyMicro, unit);
+    if (!m.isBagConvertible || !m.kgPerBag || !["KG", "BAGS"].includes(unit)) return fmtMicro(0, unit);
+    const source = m.stockUnitBalances?.find((stock) => ["KG", "BAGS"].includes(stock.unit));
+    if (!source) return fmtMicro(0, unit);
+    const inKg = source.unit === "BAGS" ? Math.round((source.qtyMicro * m.kgPerBag) / 1) : source.qtyMicro;
+    return fmtMicro(unit === "BAGS" ? Math.round(inKg / m.kgPerBag) : inKg, unit);
+  };
 
   const totals = useMemo(() => {
     let sub = 0;
@@ -93,11 +109,12 @@ export default function LineEditor({
       .filter((r) => r.materialId || r.description)
       .map((r) => ({
         materialId: r.materialId ? Number(r.materialId) : null,
+        serviceId: r.serviceId ? Number(r.serviceId) : null,
         description: r.description || "",
         isService: !!r.isService,
-        qty: r.qty,
+        qty: toMicro(r.qty),
         unit: r.unit,
-        rate: r.rate,
+        rate: toPaisa(r.rate),
       }))
   );
 
@@ -124,11 +141,10 @@ export default function LineEditor({
             {rows.map((r) => {
               const m = matById.get(r.materialId);
               const amt = mulPaisa(toPaisa(r.rate), toMicro(r.qty));
-              const stockFor = m?.stockUnitBalances?.find((s) => s.unit === r.unit);
               return (
                 <tr key={r.key}>
                   <td className="min-w-[220px]">
-                    {allowService && r.isService ? (
+                    {allowService && r.isService && !r.serviceId ? (
                       <input
                         className="input"
                         placeholder="Service description"
@@ -142,7 +158,7 @@ export default function LineEditor({
                         onChange={(e) => {
                           const v = e.target.value;
                           if (allowService && v === "__service") {
-                            update(r.key, { isService: true, materialId: "", description: "" });
+                            update(r.key, { isService: true, materialId: "", serviceId: undefined, description: "" });
                           } else {
                             onMaterial(r.key, v);
                           }
@@ -150,17 +166,16 @@ export default function LineEditor({
                       >
                         <option value="">— select material —</option>
                         {materials.map((mm) => (
-                          <option key={mm.id} value={mm.id}>
-                            {mm.name}
+                          <option key={`${mm.serviceName !== undefined ? "service" : "material"}-${mm.id}`} value={mm.id}>
+                            {mm.serviceName !== undefined ? `Service · ${mm.serviceName}` : mm.name}
                           </option>
                         ))}
                         {allowService ? <option value="__service">✎ Free-text service line</option> : null}
                       </select>
                     )}
-                    {showStock && m ? (
+                    {showStock && m && !r.isService ? (
                       <div className="mt-1 text-[11px] text-[var(--muted)]">
-                        In stock:{" "}
-                        {stockFor ? fmtMicro(stockFor.qtyMicro, r.unit) : fmtMicro(0, r.unit)}
+                        In stock: {stockShown(m, r.unit)}
                         {m.isBagConvertible ? ` · ${m.kgPerBag} kg/bag` : ""}
                       </div>
                     ) : null}
@@ -181,13 +196,21 @@ export default function LineEditor({
                       <select
                         className="select"
                         value={r.unit}
-                        disabled={!unitEditable}
+                        disabled={!unitEditable || !m}
                         onChange={(e) => update(r.key, { unit: e.target.value })}
                       >
-                        <option value="KG">KG</option>
-                        <option value="BAGS">Bags</option>
-                        <option value="TONS">Tons</option>
-                        <option value="PCS">Pcs</option>
+                        {m ? (
+                          m.isBagConvertible ? (
+                            <>
+                              <option value="BAGS">Bags</option>
+                              <option value="KG">KG</option>
+                            </>
+                          ) : (
+                            <option value={m.unit}>{m.unit}</option>
+                          )
+                        ) : (
+                          <option value={r.unit}>{r.unit}</option>
+                        )}
                       </select>
                     )}
                   </td>

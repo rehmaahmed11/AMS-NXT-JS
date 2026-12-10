@@ -3,6 +3,7 @@ import { toMicro } from "./units";
 
 export type ParsedLine = {
   materialId: number | null;
+  serviceId: number | null;
   description: string;
   isService: boolean;
   qtyMicro: number;
@@ -25,20 +26,29 @@ export function parseLines(raw: FormDataEntryValue | null): ParsedLine[] {
   for (const row of arr as Record<string, unknown>[]) {
     const qtyMicro = toMicro(String(row.qty ?? ""));
     const ratePaisa = toPaisa(String(row.rate ?? ""));
-    const materialId = row.materialId ? Number(row.materialId) : null;
     const isService = !!row.isService;
+    const rawMaterialId = row.materialId ? Number(row.materialId) : null;
+    const rawServiceId = row.serviceId ? Number(row.serviceId) : null;
     const description = String(row.description ?? "").trim();
 
-    if (isService && !description) continue;
-    if (!materialId && !isService) continue;
-    if (!qtyMicro || !ratePaisa) continue;
+    // LineEditor uses positive material IDs for both material and service
+    // catalog choices. serviceId identifies the non-stock catalog row.
+    const materialId = isService ? null : rawMaterialId;
+    const serviceId = isService ? rawServiceId : null;
+    if (isService && !description && !serviceId) continue;
+    if (!isService && !materialId) continue;
+    if (qtyMicro <= 0) continue;
+    if (ratePaisa < 0) throw new Error("Line rates cannot be negative.");
+    if (!Number.isSafeInteger(qtyMicro) || !Number.isSafeInteger(ratePaisa)) throw new Error("A quantity or rate is too large.");
+    if (!isService && !materialId) continue;
 
     out.push({
       materialId,
+      serviceId,
       description,
       isService,
       qtyMicro,
-      unit: String(row.unit ?? "KG"),
+      unit: isService ? "SERVICE" : String(row.unit ?? "KG"),
       ratePaisa,
       amountPaisa: mulPaisa(ratePaisa, qtyMicro),
     });

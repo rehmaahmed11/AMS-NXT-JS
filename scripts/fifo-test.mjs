@@ -1,9 +1,9 @@
 // Exercises the real FIFO engine against a scratch material.
-import { PrismaClient } from "@prisma/client";
+import { createLocalClient } from "../lib/prisma-client.ts";
 import { consumeFifo, receiveStock, restoreStock } from "../lib/stock.ts";
 import { postMoney, accountBalance } from "../lib/ledger.ts";
 
-const prisma = new PrismaClient();
+const prisma = createLocalClient();
 const M = (u) => Math.round(u * 1e6);
 const P = (r) => Math.round(r * 100);
 let pass = 0, fail = 0;

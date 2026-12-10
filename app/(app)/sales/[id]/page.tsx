@@ -8,6 +8,7 @@ import { dateInput, dateLabel } from "@/lib/helpers";
 import { Banner } from "@/components/ui";
 import { voidSale, receiveOnSale } from "../actions";
 
+import CsrfInput from "@/components/CsrfInput";
 export const dynamic = "force-dynamic";
 
 export default async function SaleDetail({
@@ -20,7 +21,7 @@ export default async function SaleDetail({
 
   const [mats, accounts, settings, client, payments, booking] = await Promise.all([
     prisma.material.findMany({ select: { id: true, name: true, unit: true } }),
-    prisma.account.findMany({ where: { isActive: true }, orderBy: { name: "asc" } }),
+    prisma.account.findMany({ where: { isActive: true, role: "OPERATING" }, orderBy: { name: "asc" } }),
     prisma.settings.findUnique({ where: { id: 1 } }),
     sale.clientId ? prisma.client.findUnique({ where: { id: sale.clientId } }) : null,
     prisma.accountTransaction.findMany({ where: { sourceType: "SALE", sourceId: id }, orderBy: { date: "asc" } }),
@@ -54,6 +55,7 @@ export default async function SaleDetail({
           ) : null}
           {!sale.isVoid ? (
             <form action={voidSale}>
+      <CsrfInput />
               <input type="hidden" name="id" value={id} />
               <button className="btn-danger btn-sm" formNoValidate>Void</button>
             </form>
@@ -63,7 +65,7 @@ export default async function SaleDetail({
 
       <div className="grid gap-3 sm:grid-cols-4 no-print">
         <div className="kpi"><div className="kpi-label">Bill total</div><div className="kpi-value">{money(sale.totalPaisa)}</div></div>
-        <div className="kpi"><div className="kpi-label">Received</div><div className="kpi-value text-[var(--success)]">{money(sale.paidNowPaisa)}</div></div>
+        <div className="kpi"><div className="kpi-label">Received</div><div className="kpi-value text-[var(--success)]">{money(sale.paidNowPaisa)}</div><div className="kpi-sub">{money(sale.advanceAppliedPaisa)} from booking advance</div></div>
         <div className="kpi"><div className="kpi-label">Outstanding</div><div className={`kpi-value ${sale.duePaisa > 0 ? "text-[var(--danger)]" : ""}`}>{money(sale.duePaisa)}</div></div>
         <div className="kpi"><div className="kpi-label">Gross margin</div><div className="kpi-value text-[var(--success)]">{money(margin)}</div><div className="kpi-sub">{pct(margin, sale.totalPaisa)}% · FIFO cost {money(sale.costPaisa)}</div></div>
       </div>
@@ -113,6 +115,7 @@ export default async function SaleDetail({
             </p>
           ) : (
             <form action={receiveOnSale} className="space-y-3">
+      <CsrfInput />
               <input type="hidden" name="id" value={id} />
               <div className="grid grid-cols-2 gap-3">
                 <div>

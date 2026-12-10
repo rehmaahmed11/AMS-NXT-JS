@@ -15,7 +15,7 @@ function back(p: string, k: "ok" | "error", m: string): never {
 
 export async function saveUser(fd: FormData) {
   let user;
-  try { user = await adminUser(); }
+  try { user = await adminUser(undefined, fd); }
   catch (e) { back("/admin/users", "error", (e as Error).message); }
 
   const id = int(fd, "id");
@@ -75,7 +75,7 @@ export async function saveUser(fd: FormData) {
 
 export async function toggleUser(fd: FormData) {
   let user;
-  try { user = await adminUser(); }
+  try { user = await adminUser(undefined, fd); }
   catch (e) { back("/admin/users", "error", (e as Error).message); }
   const id = int(fd, "id");
   const u = await prisma.user.findUnique({ where: { id } });
@@ -93,7 +93,7 @@ export async function toggleUser(fd: FormData) {
 
 export async function toggleReadOnly(fd: FormData) {
   let user;
-  try { user = await adminUser(); }
+  try { user = await adminUser(undefined, fd); }
   catch (e) { back("/admin/users", "error", (e as Error).message); }
   const id = int(fd, "id");
   const u = await prisma.user.findUnique({ where: { id } });
@@ -108,7 +108,7 @@ export async function toggleReadOnly(fd: FormData) {
 
 export async function saveSettings(fd: FormData) {
   let user;
-  try { user = await adminUser(); }
+  try { user = await adminUser(undefined, fd); }
   catch (e) { back("/admin/settings", "error", (e as Error).message); }
 
   await prisma.settings.upsert({
@@ -148,7 +148,7 @@ export async function saveSettings(fd: FormData) {
 
 export async function saveMasters(fd: FormData) {
   let user;
-  try { user = await writeUser("admin"); }
+  try { user = await writeUser("admin", fd); }
   catch (e) { back("/admin/masters", "error", (e as Error).message); }
 
   const kind = str(fd, "kind");
@@ -182,13 +182,14 @@ export async function saveMasters(fd: FormData) {
 /** Take a full database snapshot (copy of the SQLite file) on the server. */
 export async function takeSnapshot(fd: FormData) {
   let user;
-  try { user = await adminUser(); }
+  try { user = await adminUser(undefined, fd); }
   catch (e) { back("/admin/governance", "error", (e as Error).message); }
 
   const label = str(fd, "label") || "manual";
+  const backupSettings = await prisma.dailyDbBackupSettings.findUnique({ where: { id: 1 } });
   const { createBackup } = await import("@/lib/backup");
   try {
-    const info = await createBackup(label);
+    const info = await createBackup(label, backupSettings?.targetDir);
     await prisma.dailyDbBackupHistory.create({
       data: {
         fileName: info.fileName,
@@ -196,7 +197,7 @@ export async function takeSnapshot(fd: FormData) {
         status: "OK",
         triggerType: "MANUAL",
         finishedAt: new Date(),
-        message: label,
+        message: `${label}; sha256=${info.checksumSha256}`,
       },
     });
     await prisma.auditLog.create({
@@ -215,7 +216,7 @@ export async function takeSnapshot(fd: FormData) {
 /** Wipe test data while keeping logins and settings. Always snapshots first. */
 export async function wipeOperationalData(fd: FormData) {
   let user;
-  try { user = await adminUser(); }
+  try { user = await adminUser(undefined, fd); }
   catch (e) { back("/admin/governance", "error", (e as Error).message); }
   if (user.role !== "ROOT") back("/admin/governance", "error", "Only a root user can wipe data.");
 
@@ -223,9 +224,34 @@ export async function wipeOperationalData(fd: FormData) {
   if (confirm !== "WIPE") back("/admin/governance", "error", 'Type WIPE in the box to confirm.');
 
   const { createBackup } = await import("@/lib/backup");
-  const info = await createBackup("pre-wipe");
+  let info;
+  try {
+    info = await createBackup("pre-wipe");
+  } catch (e) {
+    back("/admin/governance", "error", "Wipe blocked because a verified backup could not be created: " + (e as Error).message);
+  }
 
   await prisma.$transaction(async (tx) => {
+    const { reverseDailyDifference } = await import("@/lib/reconciliation");
+    const dailyDifferences = await tx.cashDayDifference.findMany({ where: { status: "POSTED" } });
+    for (const difference of dailyDifferences) await reverseDailyDifference(tx, difference.id);
+    const reconciliations = await tx.accountReconciliation.findMany({ where: { differencePaisa: { not: 0 } } });
+    for (const reconciliation of reconciliations) {
+      await tx.accountTransaction.updateMany({
+        where: { sourceType: "RECONCILIATION", sourceId: reconciliation.id, isVoid: false },
+        data: { isVoid: true, voidedAt: new Date() },
+      });
+    }
+    await tx.stockRestoreAllocation.deleteMany();
+    await tx.stockIssueAllocation.deleteMany();
+    await tx.supplierPaymentAllocation.deleteMany();
+    await tx.driverPaymentAllocation.deleteMany();
+    await tx.driverWaiveAllocation.deleteMany();
+    await tx.driverWaiveOff.deleteMany();
+    await tx.requestReplay.deleteMany();
+    await tx.bookingAdvanceAllocation.deleteMany();
+    await tx.accountTransfer.deleteMany();
+    await tx.directSaleDraft.deleteMany();
     await tx.directSaleItem.deleteMany();
     await tx.directSale.deleteMany();
     await tx.grnAllocation.deleteMany();
@@ -238,9 +264,15 @@ export async function wipeOperationalData(fd: FormData) {
     await tx.materialReturnItem.deleteMany();
     await tx.materialReturn.deleteMany();
     await tx.accountTransaction.deleteMany();
+    await tx.cashDayDifference.deleteMany();
+    await tx.cashDayAccountPosition.deleteMany();
+    await tx.cashDayLock.deleteMany();
+    await tx.accountReconciliation.deleteMany();
+    await tx.cashFlowEntryAudit.deleteMany();
     await tx.cashFlowEntry.deleteMany();
     await tx.supplierPayment.deleteMany();
     await tx.deliveryPersonPayment.deleteMany();
+    await tx.deliveryRent.deleteMany();
     await tx.stockMovement.deleteMany();
     await tx.stockAdjustment.deleteMany();
     await tx.pendingBill.deleteMany();

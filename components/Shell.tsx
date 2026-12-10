@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import CsrfInput from "@/components/CsrfInput";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -270,6 +271,7 @@ export default function Shell({
                   </div>
                   <Link href="/admin/settings" className="mt-1 flex items-center gap-2 rounded-lg px-2.5 py-2 text-[12px] font-medium hover:bg-[var(--surface-subtle)]"><Settings2 size={15} /> Company settings</Link>
                   <form action="/api/logout" method="post">
+                    <CsrfInput />
                     <button className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-[12px] font-medium text-[var(--danger)] hover:bg-[var(--danger-soft)]"><LogOut size={15} /> Sign out</button>
                   </form>
                 </div>

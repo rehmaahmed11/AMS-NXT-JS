@@ -4,6 +4,7 @@
 
 generator client {
   provider        = "prisma-client-js"
+  engineType      = "client"
   previewFeatures = ["driverAdapters"]
 }
 
@@ -15,30 +16,40 @@ datasource db {
 // ───────────────────────────── AUTH & SYSTEM ─────────────────────────────
 
 model User {
-  id           Int      @id @default(autoincrement())
-  username     String   @unique
+  id           Int       @id @default(autoincrement())
+  username     String    @unique
   passwordHash String
   fullName     String
-  role         String   @default("USER") // ROOT | ADMIN | USER
-  isActive     Boolean  @default(true)
-  isReadOnly   Boolean  @default(false)
-  perms        String   @default("{}") // JSON: module -> "none"|"read"|"write"
-  createdAt    DateTime @default(now())
+  role         String    @default("USER") // ROOT | ADMIN | USER
+  isActive     Boolean   @default(true)
+  isReadOnly   Boolean   @default(false)
+  perms        String    @default("{}") // JSON: module -> "none"|"read"|"write"
+  createdAt    DateTime  @default(now())
   lastLoginAt  DateTime?
 
   sessions Session[]
 }
 
 model Session {
-  id         Int      @id @default(autoincrement())
-  sid        String   @unique
+  id         Int       @id @default(autoincrement())
+  sid        String    @unique
   userId     Int
-  user       User     @relation(fields: [userId], references: [id])
+  user       User      @relation(fields: [userId], references: [id])
   ip         String?
   userAgent  String?
-  createdAt  DateTime @default(now())
-  lastSeenAt DateTime @default(now())
-  endedAt    DateTime?
+  createdAt   DateTime @default(now())
+  lastSeenAt  DateTime @default(now())
+  expiresAt   DateTime?
+  endedAt     DateTime?
+}
+
+model LoginAttempt {
+  id          Int       @id @default(autoincrement())
+  key         String    @unique
+  count       Int       @default(0)
+  windowStart DateTime  @default(now())
+  lockedUntil DateTime?
+  updatedAt   DateTime  @updatedAt
 }
 
 model StaffEmail {
@@ -58,21 +69,21 @@ model RootRecoveryCode {
 }
 
 model Settings {
-  id             Int      @id @default(1)
-  companyName    String   @default("Fazal Building Materials")
-  tagline        String   @default("Building Materials Trading")
-  address        String   @default("")
-  phone          String   @default("")
-  phone2         String   @default("")
-  ntn            String   @default("")
-  currency       String   @default("PKR")
-  billTermsText  String   @default("Goods once sold will not be taken back. Claims within 24 hours.")
-  showUrduBill   Boolean  @default(true)
-  qrPublicBase   String   @default("")
-  requireCsrf    Boolean  @default(true)
-  sessionHours   Int      @default(12)
-  allowNegativeStock Boolean @default(false)
-  updatedAt      DateTime @updatedAt
+  id                 Int      @id @default(1)
+  companyName        String   @default("Fazal Building Materials")
+  tagline            String   @default("Building Materials Trading")
+  address            String   @default("")
+  phone              String   @default("")
+  phone2             String   @default("")
+  ntn                String   @default("")
+  currency           String   @default("PKR")
+  billTermsText      String   @default("Goods once sold will not be taken back. Claims within 24 hours.")
+  showUrduBill       Boolean  @default(true)
+  qrPublicBase       String   @default("")
+  requireCsrf        Boolean  @default(true)
+  sessionHours       Int      @default(12)
+  allowNegativeStock Boolean  @default(false)
+  updatedAt          DateTime @updatedAt
 }
 
 model BillCounter {
@@ -123,37 +134,37 @@ model ClientCategory {
 }
 
 model Client {
-  id                 Int      @id @default(autoincrement())
-  name               String
-  phone              String   @default("")
-  phone2             String   @default("")
-  address            String   @default("")
-  categoryId         Int?
-  openingBalancePaisa Int     @default(0) // +ve = client owes us
-  openingBalanceDate DateTime?
-  notes              String   @default("")
-  isActive           Boolean  @default(true)
-  isOpenKhata        Boolean  @default(false)
-  transferredToId    Int?
-  createdAt          DateTime @default(now())
-  createdBy          String   @default("")
+  id                  Int       @id @default(autoincrement())
+  name                String
+  phone               String    @default("")
+  phone2              String    @default("")
+  address             String    @default("")
+  categoryId          Int?
+  openingBalancePaisa Int       @default(0) // +ve = client owes us
+  openingBalanceDate  DateTime?
+  notes               String    @default("")
+  isActive            Boolean   @default(true)
+  isOpenKhata         Boolean   @default(false)
+  transferredToId     Int?
+  createdAt           DateTime  @default(now())
+  createdBy           String    @default("")
 
   @@index([name])
   @@index([phone])
 }
 
 model Supplier {
-  id                  Int      @id @default(autoincrement())
+  id                  Int       @id @default(autoincrement())
   name                String
-  phone               String   @default("")
-  address             String   @default("")
-  openingBalancePaisa Int      @default(0) // +ve = we owe supplier
+  phone               String    @default("")
+  address             String    @default("")
+  openingBalancePaisa Int       @default(0) // +ve = we owe supplier
   openingBalanceDate  DateTime?
-  notes               String   @default("")
-  isActive            Boolean  @default(true)
+  notes               String    @default("")
+  isActive            Boolean   @default(true)
   transferredToId     Int?
-  createdAt           DateTime @default(now())
-  createdBy           String   @default("")
+  createdAt           DateTime  @default(now())
+  createdBy           String    @default("")
 
   @@index([name])
 }
@@ -165,37 +176,39 @@ model MaterialCategory {
 }
 
 model Material {
-  id            Int      @id @default(autoincrement())
-  name          String
-  categoryId    Int?
-  unit          String   @default("KG") // KG | BAGS | TONS | PCS
-  defaultRatePaisa Int   @default(0)
-  isBagConvertible Boolean @default(false) // cement: BAGS <-> KG
-  kgPerBag      Int      @default(50) // decimal-free: kg per bag
-  minStockMicro Int      @default(0)
-  isActive      Boolean  @default(true)
-  createdAt     DateTime @default(now())
+  id               Int      @id @default(autoincrement())
+  name             String
+  categoryId       Int?
+  unit             String   @default("KG") // KG | BAGS | TONS | PCS
+  defaultRatePaisa Int      @default(0)
+  isBagConvertible Boolean  @default(false) // cement: BAGS <-> KG
+  kgPerBag         Int      @default(50) // decimal-free: kg per bag
+  minStockMicro    Int      @default(0)
+  isActive         Boolean  @default(true)
+  isService        Boolean  @default(false)
+  sourceMaterialId Int? // linked open-cement output for bag conversion
+  createdAt        DateTime @default(now())
 
   @@index([name])
 }
 
 model DeliveryPerson {
-  id                  Int      @id @default(autoincrement())
+  id                  Int       @id @default(autoincrement())
   name                String
-  phone               String   @default("")
-  vehicleNo           String   @default("")
-  openingBalancePaisa Int      @default(0)
+  phone               String    @default("")
+  vehicleNo           String    @default("")
+  openingBalancePaisa Int       @default(0)
   openingBalanceDate  DateTime?
-  isActive            Boolean  @default(true)
-  createdAt           DateTime @default(now())
+  isActive            Boolean   @default(true)
+  createdAt           DateTime  @default(now())
 }
 
 model Service {
-  id         Int      @id @default(autoincrement())
-  name       String
-  ratePaisa  Int      @default(0)
-  isActive   Boolean  @default(true)
-  createdAt  DateTime @default(now())
+  id        Int      @id @default(autoincrement())
+  name      String
+  ratePaisa Int      @default(0)
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
 }
 
 model AccountCategory {
@@ -205,15 +218,16 @@ model AccountCategory {
 }
 
 model Account {
-  id                  Int      @id @default(autoincrement())
+  id                  Int       @id @default(autoincrement())
   name                String
-  kind                String   @default("CASH") // CASH | BANK
-  number              String   @default("")
+  kind                String    @default("CASH") // CASH | BANK
+  role                String    @default("OPERATING") // OPERATING | COUNTER_LESS | COUNTER_EXCESS
+  number              String    @default("")
   categoryId          Int?
-  openingBalancePaisa Int      @default(0)
+  openingBalancePaisa Int       @default(0)
   openingBalanceDate  DateTime?
-  isActive            Boolean  @default(true)
-  createdAt           DateTime @default(now())
+  isActive            Boolean   @default(true)
+  createdAt           DateTime  @default(now())
 
   transactions AccountTransaction[]
 }
@@ -229,118 +243,140 @@ model TermsAndConditions {
 // ───────────────────────────── PURCHASES (GRN) ─────────────────────────────
 
 model Grn {
-  id           Int      @id @default(autoincrement())
-  grnNo        String   @unique
-  date         DateTime
-  supplierId   Int
-  invoiceNo    String   @default("")
-  vehicleNo    String   @default("")
-  notes        String   @default("")
-  subtotalPaisa Int     @default(0)
-  landedPaisa  Int      @default(0) // freight/loading charged into stock cost
-  expensePaisa Int      @default(0) // separate operating expense — never in stock cost
-  totalPaisa   Int      @default(0) // subtotal + landed
-  isVoid       Boolean  @default(false)
-  voidedAt     DateTime?
-  createdBy    String   @default("")
-  createdAt    DateTime @default(now())
+  id            Int       @id @default(autoincrement())
+  grnNo         String    @unique
+  date          DateTime
+  supplierId    Int
+  invoiceNo     String    @default("")
+  vehicleNo     String    @default("")
+  notes         String    @default("")
+  subtotalPaisa Int       @default(0)
+  landedPaisa   Int       @default(0) // freight/loading charged into stock cost
+  expensePaisa  Int       @default(0) // separate operating expense — never in stock cost
+  totalPaisa    Int       @default(0) // subtotal + landed
+  isVoid        Boolean   @default(false)
+  voidedAt      DateTime?
+  createdBy     String    @default("")
+  createdAt     DateTime  @default(now())
 
-  items    GrnItem[]
-  charges  GrnCharge[]
+  items   GrnItem[]
+  charges GrnCharge[]
 
   @@index([date])
   @@index([supplierId])
 }
 
 model GrnItem {
-  id          Int      @id @default(autoincrement())
-  grnId       Int
-  grn         Grn      @relation(fields: [grnId], references: [id], onDelete: Cascade)
-  materialId  Int
-  qtyMicro    Int
-  unit        String
-  ratePaisa   Int // per unit, paisa
-  amountPaisa Int
-  landedUnitPaisa Int @default(0) // allocated landed cost per unit
+  id              Int    @id @default(autoincrement())
+  grnId           Int
+  grn             Grn    @relation(fields: [grnId], references: [id], onDelete: Cascade)
+  materialId      Int
+  qtyMicro        Int
+  unit            String
+  ratePaisa       Int // per unit, paisa
+  amountPaisa     Int
+  landedUnitPaisa Int    @default(0) // allocated landed cost per unit
 
   @@index([grnId])
   @@index([materialId])
 }
 
 model GrnCharge {
-  id          Int      @id @default(autoincrement())
-  grnId       Int
-  grn         Grn      @relation(fields: [grnId], references: [id], onDelete: Cascade)
-  kind        String   @default("LANDED") // LANDED | EXPENSE
-  label       String
-  amountPaisa Int
-  accountId   Int?
-  paidNow     Boolean  @default(false)
-  txId        Int?
+  id             Int     @id @default(autoincrement())
+  grnId          Int
+  grn            Grn     @relation(fields: [grnId], references: [id], onDelete: Cascade)
+  kind           String  @default("LANDED") // LANDED | EXPENSE
+  label          String
+  amountPaisa    Int
+  accountId      Int?
+  paidNow        Boolean @default(false)
+  txId           Int?
+  supplierBilled Boolean @default(true)
 
   @@index([grnId])
 }
 
 // FIFO supply layer — one per GRN item, consumed by sales in date order.
 model GrnAllocation {
-  id               Int      @id @default(autoincrement())
-  grnId            Int
-  grnItemId        Int
-  materialId       Int
-  unit             String   @default("KG")
-  qtyInMicro       Int
+  id                Int      @id @default(autoincrement())
+  grnId             Int
+  grnItemId         Int
+  materialId        Int
+  unit              String   @default("KG")
+  qtyInMicro        Int
   qtyRemainingMicro Int
   unitCostPaisa    Int // landed cost per whole unit (paisa)
-  createdAt        DateTime @default(now())
+  costAdjustmentPaisa Int @default(0) // exact residual when micro quantity cannot represent a paisa rate
+  costKnown        Boolean @default(true)
+  sourceType        String   @default("")
+  sourceId          Int?
+  createdAt         DateTime @default(now())
 
   @@index([materialId, createdAt])
   @@index([grnId])
 }
 
 model SupplierPayment {
-  id            Int      @id @default(autoincrement())
-  supplierId    Int
-  grnId         Int?
-  date          DateTime
-  amountPaisa   Int
-  method        String   @default("CASH") // CASH | BANK | CHEQUE
-  accountId     Int?
-  reference     String   @default("")
-  notes         String   @default("")
-  txId          Int?
-  isVoid        Boolean  @default(false)
-  createdBy     String   @default("")
-  createdAt     DateTime @default(now())
+  id          Int      @id @default(autoincrement())
+  supplierId  Int
+  grnId       Int?
+  date        DateTime
+  amountPaisa Int
+  method      String   @default("CASH") // CASH | BANK | CHEQUE
+  accountId   Int?
+  reference   String   @default("")
+  notes       String   @default("")
+  txId        Int?
+  isVoid      Boolean  @default(false)
+  isAdvance   Boolean  @default(false)
+  createdBy   String   @default("")
+  createdAt   DateTime @default(now())
+
+  allocations SupplierPaymentAllocation[]
 
   @@index([supplierId])
   @@index([date])
 }
 
+model SupplierPaymentAllocation {
+  id          Int             @id @default(autoincrement())
+  paymentId   Int
+  payment     SupplierPayment @relation(fields: [paymentId], references: [id], onDelete: Cascade)
+  grnId       Int
+  amountPaisa Int
+  createdAt   DateTime        @default(now())
+
+  @@index([paymentId])
+  @@index([grnId])
+}
+
 // ───────────────────────────── SALES ─────────────────────────────
 
 model DirectSale {
-  id               Int      @id @default(autoincrement())
-  billNo           String   @unique
-  date             DateTime
-  category         String   @default("CASH") // CASH | CREDIT | OPEN_KHATA | BOOKING | MIXED
-  clientId         Int?
-  clientName       String   @default("") // open-khata / walk-in name
-  clientPhone      String   @default("")
-  subtotalPaisa    Int      @default(0)
-  discountPaisa    Int      @default(0)
-  freightPaisa     Int      @default(0) // delivery charge billed to client
-  totalPaisa       Int      @default(0)
-  paidNowPaisa     Int      @default(0)
-  duePaisa         Int      @default(0)
-  costPaisa        Int      @default(0) // FIFO cost of goods sold
-  deliveryPersonId Int?
-  bookingId        Int?
-  vehicleNo        String   @default("")
-  notes            String   @default("")
-  isVoid           Boolean  @default(false)
-  voidedAt         DateTime?
-  createdBy        String   @default("")
-  createdAt        DateTime @default(now())
+  id                Int       @id @default(autoincrement())
+  billNo            String    @unique
+  date              DateTime
+  category          String    @default("CASH") // CASH | CREDIT | OPEN_KHATA | BOOKING | MIXED
+  clientId          Int?
+  clientName        String    @default("") // open-khata / walk-in name
+  clientPhone       String    @default("")
+  subtotalPaisa     Int       @default(0)
+  discountPaisa     Int       @default(0)
+  freightPaisa      Int       @default(0) // delivery charge billed to client
+  totalPaisa        Int       @default(0)
+  paidNowPaisa      Int       @default(0)
+  advanceAppliedPaisa Int     @default(0) // booking liability settled; not new cash
+  returnCreditPaisa Int       @default(0)
+  duePaisa          Int       @default(0)
+  costPaisa         Int       @default(0) // FIFO cost of goods sold
+  deliveryPersonId  Int?
+  bookingId         Int?
+  vehicleNo         String    @default("")
+  notes             String    @default("")
+  isVoid            Boolean   @default(false)
+  voidedAt          DateTime?
+  createdBy         String    @default("")
+  createdAt         DateTime  @default(now())
 
   items DirectSaleItem[]
 
@@ -349,41 +385,49 @@ model DirectSale {
 }
 
 model DirectSaleItem {
-  id          Int    @id @default(autoincrement())
-  saleId      Int
-  sale        DirectSale @relation(fields: [saleId], references: [id], onDelete: Cascade)
-  materialId  Int
-  qtyMicro    Int
-  unit        String
-  ratePaisa   Int
-  amountPaisa Int
-  costPaisa   Int    @default(0)
+  id             Int        @id @default(autoincrement())
+  saleId         Int
+  sale           DirectSale @relation(fields: [saleId], references: [id], onDelete: Cascade)
+  materialId     Int
+  qtyMicro       Int
+  unit           String
+  ratePaisa      Int
+  amountPaisa    Int
+  discountPaisa  Int        @default(0)
+  costPaisa      Int        @default(0)
+  costKnown      Boolean    @default(true)
+  description    String     @default("")
+  serviceId      Int?
+  bookingItemId  Int?
 
   @@index([saleId])
+  @@index([bookingItemId])
 }
 
 model SaleDeliveryPerson {
-  id               Int    @id @default(autoincrement())
+  id               Int @id @default(autoincrement())
   saleId           Int
   deliveryPersonId Int
-  freightPaisa     Int    @default(0)
+  freightPaisa     Int @default(0)
 
   @@index([saleId])
 }
 
 model MaterialReturn {
-  id          Int      @id @default(autoincrement())
-  returnNo    String   @unique
-  date        DateTime
-  clientId    Int?
-  saleId      Int?
-  totalPaisa  Int      @default(0)
-  costPaisa   Int      @default(0)
-  reason      String   @default("")
-  notes       String   @default("")
-  isVoid      Boolean  @default(false)
-  createdBy   String   @default("")
-  createdAt   DateTime @default(now())
+  id                    Int      @id @default(autoincrement())
+  returnNo              String   @unique
+  date                  DateTime
+  clientId              Int?
+  saleId                Int?
+  totalPaisa            Int      @default(0)
+  refundPaisa           Int      @default(0)
+  discountReversedPaisa Int      @default(0)
+  costPaisa             Int      @default(0)
+  reason                String   @default("")
+  notes                 String   @default("")
+  isVoid                Boolean  @default(false)
+  createdBy             String   @default("")
+  createdAt             DateTime @default(now())
 
   items MaterialReturnItem[]
 
@@ -391,15 +435,19 @@ model MaterialReturn {
 }
 
 model MaterialReturnItem {
-  id          Int    @id @default(autoincrement())
-  returnId    Int
-  ret         MaterialReturn @relation(fields: [returnId], references: [id], onDelete: Cascade)
-  materialId  Int
-  qtyMicro    Int
-  unit        String
-  ratePaisa   Int
-  amountPaisa Int
-  costPaisa   Int    @default(0)
+  id                    Int            @id @default(autoincrement())
+  returnId              Int
+  ret                   MaterialReturn @relation(fields: [returnId], references: [id], onDelete: Cascade)
+  materialId            Int
+  qtyMicro              Int
+  unit                  String
+  ratePaisa             Int
+  amountPaisa           Int
+  discountReversedPaisa Int            @default(0)
+  costPaisa             Int            @default(0)
+  costKnown             Boolean        @default(true)
+  originalSaleItemId Int?
+  saleId             Int?
 }
 
 model Delivery {
@@ -421,7 +469,7 @@ model Delivery {
 }
 
 model DeliveryItem {
-  id         Int    @id @default(autoincrement())
+  id         Int      @id @default(autoincrement())
   deliveryId Int
   delivery   Delivery @relation(fields: [deliveryId], references: [id], onDelete: Cascade)
   materialId Int
@@ -437,6 +485,9 @@ model DeliveryRent {
   hirePaisa        Int      @default(0)
   rentPaisa        Int      @default(0)
   notes            String   @default("")
+  isVoid           Boolean  @default(false)
+  voidedAt         DateTime?
+  createdBy        String   @default("")
   createdAt        DateTime @default(now())
 }
 
@@ -450,7 +501,49 @@ model DeliveryPersonPayment {
   notes            String   @default("")
   txId             Int?
   isVoid           Boolean  @default(false)
+  voidedAt         DateTime?
+  createdBy        String   @default("")
   createdAt        DateTime @default(now())
+
+  allocations DriverPaymentAllocation[]
+}
+
+model DriverPaymentAllocation {
+  id        Int      @id @default(autoincrement())
+  paymentId Int
+  payment   DeliveryPersonPayment @relation(fields: [paymentId], references: [id], onDelete: Cascade)
+  rentId    Int?
+  amountPaisa Int
+  createdAt DateTime @default(now())
+
+  @@index([paymentId])
+  @@index([rentId])
+}
+
+model DriverWaiveOff {
+  id               Int      @id @default(autoincrement())
+  deliveryPersonId Int
+  date             DateTime
+  amountPaisa      Int
+  reason           String   @default("")
+  isVoid           Boolean  @default(false)
+  voidedAt         DateTime?
+  createdBy        String   @default("")
+  createdAt        DateTime @default(now())
+
+  allocations DriverWaiveAllocation[]
+}
+
+model DriverWaiveAllocation {
+  id          Int      @id @default(autoincrement())
+  waiveOffId  Int
+  waiveOff    DriverWaiveOff @relation(fields: [waiveOffId], references: [id], onDelete: Cascade)
+  rentId      Int?
+  amountPaisa Int
+  createdAt   DateTime @default(now())
+
+  @@index([waiveOffId])
+  @@index([rentId])
 }
 
 model WaiveOff {
@@ -465,14 +558,14 @@ model WaiveOff {
 }
 
 model Invoice {
-  id        Int      @id @default(autoincrement())
-  number    String   @unique
-  saleId    Int?
-  clientId  Int?
-  date      DateTime
-  amountPaisa Int    @default(0)
-  language  String   @default("EN") // EN | UR
-  createdAt DateTime @default(now())
+  id          Int      @id @default(autoincrement())
+  number      String   @unique
+  saleId      Int?
+  clientId    Int?
+  date        DateTime
+  amountPaisa Int      @default(0)
+  language    String   @default("EN") // EN | UR
+  createdAt   DateTime @default(now())
 }
 
 model PendingBill {
@@ -489,52 +582,76 @@ model PendingBill {
   status          String   @default("PENDING") // PENDING | PRINTED | ARCHIVED
   createdAt       DateTime @default(now())
 
+  @@unique([sourceModule, sourceId])
   @@index([status])
 }
 
 model DirectSaleDraft {
   id        Int      @id @default(autoincrement())
-  key       String   @unique
+  key       String
   payload   String   @default("{}")
   createdBy String   @default("")
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  @@unique([createdBy, key])
+}
+
+// Short-lived duplicate-submission replay. The key is a hash of the canonical
+// payload, scoped to the submitting user so one user's retry cannot consume
+// another user's legitimate submission.
+model RequestReplay {
+  id          Int      @id @default(autoincrement())
+  username    String   @default("")
+  scope       String
+  payloadHash String
+  resultType  String
+  resultId    Int
+  response    String   @default("{}")
+  createdAt   DateTime @default(now())
+
+  @@unique([username, scope, payloadHash])
+  @@index([createdAt])
 }
 
 // ───────────────────────────── BOOKINGS ─────────────────────────────
 
 model Booking {
-  id            Int      @id @default(autoincrement())
-  bookingNo     String   @unique
-  date          DateTime
-  clientId      Int
-  subtotalPaisa Int      @default(0)
-  discountPaisa Int      @default(0)
-  totalPaisa    Int      @default(0)
-  advancePaisa  Int      @default(0) // Paid Now — cash in, NOT revenue, NOT stock out
-  deliveredPaisa Int     @default(0)
-  status        String   @default("OPEN") // OPEN | PARTIAL | CLOSED | CANCELLED
-  notes         String   @default("")
-  createdBy     String   @default("")
-  createdAt     DateTime @default(now())
+  id             Int      @id @default(autoincrement())
+  bookingNo      String   @unique
+  date           DateTime
+  clientId       Int
+  subtotalPaisa  Int      @default(0)
+  discountPaisa  Int      @default(0)
+  totalPaisa     Int      @default(0)
+  advancePaisa   Int      @default(0) // Paid Now — cash in, NOT revenue, NOT stock out
+  deliveredPaisa Int      @default(0)
+  status         String   @default("OPEN") // OPEN | PARTIAL | CLOSED | CANCELLED
+  notes          String   @default("")
+  createdBy      String   @default("")
+  createdAt      DateTime @default(now())
 
   items       BookingItem[]
   allocations BookingAllocation[]
+  advances    BookingAdvanceAllocation[]
 
   @@index([date])
   @@index([clientId])
 }
 
 model BookingItem {
-  id          Int    @id @default(autoincrement())
-  bookingId   Int
-  booking     Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
-  materialId  Int
-  qtyMicro    Int
-  unit        String
-  ratePaisa   Int
-  amountPaisa Int
-  allocatedMicro Int @default(0)
+  id             Int     @id @default(autoincrement())
+  bookingId      Int
+  booking        Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  materialId     Int
+  qtyMicro       Int
+  unit           String
+  ratePaisa      Int
+  amountPaisa    Int
+  discountPaisa  Int     @default(0)
+  description    String  @default("")
+  isService      Boolean @default(false)
+  allocatedMicro Int     @default(0)
 
   @@index([bookingId])
 }
@@ -547,55 +664,116 @@ model BookingAllocation {
   saleId        Int?
   materialId    Int
   qtyMicro      Int
+  unit          String   @default("")
+  revenuePaisa  Int      @default(0)
   costPaisa     Int      @default(0)
   createdAt     DateTime @default(now())
 
   @@index([bookingId])
   @@index([bookingItemId])
+  @@index([saleId])
+}
+
+// Application of an existing booking advance to a delivery bill. This is a
+// settlement of money already received, never a second cash receipt.
+model BookingAdvanceAllocation {
+  id            Int      @id @default(autoincrement())
+  bookingId     Int
+  booking       Booking  @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  saleId        Int      @unique
+  amountPaisa   Int
+  reversedPaisa Int      @default(0)
+  date          DateTime
+  createdBy     String   @default("")
+  createdAt     DateTime @default(now())
+
+  @@index([bookingId])
 }
 
 model CementConversion {
-  id          Int      @id @default(autoincrement())
-  date        DateTime
-  bookingId   Int?
-  materialId  Int
-  bagsInMicro Int
-  kgOutMicro  Int
-  costInPaisa Int      @default(0)
-  costOutPaisa Int     @default(0) // must equal costIn — cost conservation
-  notes       String   @default("")
-  createdBy   String   @default("")
-  createdAt   DateTime @default(now())
+  id           Int      @id @default(autoincrement())
+  date         DateTime
+  bookingId    Int?
+  materialId   Int
+  outputMaterialId Int?
+  bagsInMicro  Int
+  kgOutMicro   Int
+  costInPaisa  Int      @default(0)
+  costOutPaisa Int      @default(0) // must equal costIn — cost conservation
+  notes        String   @default("")
+  createdBy    String   @default("")
+  createdAt    DateTime @default(now())
 }
 
 model CementConversionLayer {
-  id               Int      @id @default(autoincrement())
-  conversionId     Int
-  materialId       Int
+  id                Int      @id @default(autoincrement())
+  conversionId      Int
+  materialId        Int
   qtyRemainingMicro Int
-  unit             String
-  unitCostPaisa    Int
-  createdAt        DateTime @default(now())
+  unit              String
+  unitCostPaisa     Int
+  createdAt         DateTime @default(now())
 }
 
 // ───────────────────────────── STOCK ─────────────────────────────
 
 model StockMovement {
-  id          Int      @id @default(autoincrement())
-  date        DateTime
-  materialId  Int
-  qtyMicro    Int // signed: + in, - out
-  unit        String
-  kind        String // GRN | SALE | RETURN | ADJUST | CONVERT_IN | CONVERT_OUT | VOID_RESTORE
-  sourceType  String   @default("")
-  sourceId    Int?
-  ratePaisa   Int      @default(0)
-  costPaisa   Int      @default(0)
-  notes       String   @default("")
-  createdAt   DateTime @default(now())
+  id           Int      @id @default(autoincrement())
+  date         DateTime
+  materialId   Int
+  qtyMicro     Int // signed: + in, - out
+  unit         String
+  kind         String // GRN | SALE | RETURN | ADJUST | CONVERT_IN | CONVERT_OUT | VOID_RESTORE
+  sourceType   String   @default("")
+  sourceId     Int?
+  sourceItemId Int?
+  ratePaisa    Int      @default(0)
+  costPaisa    Int      @default(0)
+  costKnown    Boolean  @default(true)
+  notes        String   @default("")
+  createdAt    DateTime @default(now())
 
   @@index([materialId, date])
   @@index([kind])
+}
+
+// Immutable evidence of which FIFO lot supplied a stock issue.
+model StockIssueAllocation {
+  id            Int      @id @default(autoincrement())
+  layerId       Int
+  materialId    Int
+  sourceType    String
+  sourceId      Int
+  sourceItemId  Int?
+  qtyMicro      Int // quantity in the layer's unit
+  issueQtyMicro Int // quantity in the issue unit
+  issueUnit     String
+  costPaisa     Int
+  date          DateTime
+  createdAt     DateTime @default(now())
+
+  @@index([sourceType, sourceId])
+  @@index([layerId])
+}
+
+// Immutable evidence of a return/void restoring a previously issued lot.
+model StockRestoreAllocation {
+  id                Int      @id @default(autoincrement())
+  issueAllocationId Int
+  layerId           Int
+  materialId        Int
+  sourceType        String
+  sourceId          Int
+  sourceItemId      Int?
+  qtyMicro          Int
+  issueQtyMicro     Int
+  issueUnit         String
+  costPaisa         Int
+  date              DateTime
+  createdAt         DateTime @default(now())
+
+  @@index([issueAllocationId])
+  @@index([sourceType, sourceId])
 }
 
 model StockAdjustment {
@@ -615,24 +793,41 @@ model StockAdjustment {
 
 // ───────────────────────────── MONEY / ACCOUNTS ─────────────────────────────
 
+model AccountTransfer {
+  id            Int      @id @default(autoincrement())
+  fromAccountId Int
+  toAccountId   Int
+  date          DateTime
+  amountPaisa   Int
+  reference     String   @default("")
+  notes         String   @default("")
+  outTxId       Int?
+  inTxId        Int?
+  isVoid        Boolean  @default(false)
+  createdBy     String   @default("")
+  createdAt     DateTime @default(now())
+
+  @@index([date])
+}
+
 model AccountTransaction {
-  id           Int      @id @default(autoincrement())
-  accountId    Int
-  account      Account  @relation(fields: [accountId], references: [id])
-  date         DateTime
-  amountPaisa  Int
-  direction    String // IN | OUT
-  method       String   @default("CASH")
-  partyType    String   @default("") // CLIENT | SUPPLIER | DRIVER | CASHFLOW | LOAN | OTHER
-  partyId      Int?
-  sourceType   String   @default("") // SALE | GRN | BOOKING | RETURN | MANUAL | TRANSFER | WAIVE | PROMISE
-  sourceId     Int?
-  reference    String   @default("")
-  notes        String   @default("")
-  isVoid       Boolean  @default(false)
-  voidedAt     DateTime?
-  createdBy    String   @default("")
-  createdAt    DateTime @default(now())
+  id          Int       @id @default(autoincrement())
+  accountId   Int
+  account     Account   @relation(fields: [accountId], references: [id])
+  date        DateTime
+  amountPaisa Int
+  direction   String // IN | OUT
+  method      String    @default("CASH")
+  partyType   String    @default("") // CLIENT | SUPPLIER | DRIVER | CASHFLOW | LOAN | OTHER
+  partyId     Int?
+  sourceType  String    @default("") // SALE | GRN | BOOKING | RETURN | MANUAL | TRANSFER | WAIVE | PROMISE
+  sourceId    Int?
+  reference   String    @default("")
+  notes       String    @default("")
+  isVoid      Boolean   @default(false)
+  voidedAt    DateTime?
+  createdBy   String    @default("")
+  createdAt   DateTime  @default(now())
 
   @@index([accountId, date])
   @@index([partyType, partyId])
@@ -640,34 +835,34 @@ model AccountTransaction {
 }
 
 model AccountReconciliation {
-  id             Int      @id @default(autoincrement())
-  accountId      Int
-  date           DateTime
-  bookPaisa      Int
-  actualPaisa    Int
-  differencePaisa Int     @default(0)
-  status         String   @default("OPEN") // OPEN | RESOLVED
-  notes          String   @default("")
-  createdBy      String   @default("")
-  createdAt      DateTime @default(now())
+  id              Int      @id @default(autoincrement())
+  accountId       Int
+  date            DateTime
+  bookPaisa       Int
+  actualPaisa     Int
+  differencePaisa Int      @default(0)
+  status          String   @default("OPEN") // OPEN | RESOLVED
+  notes           String   @default("")
+  createdBy       String   @default("")
+  createdAt       DateTime @default(now())
 
   @@index([accountId, date])
 }
 
 model CashFlowCategory {
-  id          Int      @id @default(autoincrement())
-  name        String
-  direction   String   @default("OUT") // IN | OUT
-  isActive    Boolean  @default(true)
-  createdAt   DateTime @default(now())
+  id        Int      @id @default(autoincrement())
+  name      String
+  direction String   @default("OUT") // IN | OUT
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
 }
 
 model CashFlowSubcategory {
-  id          Int      @id @default(autoincrement())
-  categoryId  Int
-  name        String
-  isActive    Boolean  @default(true)
-  createdAt   DateTime @default(now())
+  id         Int      @id @default(autoincrement())
+  categoryId Int
+  name       String
+  isActive   Boolean  @default(true)
+  createdAt  DateTime @default(now())
 }
 
 model CashFlowParty {
@@ -681,19 +876,19 @@ model CashFlowParty {
 }
 
 model CashFlowEntry {
-  id           Int      @id @default(autoincrement())
-  date         DateTime
-  categoryId   Int?
+  id            Int      @id @default(autoincrement())
+  date          DateTime
+  categoryId    Int?
   subcategoryId Int?
-  partyId      Int?
-  amountPaisa  Int
-  accountId    Int?
-  method       String   @default("CASH")
-  description  String   @default("")
-  txId         Int?
-  isVoid       Boolean  @default(false)
-  createdBy    String   @default("")
-  createdAt    DateTime @default(now())
+  partyId       Int?
+  amountPaisa   Int
+  accountId     Int?
+  method        String   @default("CASH")
+  description   String   @default("")
+  txId          Int?
+  isVoid        Boolean  @default(false)
+  createdBy     String   @default("")
+  createdAt     DateTime @default(now())
 
   @@index([date])
   @@index([categoryId])
@@ -718,53 +913,53 @@ model CashDayLock {
 }
 
 model CashDayAccountPosition {
-  id           Int      @id @default(autoincrement())
-  positionDate DateTime
-  accountId    Int
-  openingPaisa Int      @default(0)
-  inPaisa      Int      @default(0)
-  outPaisa     Int      @default(0)
-  expectedPaisa Int     @default(0)
-  countedPaisa Int?
-  differencePaisa Int   @default(0)
-  isLocked     Boolean  @default(false)
-  createdAt    DateTime @default(now())
+  id              Int      @id @default(autoincrement())
+  positionDate    DateTime
+  accountId       Int
+  openingPaisa    Int      @default(0)
+  inPaisa         Int      @default(0)
+  outPaisa        Int      @default(0)
+  expectedPaisa   Int      @default(0)
+  countedPaisa    Int?
+  differencePaisa Int      @default(0)
+  isLocked        Boolean  @default(false)
+  createdAt       DateTime @default(now())
 
   @@unique([positionDate, accountId], name: "uq_cash_day_position")
 }
 
 model CashDayDifference {
-  id               Int      @id @default(autoincrement())
-  positionDate     DateTime
-  accountId        Int
-  kind             String   @default("SHORT") // SHORT | OVER
-  amountPaisa      Int
-  status           String   @default("OPEN") // OPEN | POSTED | RESOLVED
-  postedInTxId     Int?
-  postedOutTxId    Int?
-  resolutionInTxId Int?
+  id                Int      @id @default(autoincrement())
+  positionDate      DateTime
+  accountId         Int
+  kind              String   @default("SHORT") // SHORT | OVER
+  amountPaisa       Int
+  status            String   @default("OPEN") // OPEN | POSTED | RESOLVED
+  postedInTxId      Int?
+  postedOutTxId     Int?
+  resolutionInTxId  Int?
   resolutionOutTxId Int?
-  notes            String   @default("")
-  recordedAt       DateTime @default(now())
+  notes             String   @default("")
+  recordedAt        DateTime @default(now())
 }
 
 model CashDayShiftClose {
-  id         Int      @id @default(autoincrement())
-  closeDate  DateTime @unique
-  closedBy   String   @default("")
-  totalInPaisa  Int   @default(0)
-  totalOutPaisa Int   @default(0)
-  netPaisa   Int      @default(0)
-  notes      String   @default("")
-  closedAt   DateTime @default(now())
+  id            Int      @id @default(autoincrement())
+  closeDate     DateTime @unique
+  closedBy      String   @default("")
+  totalInPaisa  Int      @default(0)
+  totalOutPaisa Int      @default(0)
+  netPaisa      Int      @default(0)
+  notes         String   @default("")
+  closedAt      DateTime @default(now())
 }
 
 model CashDayShiftClosePosition {
-  id         Int    @id @default(autoincrement())
-  closeId    Int
-  accountId  Int
-  expectedPaisa Int @default(0)
-  countedPaisa  Int @default(0)
+  id              Int @id @default(autoincrement())
+  closeId         Int
+  accountId       Int
+  expectedPaisa   Int @default(0)
+  countedPaisa    Int @default(0)
   differencePaisa Int @default(0)
 }
 
@@ -814,23 +1009,23 @@ model LoanMovement {
 // ───────────────────────────── TASKER ─────────────────────────────
 
 model TaskerTask {
-  id                 Int      @id @default(autoincrement())
-  taskNo             String   @unique
+  id                 Int       @id @default(autoincrement())
+  taskNo             String    @unique
   title              String
-  description        String   @default("")
+  description        String    @default("")
   clientId           Int?
   supplierId         Int?
-  assignee           String   @default("")
-  status             String   @default("NEW") // NEW | NOTED | LOADED | DISPATCHED | DELIVERED
-  priority           String   @default("NORMAL") // LOW | NORMAL | HIGH | URGENT
+  assignee           String    @default("")
+  status             String    @default("NEW") // NEW | NOTED | LOADED | DISPATCHED | DELIVERED
+  priority           String    @default("NORMAL") // LOW | NORMAL | HIGH | URGENT
   dueAt              DateTime?
   noteDeadlineAt     DateTime?
   deliveryDeadlineAt DateTime?
-  vehicleNo          String   @default("")
-  notes              String   @default("")
-  createdBy          String   @default("")
-  createdAt          DateTime @default(now())
-  updatedAt          DateTime @updatedAt
+  vehicleNo          String    @default("")
+  notes              String    @default("")
+  createdBy          String    @default("")
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
   cancelledAt        DateTime?
 
   items  TaskerItem[]
@@ -841,7 +1036,7 @@ model TaskerTask {
 }
 
 model TaskerItem {
-  id         Int    @id @default(autoincrement())
+  id         Int        @id @default(autoincrement())
   taskId     Int
   task       TaskerTask @relation(fields: [taskId], references: [id], onDelete: Cascade)
   materialId Int
@@ -852,67 +1047,67 @@ model TaskerItem {
 }
 
 model TaskerEvent {
-  id        Int      @id @default(autoincrement())
-  taskId    Int
-  task      TaskerTask @relation(fields: [taskId], references: [id], onDelete: Cascade)
-  action    String
-  fromStatus String  @default("")
-  toStatus  String   @default("")
-  note      String   @default("")
-  username  String   @default("")
-  createdAt DateTime @default(now())
+  id         Int        @id @default(autoincrement())
+  taskId     Int
+  task       TaskerTask @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  action     String
+  fromStatus String     @default("")
+  toStatus   String     @default("")
+  note       String     @default("")
+  username   String     @default("")
+  createdAt  DateTime   @default(now())
 
   @@index([taskId])
 }
 
 model TaskerDeadlineReset {
-  id        Int      @id @default(autoincrement())
-  taskId    Int
+  id          Int       @id @default(autoincrement())
+  taskId      Int
   oldDeadline DateTime?
   newDeadline DateTime?
-  reason    String   @default("")
-  username  String   @default("")
-  createdAt DateTime @default(now())
+  reason      String    @default("")
+  username    String    @default("")
+  createdAt   DateTime  @default(now())
 }
 
 model TaskerSetting {
-  id           Int     @id @default(1)
-  autoCleanup  Boolean @default(false)
-  cleanupDays  Int     @default(30)
-  defaultNoteHours Int @default(24)
-  defaultDeliveryHours Int @default(48)
+  id                   Int     @id @default(1)
+  autoCleanup          Boolean @default(false)
+  cleanupDays          Int     @default(30)
+  defaultNoteHours     Int     @default(24)
+  defaultDeliveryHours Int     @default(48)
 }
 
 model TaskerCleanupLog {
-  id         Int      @id @default(autoincrement())
-  taskId     Int
-  taskNo     String   @default("")
-  deletedBy  String   @default("")
-  deletedAt  DateTime @default(now())
+  id        Int      @id @default(autoincrement())
+  taskId    Int
+  taskNo    String   @default("")
+  deletedBy String   @default("")
+  deletedAt DateTime @default(now())
 }
 
 // ───────────────────────────── CLIENT FOLLOW-UP ─────────────────────────────
 
 model ClientFollowupTab {
-  id        Int     @id @default(autoincrement())
+  id        Int      @id @default(autoincrement())
   name      String
-  nameKey   String  @unique
-  slug      String  @unique
-  sortOrder Int     @default(0)
-  isPrivate Boolean @default(false)
-  allowlist String  @default("[]") // JSON array of usernames when private
+  nameKey   String   @unique
+  slug      String   @unique
+  sortOrder Int      @default(0)
+  isPrivate Boolean  @default(false)
+  allowlist String   @default("[]") // JSON array of usernames when private
   createdAt DateTime @default(now())
 }
 
 model ClientFollowupNote {
-  id        Int      @id @default(autoincrement())
-  tabId     Int?
-  clientId  Int?
-  clientName String  @default("")
-  body      String
-  outcome   String   @default("")
-  addedBy   String   @default("")
-  createdAt DateTime @default(now())
+  id         Int      @id @default(autoincrement())
+  tabId      Int?
+  clientId   Int?
+  clientName String   @default("")
+  body       String
+  outcome    String   @default("")
+  addedBy    String   @default("")
+  createdAt  DateTime @default(now())
 
   @@index([clientId])
   @@index([tabId])
@@ -929,14 +1124,14 @@ model ClientFollowupEvent {
 }
 
 model FollowUpReminder {
-  id        Int      @id @default(autoincrement())
-  clientId  Int?
-  clientName String  @default("")
-  dueAt     DateTime
-  note      String   @default("")
-  status    String   @default("OPEN") // OPEN | DONE | DISMISSED
-  createdBy String   @default("")
-  createdAt DateTime @default(now())
+  id         Int      @id @default(autoincrement())
+  clientId   Int?
+  clientName String   @default("")
+  dueAt      DateTime
+  note       String   @default("")
+  status     String   @default("OPEN") // OPEN | DONE | DISMISSED
+  createdBy  String   @default("")
+  createdAt  DateTime @default(now())
 
   @@index([dueAt])
 }
@@ -955,14 +1150,14 @@ model FollowUpContact {
 // ───────────────────────────── PAYMENT PROMISES ─────────────────────────────
 
 model PaymentPromise {
-  id          Int      @id @default(autoincrement())
+  id          Int       @id @default(autoincrement())
   clientId    Int
   amountPaisa Int
   dueAt       DateTime
-  status      String   @default("OPEN") // OPEN | KEPT | BROKEN | CANCELLED
-  notes       String   @default("")
-  createdBy   String   @default("")
-  createdAt   DateTime @default(now())
+  status      String    @default("OPEN") // OPEN | KEPT | BROKEN | CANCELLED
+  notes       String    @default("")
+  createdBy   String    @default("")
+  createdAt   DateTime  @default(now())
   resolvedAt  DateTime?
 
   events PaymentPromiseEvent[]
@@ -972,21 +1167,21 @@ model PaymentPromise {
 }
 
 model PaymentPromiseEvent {
-  id        Int      @id @default(autoincrement())
+  id        Int            @id @default(autoincrement())
   promiseId Int
   promise   PaymentPromise @relation(fields: [promiseId], references: [id], onDelete: Cascade)
   action    String
-  detail    String   @default("{}")
-  username  String   @default("")
-  createdAt DateTime @default(now())
+  detail    String         @default("{}")
+  username  String         @default("")
+  createdAt DateTime       @default(now())
 }
 
 // ───────────────────────────── FBM CASH DRAWER + RENTAL ─────────────────────────────
 
 model FbmCashDrawerCategory {
-  id        Int     @id @default(autoincrement())
+  id        Int      @id @default(autoincrement())
   name      String
-  isActive  Boolean @default(true)
+  isActive  Boolean  @default(true)
   createdAt DateTime @default(now())
 }
 
@@ -1015,21 +1210,21 @@ model FbmClient {
 }
 
 model FbmRentalItem {
-  id        Int     @id @default(autoincrement())
+  id        Int      @id @default(autoincrement())
   name      String
-  ratePaisa Int     @default(0)
-  unit      String  @default("DAY")
+  ratePaisa Int      @default(0)
+  unit      String   @default("DAY")
   createdAt DateTime @default(now())
 }
 
 model FbmRental {
-  id          Int      @id @default(autoincrement())
-  date        DateTime
-  clientId    Int?
-  totalPaisa  Int      @default(0)
-  status      String   @default("OPEN") // OPEN | RETURNED
-  notes       String   @default("")
-  createdAt   DateTime @default(now())
+  id         Int      @id @default(autoincrement())
+  date       DateTime
+  clientId   Int?
+  totalPaisa Int      @default(0)
+  status     String   @default("OPEN") // OPEN | RETURNED
+  notes      String   @default("")
+  createdAt  DateTime @default(now())
 }
 
 // ───────────────────────────── AUDIT / ACTIVITY ─────────────────────────────
@@ -1050,31 +1245,31 @@ model AuditLog {
 }
 
 model ActivityEvent {
-  id          Int      @id @default(autoincrement())
-  occurredAt  DateTime @default(now())
-  username    String   @default("")
-  module      String   @default("")
-  action      String   @default("")
-  category    String   @default("")
-  entityType  String   @default("")
-  entityId    Int?
-  result      String   @default("OK")
-  ip          String   @default("")
-  requestId   String   @default("")
-  detail      String   @default("{}")
+  id         Int      @id @default(autoincrement())
+  occurredAt DateTime @default(now())
+  username   String   @default("")
+  module     String   @default("")
+  action     String   @default("")
+  category   String   @default("")
+  entityType String   @default("")
+  entityId   Int?
+  result     String   @default("OK")
+  ip         String   @default("")
+  requestId  String   @default("")
+  detail     String   @default("{}")
 
   @@index([occurredAt])
   @@index([username])
 }
 
 model ActivitySession {
-  id              Int      @id @default(autoincrement())
-  activitySid     String   @unique
-  username        String   @default("")
+  id              Int       @id @default(autoincrement())
+  activitySid     String    @unique
+  username        String    @default("")
   userId          Int?
-  ip              String   @default("")
-  startedAt       DateTime @default(now())
-  lastHeartbeatAt DateTime @default(now())
+  ip              String    @default("")
+  startedAt       DateTime  @default(now())
+  lastHeartbeatAt DateTime  @default(now())
   endedAt         DateTime?
 }
 
@@ -1110,14 +1305,14 @@ model DailyDbBackupSettings {
 }
 
 model DailyDbBackupHistory {
-  id          Int      @id @default(autoincrement())
-  fileName    String   @default("")
-  sizeBytes   Int      @default(0)
-  status      String   @default("OK") // OK | FAILED
-  triggerType String   @default("SCHEDULED") // SCHEDULED | MANUAL
-  startedAt   DateTime @default(now())
+  id          Int       @id @default(autoincrement())
+  fileName    String    @default("")
+  sizeBytes   Int       @default(0)
+  status      String    @default("OK") // OK | FAILED
+  triggerType String    @default("SCHEDULED") // SCHEDULED | MANUAL
+  startedAt   DateTime  @default(now())
   finishedAt  DateTime?
-  message     String   @default("")
+  message     String    @default("")
 }
 
 model RootBackupSettings {
@@ -1167,20 +1362,20 @@ model MigrationRun {
 }
 
 model MigrationMapping {
-  id         Int    @id @default(autoincrement())
-  runId      Int
+  id          Int    @id @default(autoincrement())
+  runId       Int
   sourceField String
   targetField String
-  transform  String @default("")
+  transform   String @default("")
 }
 
 model MigrationRow {
-  id        Int    @id @default(autoincrement())
-  runId     Int
-  rowNo     Int
-  status    String @default("OK")
-  payload   String @default("{}")
-  error     String @default("")
+  id      Int    @id @default(autoincrement())
+  runId   Int
+  rowNo   Int
+  status  String @default("OK")
+  payload String @default("{}")
+  error   String @default("")
 }
 
 model ImportUpload {

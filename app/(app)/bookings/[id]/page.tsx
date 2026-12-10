@@ -8,6 +8,7 @@ import { dateLabel } from "@/lib/helpers";
 import { Banner, Field } from "@/components/ui";
 import { cancelBooking } from "../actions";
 
+import CsrfInput from "@/components/CsrfInput";
 export const dynamic = "force-dynamic";
 
 export default async function BookingDetail({
@@ -21,16 +22,19 @@ export default async function BookingDetail({
   });
   if (!b) notFound();
 
-  const [client, mats, accounts, sales, settings] = await Promise.all([
+  const [client, mats, accounts, sales, settings, advanceApplications] = await Promise.all([
     prisma.client.findUnique({ where: { id: b.clientId } }),
     prisma.material.findMany({ select: { id: true, name: true } }),
-    prisma.account.findMany({ where: { isActive: true }, orderBy: { name: "asc" } }),
+    prisma.account.findMany({ where: { isActive: true, role: "OPERATING" }, orderBy: { name: "asc" } }),
     prisma.directSale.findMany({ where: { bookingId: id }, orderBy: { date: "asc" } }),
     prisma.settings.findUnique({ where: { id: 1 } }),
+    prisma.bookingAdvanceAllocation.findMany({ where: { bookingId: id } }),
   ]);
   const mName = new Map(mats.map((m) => [m.id, m.name]));
   const canDeliver = b.status === "OPEN" || b.status === "PARTIAL";
-  const remainingValue = b.totalPaisa - b.advancePaisa - b.deliveredPaisa;
+  const remainingValue = Math.max(0, b.totalPaisa - b.deliveredPaisa);
+  const advanceAvailable = Math.max(0, Math.min(remainingValue, b.advancePaisa - b.deliveredPaisa));
+  const advanceApplied = advanceApplications.reduce((sum, row) => sum + Math.max(0, row.amountPaisa - row.reversedPaisa), 0);
 
   return (
     <div className="space-y-4">
@@ -61,7 +65,7 @@ export default async function BookingDetail({
 
       <div className="grid gap-3 sm:grid-cols-4">
         <div className="kpi"><div className="kpi-label">Booking value</div><div className="kpi-value">{money(b.totalPaisa)}</div></div>
-        <div className="kpi"><div className="kpi-label">Advance held</div><div className="kpi-value text-[var(--brand)]">{money(b.advancePaisa)}</div><div className="kpi-sub">Liability, not revenue</div></div>
+        <div className="kpi"><div className="kpi-label">Advance available</div><div className="kpi-value text-[var(--brand)]">{money(advanceAvailable)}</div><div className="kpi-sub">{money(advanceApplied)} applied · liability, not revenue</div></div>
         <div className="kpi"><div className="kpi-label">Delivered value</div><div className="kpi-value">{money(b.deliveredPaisa)}</div><div className="kpi-sub">Recognised as sales</div></div>
         <div className="kpi"><div className="kpi-label">Still to deliver</div><div className="kpi-value">{money(Math.max(0, remainingValue))}</div></div>
       </div>
@@ -125,6 +129,7 @@ export default async function BookingDetail({
             <p className="text-[13px] text-[var(--muted)]">Goods were already delivered. Revert those sales before cancelling.</p>
           ) : (
             <form action={cancelBooking} className="space-y-3">
+      <CsrfInput />
               <input type="hidden" name="id" value={id} />
               <div className="rounded-lg bg-[var(--warning-soft)] px-3 py-2 text-[12px] text-[var(--warning)]">
                 Cancelling refunds the advance of {fmtPaisa(b.advancePaisa)} and releases the booking.

@@ -6,6 +6,7 @@ import { dateInput, dateLabel } from "@/lib/helpers";
 import { Banner, Field, SubmitButton } from "@/components/ui";
 import { createTask, advanceTask, cancelTask, deleteTask } from "./actions";
 
+import CsrfInput from "@/components/CsrfInput";
 export const dynamic = "force-dynamic";
 
 const COLUMNS = ["NEW", "NOTED", "LOADED", "DISPATCHED", "DELIVERED"] as const;
@@ -113,6 +114,7 @@ export default async function TaskerPage({
                       <div className="mt-2 flex flex-wrap gap-1">
                         {next ? (
                           <form action={advanceTask}>
+      <CsrfInput />
                             <input type="hidden" name="id" value={t.id} />
                             <input type="hidden" name="to" value={next} />
                             <button className="btn-primary btn-sm">{NEXT_LABEL[next]}</button>
@@ -125,6 +127,7 @@ export default async function TaskerPage({
                         ) : null}
                         {isAdmin && !t.cancelledAt ? (
                           <form action={cancelTask}>
+      <CsrfInput />
                             <input type="hidden" name="id" value={t.id} />
                             <button className="btn-ghost btn-sm" formNoValidate>Cancel</button>
                           </form>
@@ -152,6 +155,7 @@ export default async function TaskerPage({
       {isAdmin ? (
         <div className="grid gap-4 lg:grid-cols-[1fr_360px]">
           <form action={createTask} className="card card-pad space-y-3">
+      <CsrfInput />
             <h2 className="section-title">New task</h2>
             <div className="grid gap-3 sm:grid-cols-2">
               <Field label="Title *" className="sm:col-span-2"><input name="title" className="input" required placeholder="Deliver 60 bags to Malik site" /></Field>

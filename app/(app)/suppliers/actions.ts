@@ -13,7 +13,7 @@ function back(path: string, kind: "ok" | "error", msg: string): never {
 
 export async function saveSupplier(fd: FormData) {
   let user;
-  try { user = await writeUser("suppliers"); }
+  try { user = await writeUser("suppliers", fd); }
   catch (e) { back("/suppliers", "error", (e as Error).message); }
 
   const id = Number(fd.get("id") || 0);
@@ -44,7 +44,7 @@ export async function saveSupplier(fd: FormData) {
 
 export async function toggleSupplier(fd: FormData) {
   let user;
-  try { user = await writeUser("suppliers"); }
+  try { user = await writeUser("suppliers", fd); }
   catch (e) { back("/suppliers", "error", (e as Error).message); }
   const id = Number(fd.get("id"));
   const s = await prisma.supplier.findUnique({ where: { id } });

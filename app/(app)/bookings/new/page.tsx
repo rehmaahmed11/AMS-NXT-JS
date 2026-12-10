@@ -9,10 +9,11 @@ export const dynamic = "force-dynamic";
 
 export default async function NewBooking({ searchParams }: { searchParams: { error?: string } }) {
   await pageUser("bookings");
-  const [clients, materials, accounts] = await Promise.all([
+  const [clients, materials, accounts, services] = await Promise.all([
     prisma.client.findMany({ where: { isActive: true }, orderBy: { name: "asc" } }),
-    prisma.material.findMany({ where: { isActive: true }, orderBy: { name: "asc" } }),
-    prisma.account.findMany({ where: { isActive: true }, orderBy: { name: "asc" } }),
+    prisma.material.findMany({ where: { isActive: true, isService: false }, orderBy: { name: "asc" } }),
+    prisma.account.findMany({ where: { isActive: true, role: "OPERATING" }, orderBy: { name: "asc" } }),
+    prisma.service.findMany({ where: { isActive: true }, orderBy: { name: "asc" } }),
   ]);
 
   return (
@@ -30,6 +31,7 @@ export default async function NewBooking({ searchParams }: { searchParams: { err
       <BookingForm
         clients={clients}
         accounts={accounts}
+        services={services}
         materials={materials.map((m) => ({ id: m.id, name: m.name, unit: m.unit, ratePaisa: m.defaultRatePaisa, isBagConvertible: m.isBagConvertible, kgPerBag: m.kgPerBag }))}
         today={dateInput(new Date())}
       />

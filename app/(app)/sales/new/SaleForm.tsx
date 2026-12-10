@@ -4,8 +4,9 @@ import { useMemo, useState } from "react";
 import { fmtPaisa, toPaisa } from "@/lib/money";
 import { Field, SubmitButton } from "@/components/ui";
 import LineEditor, { newLine, type MaterialOpt, type LineRow } from "@/components/LineEditor";
-import { createSale } from "../actions";
+import { createSale, saveDraft } from "../actions";
 
+import CsrfInput from "@/components/CsrfInput";
 type Client = { id: number; name: string; phone: string; isOpenKhata: boolean };
 type Account = { id: number; name: string; kind: string };
 type Driver = { id: number; name: string; vehicleNo: string };
@@ -30,6 +31,8 @@ const CATEGORIES = [
 export default function SaleForm({
   clients, accounts, drivers, bookings, materials, services, today,
   defaultClientId, defaultBookingId, preselected,
+  defaultCategory, defaultDate, defaultDiscount, defaultFreight, defaultPaid, defaultNotes,
+  draftId, draftKey,
 }: {
   clients: Client[];
   accounts: Account[];
@@ -41,15 +44,24 @@ export default function SaleForm({
   settings: { address: string; phone: string; allowNegative: boolean };
   defaultClientId: string;
   defaultBookingId: string;
-  preselected: { materialId: string; qty: string; unit: string; rate: string }[];
+  defaultCategory?: string;
+  defaultDate?: string;
+  defaultDiscount?: string;
+  defaultFreight?: string;
+  defaultPaid?: string;
+  defaultNotes?: string;
+  draftId?: number;
+  draftKey: string;
+  preselected: { materialId: string; qty: string; unit: string; rate: string; description?: string; serviceId?: string; isService?: boolean }[];
 }) {
-  const [category, setCategory] = useState<string>(defaultBookingId ? "BOOKING" : "CASH");
+  const [category, setCategory] = useState<string>(defaultCategory || (defaultBookingId ? "BOOKING" : "CASH"));
+  const [categoryEdited, setCategoryEdited] = useState(!defaultBookingId || !!defaultCategory);
   const [clientId, setClientId] = useState(defaultClientId);
   const [bookingId, setBookingId] = useState(defaultBookingId);
   const [subtotal, setSubtotal] = useState(0);
-  const [discount, setDiscount] = useState("");
-  const [freight, setFreight] = useState("");
-  const [paid, setPaid] = useState("");
+  const [discount, setDiscount] = useState(defaultDiscount || "");
+  const [freight, setFreight] = useState(defaultFreight || "");
+  const [paid, setPaid] = useState(defaultPaid || "");
   const [keySeed, setKeySeed] = useState(0);
 
   const initialLines: LineRow[] | undefined = preselected.length
@@ -57,8 +69,17 @@ export default function SaleForm({
     : undefined;
 
   const total = subtotal - Math.min(toPaisa(discount), subtotal) + toPaisa(freight);
-  const effectivePaid =
-    category === "CASH" ? total : category === "CREDIT" ? 0 : Math.min(toPaisa(paid), total);
+  const booking = bookings.find((b) => String(b.id) === bookingId);
+  const bookingRemaining = booking ? Math.max(0, booking.totalPaisa - booking.deliveredPaisa) : 0;
+  const advanceApplied = category === "BOOKING" && booking
+    ? Math.min(total, bookingRemaining, Math.max(0, booking.advancePaisa - booking.deliveredPaisa))
+    : 0;
+  const cashNow = category === "CASH"
+    ? (paid === "" ? total : Math.min(toPaisa(paid), total))
+    : category === "CREDIT"
+    ? 0
+    : Math.min(toPaisa(paid), Math.max(0, total - advanceApplied));
+  const effectivePaid = cashNow + advanceApplied;
   const due = Math.max(0, total - effectivePaid);
 
   const selectedClient = useMemo(() => clients.find((c) => String(c.id) === clientId), [clients, clientId]);
@@ -66,11 +87,15 @@ export default function SaleForm({
     () => bookings.filter((b) => !clientId || String(b.clientId) === clientId),
     [bookings, clientId]
   );
-  const booking = bookings.find((b) => String(b.id) === bookingId);
-  const bookingRemaining = booking ? booking.totalPaisa - booking.advancePaisa - booking.deliveredPaisa : 0;
 
   return (
-    <form action={createSale} className="space-y-4">
+    <form action={createSale} className="space-y-4" onSubmit={(event) => {
+      if (!(event.nativeEvent as SubmitEvent).submitter?.matches('[name="intent"][value="draft"]')) return;
+      for (const input of Array.from(event.currentTarget.querySelectorAll<HTMLInputElement>("input"))) input.setCustomValidity("");
+    }}>
+      <CsrfInput />
+      <input type="hidden" name="draftKey" value={draftKey} />
+      {draftId ? <input type="hidden" name="draftId" value={draftId} /> : null}
       {/* category picker */}
       <div className="card card-pad">
         <h2 className="section-title mb-2">Sale type</h2>
@@ -79,7 +104,11 @@ export default function SaleForm({
             <button
               key={c.key}
               type="button"
-              onClick={() => setCategory(c.key)}
+              onClick={() => {
+                setCategory(c.key);
+                setCategoryEdited(true);
+                if (c.key !== "BOOKING") setBookingId("");
+              }}
               className={`rounded-lg border p-2.5 text-left transition ${
                 category === c.key
                   ? "border-[var(--brand)] bg-[#fdf3ef] ring-2 ring-[var(--brand)]/15"
@@ -127,7 +156,7 @@ export default function SaleForm({
           <input name="clientPhone" className="input" defaultValue={selectedClient?.phone ?? ""} key={`p${selectedClient?.id ?? "none"}`} />
         </Field>
         <Field label="Date *">
-          <input type="date" name="date" className="input" defaultValue={today} required />
+          <input type="date" name="date" className="input" defaultValue={defaultDate || today} required />
         </Field>
 
         {category === "BOOKING" ? (
@@ -145,7 +174,7 @@ export default function SaleForm({
             <div className="sm:col-span-3 flex items-end">
               {booking ? (
                 <div className="rounded-lg bg-[var(--surface-subtle)] px-3 py-2 text-[12px] text-[var(--muted)]">
-                  Advance held <b>{fmtPaisa(booking.advancePaisa)}</b> · already delivered{" "}
+                  Advance available <b>{fmtPaisa(Math.min(bookingRemaining, Math.max(0, booking.advancePaisa - booking.deliveredPaisa)))}</b> · already delivered{" "}
                   <b>{fmtPaisa(booking.deliveredPaisa)}</b> · still to deliver{" "}
                   <b>{fmtPaisa(bookingRemaining)}</b>
                 </div>
@@ -167,7 +196,18 @@ export default function SaleForm({
         <h2 className="section-title">Items</h2>
         <LineEditor
           key={keySeed}
-          materials={materials}
+          materials={[
+            ...materials,
+            ...services.map((service) => ({
+              id: service.id,
+              serviceName: service.name,
+              name: service.name,
+              unit: "SERVICE",
+              ratePaisa: service.ratePaisa,
+              isBagConvertible: false,
+              kgPerBag: 0,
+            })),
+          ]}
           services={services}
           initial={initialLines}
           showStock
@@ -196,7 +236,7 @@ export default function SaleForm({
               <input name="freight" className="input num" inputMode="decimal" value={freight} onChange={(e) => setFreight(e.target.value)} placeholder="0.00" />
             </Field>
           </div>
-          <Field label="Notes"><textarea name="notes" className="textarea" rows={2} /></Field>
+          <Field label="Notes"><textarea name="notes" className="textarea" rows={2} defaultValue={defaultNotes} /></Field>
         </div>
 
         <div className="card card-pad space-y-3">
@@ -209,12 +249,21 @@ export default function SaleForm({
             <p className="rounded-lg bg-[var(--warning-soft)] px-3 py-2 text-[12px] text-[var(--warning)]">
               Credit sale — the whole bill goes on the client&apos;s account.
             </p>
+          ) : category === "BOOKING" ? (
+            <>
+              <p className="rounded-lg bg-[var(--brand-soft)] px-3 py-2 text-[12px] text-[var(--brand)]">
+                {fmtPaisa(advanceApplied)} of the existing advance will settle this bill. No cash is received for that portion.
+              </p>
+              <Field label="Additional cash now (Rs)" hint="Leave blank to put only the remaining balance on account">
+                <input name="paidNow" className="input num" inputMode="decimal" value={paid} onChange={(e) => setPaid(e.target.value)} placeholder={String(Math.max(0, total - advanceApplied) / 100)} />
+              </Field>
+            </>
           ) : (
             <Field label="Paid now (Rs)" hint="Leave blank to put the whole bill on account">
-              <input name="paidNow" className="input num" inputMode="decimal" value={paid} onChange={(e) => setPaid(e.target.value)} placeholder="0.00" />
+              <input name="paidNow" className="input num" inputMode="decimal" value={paid} onChange={(e) => setPaid(e.target.value)} placeholder={String(total / 100)} />
             </Field>
           )}
-          <input type="hidden" name="paidNow" value={effectivePaid ? String(effectivePaid / 100) : "0"} />
+          {category === "CASH" || category === "CREDIT" ? <input type="hidden" name="paidNow" value={category === "CASH" ? String(total / 100) : "0"} /> : null}
           <Field label="Receiving account">
             <select name="accountId" className="select" defaultValue="">
               <option value="">— pick if money is received —</option>
@@ -228,11 +277,12 @@ export default function SaleForm({
         <div className="flex flex-wrap gap-6">
           <div><div className="kpi-label">Subtotal</div><div className="text-lg font-bold tabular-nums">{fmtPaisa(subtotal)}</div></div>
           <div><div className="kpi-label">Bill total</div><div className="text-lg font-bold tabular-nums">{fmtPaisa(total)}</div></div>
-          <div><div className="kpi-label">Received now</div><div className="text-lg font-bold tabular-nums text-[var(--success)]">{fmtPaisa(effectivePaid)}</div></div>
+          <div><div className="kpi-label">Settled now</div><div className="text-lg font-bold tabular-nums text-[var(--success)]">{fmtPaisa(effectivePaid)}</div><div className="text-[10px] text-[var(--muted)]">{fmtPaisa(cashNow)} new cash{advanceApplied ? ` + ${fmtPaisa(advanceApplied)} advance` : ""}</div></div>
           <div><div className="kpi-label">On account</div><div className="text-lg font-bold tabular-nums text-[var(--danger)]">{fmtPaisa(due)}</div></div>
         </div>
         <div className="flex gap-2">
           <a href="/sales" className="btn-ghost">Cancel</a>
+          <button type="submit" name="intent" value="draft" formAction={saveDraft} formNoValidate className="btn-ghost">Save draft</button>
           <SubmitButton pendingText="Posting…">Post sale</SubmitButton>
         </div>
       </div>

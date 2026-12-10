@@ -1,15 +1,16 @@
 // Reset to a clean demo dataset between test runs.
-import { PrismaClient } from "@prisma/client";
-const p = new PrismaClient();
+import { createLocalClient } from "../lib/prisma-client.ts";
+const p = createLocalClient();
 const tables = [
   "directSaleItem","directSale","grnAllocation","grnItem","grnCharge","grn",
-  "bookingAllocation","bookingItem","booking","materialReturnItem","materialReturn",
-  "accountTransaction","cashFlowEntry","supplierPayment","deliveryPersonPayment",
+  "bookingAdvanceAllocation","bookingAllocation","bookingItem","booking","materialReturnItem","materialReturn",
+  "supplierPaymentAllocation","driverPaymentAllocation","driverWaiveAllocation","driverWaiveOff","waiveOff",
+  "accountTransfer","accountTransaction","cashFlowEntryAudit","cashFlowEntry","supplierPayment","deliveryPersonPayment","deliveryRent",
   "stockMovement","stockAdjustment","pendingBill","cementConversion","cementConversionLayer",
   "billCounter","cashDayDifference","cashDayAccountPosition","cashDayLock",
   "accountReconciliation","taskerEvent","taskerItem","taskerTask","taskerCleanupLog",
   "paymentPromiseEvent","paymentPromise","clientFollowupNote","clientFollowupEvent","followUpReminder",
-  "auditLog","activityEvent","activitySession","session","directSaleDraft",
+  "auditLog","activityEvent","activitySession","session","directSaleDraft","requestReplay",
 ];
 for (const t of tables) { try { await p[t].deleteMany(); } catch {} }
 await p.$disconnect();

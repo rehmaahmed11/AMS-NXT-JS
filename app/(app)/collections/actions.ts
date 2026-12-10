@@ -6,7 +6,7 @@ import { prisma } from "@/lib/db";
 import { writeUser } from "@/lib/guard";
 import { toPaisa } from "@/lib/money";
 import { parseDate, str, int } from "@/lib/helpers";
-import { postMoney } from "@/lib/ledger";
+import { clientBalanceTx, postMoney } from "@/lib/ledger";
 
 function back(p: string, k: "ok" | "error", m: string): never {
   redirect(`${p}${p.includes("?") ? "&" : "?"}${k}=${encodeURIComponent(m)}`);
@@ -18,7 +18,7 @@ function back(p: string, k: "ok" | "error", m: string): never {
  */
 export async function createPromise(fd: FormData) {
   let user;
-  try { user = await writeUser("collections"); }
+  try { user = await writeUser("collections", fd); }
   catch (e) { back("/collections/promises", "error", (e as Error).message); }
 
   const clientId = int(fd, "clientId");
@@ -50,7 +50,7 @@ export async function createPromise(fd: FormData) {
 
 export async function resolvePromise(fd: FormData) {
   let user;
-  try { user = await writeUser("collections"); }
+  try { user = await writeUser("collections", fd); }
   catch (e) { back("/collections/promises", "error", (e as Error).message); }
 
   const id = int(fd, "id");
@@ -90,7 +90,7 @@ export async function resolvePromise(fd: FormData) {
 /** Waive off part of a client balance without any cash moving. */
 export async function waiveOff(fd: FormData) {
   let user;
-  try { user = await writeUser("collections"); }
+  try { user = await writeUser("collections", fd); }
   catch (e) { back("/collections/receivables", "error", (e as Error).message); }
 
   const clientId = int(fd, "clientId");
@@ -102,6 +102,9 @@ export async function waiveOff(fd: FormData) {
 
   try {
     await prisma.$transaction(async (tx) => {
+      const outstanding = await clientBalanceTx(tx, clientId);
+      if (amount > outstanding)
+        throw new Error(`Only ${(Math.max(0, outstanding) / 100).toFixed(2)} is outstanding. A waive-off cannot create a client credit.`);
       const w = await tx.waiveOff.create({
         data: { clientId, date: parseDate(fd.get("date")), amountPaisa: amount, reason, createdBy: user.username },
       });
@@ -123,7 +126,7 @@ export async function waiveOff(fd: FormData) {
 
 export async function createFollowupTab(fd: FormData) {
   let user;
-  try { user = await writeUser("collections"); }
+  try { user = await writeUser("collections", fd); }
   catch (e) { back("/collections/followup", "error", (e as Error).message); }
 
   const name = str(fd, "name");
@@ -148,7 +151,7 @@ export async function createFollowupTab(fd: FormData) {
 
 export async function addFollowupNote(fd: FormData) {
   let user;
-  try { user = await writeUser("collections"); }
+  try { user = await writeUser("collections", fd); }
   catch (e) { back("/collections/followup", "error", (e as Error).message); }
 
   const body = str(fd, "body");
@@ -190,13 +193,22 @@ export async function addFollowupNote(fd: FormData) {
 
 export async function deleteFollowupNote(fd: FormData) {
   let user;
-  try { user = await writeUser("collections"); }
+  try { user = await writeUser("collections", fd); }
   catch (e) { back("/collections/followup", "error", (e as Error).message); }
   const id = int(fd, "id");
   const note = await prisma.clientFollowupNote.findUnique({ where: { id } });
   if (!note) back("/collections/followup", "error", "Note not found.");
   if (note!.addedBy !== user.username && user.role !== "ROOT" && user.role !== "ADMIN")
     back("/collections/followup", "error", "You can only delete your own notes.");
+  if (note!.tabId) {
+    const tab = await prisma.clientFollowupTab.findUnique({ where: { id: note!.tabId } });
+    if (!tab) back("/collections/followup", "error", "The note's tab no longer exists.");
+    if (tab!.isPrivate) {
+      const allow = JSON.parse(tab!.allowlist || "[]") as string[];
+      if (!allow.includes(user.username) && user.role !== "ROOT")
+        back("/collections/followup", "error", "This private tab is not shared with you.");
+    }
+  }
 
   await prisma.$transaction(async (tx) => {
     await tx.clientFollowupEvent.create({

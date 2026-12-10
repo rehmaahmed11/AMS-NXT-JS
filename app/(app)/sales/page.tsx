@@ -7,6 +7,7 @@ import { dateLabel } from "@/lib/helpers";
 import { Banner, Tabs } from "@/components/ui";
 import { deleteDraft } from "./actions";
 
+import CsrfInput from "@/components/CsrfInput";
 export const dynamic = "force-dynamic";
 
 const CATS = ["CASH", "CREDIT", "OPEN_KHATA", "BOOKING", "MIXED"] as const;
@@ -14,7 +15,7 @@ const CATS = ["CASH", "CREDIT", "OPEN_KHATA", "BOOKING", "MIXED"] as const;
 export default async function SalesPage({
   searchParams,
 }: { searchParams: { ok?: string; error?: string; q?: string; tab?: string; from?: string; to?: string } }) {
-  await pageUser("sales");
+  const user = await pageUser("sales");
   const q = (searchParams.q || "").trim();
   const tab = searchParams.tab || "all";
 
@@ -30,7 +31,7 @@ export default async function SalesPage({
 
   const [sales, drafts] = await Promise.all([
     prisma.directSale.findMany({ where, orderBy: [{ date: "desc" }, { id: "desc" }], take: 300 }),
-    prisma.directSaleDraft.findMany({ orderBy: { updatedAt: "desc" }, take: 5 }),
+    prisma.directSaleDraft.findMany({ where: { createdBy: user.username }, orderBy: { updatedAt: "desc" }, take: 5 }),
   ]);
 
   const live = sales.filter((s) => !s.isVoid);
@@ -68,7 +69,8 @@ export default async function SalesPage({
                 <span className="text-[13px]">{d.key} <span className="text-[11px] text-[var(--muted)]">· {d.createdBy} · {dateLabel(d.updatedAt)}</span></span>
                 <div className="flex items-center gap-1">
                   <Link href={`/sales/new?draft=${d.id}`} className="btn-ghost btn-sm">Resume</Link>
-                  <form action={deleteDraft}><input type="hidden" name="id" value={d.id} /><button className="btn-ghost btn-sm">Discard</button></form>
+                  <form action={deleteDraft}>
+      <CsrfInput /><input type="hidden" name="id" value={d.id} /><button className="btn-ghost btn-sm">Discard</button></form>
                 </div>
               </div>
             ))}

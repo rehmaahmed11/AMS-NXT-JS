@@ -7,6 +7,7 @@ import { dateInput, dateLabel } from "@/lib/helpers";
 import { Banner, Field, SubmitButton } from "@/components/ui";
 import { waiveOff } from "../actions";
 
+import CsrfInput from "@/components/CsrfInput";
 export const dynamic = "force-dynamic";
 
 export default async function ReceivablesPage({
@@ -91,6 +92,7 @@ export default async function ReceivablesPage({
         </div>
 
         <form action={waiveOff} className="card card-pad h-fit space-y-3">
+      <CsrfInput />
           <h2 className="section-title">Waive off a balance</h2>
           <p className="text-[12px] text-[#8a8175]">
             A waive-off reduces what the client owes without any cash moving. It is not a refund.

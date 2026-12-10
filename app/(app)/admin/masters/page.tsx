@@ -4,6 +4,7 @@ import { pageUser } from "@/lib/guard";
 import { Banner, Field, SubmitButton } from "@/components/ui";
 import { saveMasters } from "../actions";
 
+import CsrfInput from "@/components/CsrfInput";
 export const dynamic = "force-dynamic";
 
 export default async function MastersPage({ searchParams }: { searchParams: { ok?: string; error?: string } }) {
@@ -35,6 +36,7 @@ export default async function MastersPage({ searchParams }: { searchParams: { ok
       <Banner kind="error">{searchParams.error}</Banner>
 
       <form action={saveMasters} className="card card-pad grid gap-3 sm:grid-cols-5">
+      <CsrfInput />
         <Field label="List type *">
           <select name="kind" className="select" defaultValue="account_category">
             <option value="account_category">Account categories</option>

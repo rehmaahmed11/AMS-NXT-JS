@@ -7,6 +7,7 @@ import { dateInput, dateLabel } from "@/lib/helpers";
 import { Banner, Field, SubmitButton } from "@/components/ui";
 import { manualPosting, voidPosting } from "../actions";
 
+import CsrfInput from "@/components/CsrfInput";
 export const dynamic = "force-dynamic";
 
 export default async function PaymentsPage({
@@ -14,10 +15,10 @@ export default async function PaymentsPage({
 }: { searchParams: { ok?: string; error?: string; party?: string; id?: string } }) {
   await pageUser("payments");
   const [accounts, clients, suppliers, recent] = await Promise.all([
-    prisma.account.findMany({ where: { isActive: true }, orderBy: { name: "asc" } }),
+    prisma.account.findMany({ where: { isActive: true, role: "OPERATING" }, orderBy: { name: "asc" } }),
     prisma.client.findMany({ where: { isActive: true }, orderBy: { name: "asc" } }),
     prisma.supplier.findMany({ where: { isActive: true }, orderBy: { name: "asc" } }),
-    prisma.accountTransaction.findMany({ orderBy: [{ date: "desc" }, { id: "desc" }], take: 40 }),
+    prisma.accountTransaction.findMany({ where: { sourceType: "MANUAL" }, orderBy: [{ date: "desc" }, { id: "desc" }], take: 40 }),
   ]);
   const withBal = await Promise.all(accounts.map(async (a) => ({ ...a, balance: await accountBalance(prisma as never, a.id) })));
   const accName = new Map(accounts.map((a) => [a.id, a.name]));
@@ -45,6 +46,7 @@ export default async function PaymentsPage({
 
       <div className="grid gap-4 lg:grid-cols-[360px_1fr]">
         <form action={manualPosting} className="card card-pad h-fit space-y-3">
+      <CsrfInput />
           <h2 className="section-title">Post money</h2>
           <Field label="Direction *">
             <select name="direction" className="select" defaultValue="IN">
@@ -107,6 +109,7 @@ export default async function PaymentsPage({
                       <td className="text-right">
                         {t.isVoid ? <span className="badge-red">Void</span> : (
                           <form action={voidPosting}>
+      <CsrfInput />
                             <input type="hidden" name="id" value={t.id} />
                             <button className="btn-ghost btn-sm">Void</button>
                           </form>

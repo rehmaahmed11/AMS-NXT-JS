@@ -7,13 +7,14 @@ import { dateInput, dateLabel } from "@/lib/helpers";
 import { Banner, Field, SubmitButton } from "@/components/ui";
 import { saveLoanParty, addLoanMovement } from "../actions";
 
+import CsrfInput from "@/components/CsrfInput";
 export const dynamic = "force-dynamic";
 
 export default async function LoansPage({ searchParams }: { searchParams: { ok?: string; error?: string } }) {
   await pageUser("loans");
   const [parties, accounts, movements] = await Promise.all([
     prisma.loanParty.findMany({ orderBy: { name: "asc" } }),
-    prisma.account.findMany({ where: { isActive: true }, orderBy: { name: "asc" } }),
+    prisma.account.findMany({ where: { isActive: true, role: "OPERATING" }, orderBy: { name: "asc" } }),
     prisma.loanMovement.findMany({ orderBy: [{ date: "desc" }, { id: "desc" }], take: 40 }),
   ]);
   const withBal = await Promise.all(parties.map(async (p) => ({ ...p, balance: await loanBalance(p.id) })));
@@ -56,6 +57,7 @@ export default async function LoansPage({ searchParams }: { searchParams: { ok?:
 
       <div className="grid gap-4 lg:grid-cols-3">
         <form action={saveLoanParty} className="card card-pad space-y-3">
+      <CsrfInput />
           <h2 className="section-title">Add loan party</h2>
           <Field label="Name *"><input name="name" className="input" required /></Field>
           <Field label="Phone"><input name="phone" className="input" /></Field>
@@ -64,6 +66,7 @@ export default async function LoansPage({ searchParams }: { searchParams: { ok?:
         </form>
 
         <form action={addLoanMovement} className="card card-pad space-y-3">
+      <CsrfInput />
           <h2 className="section-title">Record movement</h2>
           <Field label="Party *">
             <select name="partyId" className="select" required defaultValue="">

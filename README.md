@@ -39,6 +39,20 @@ administrator. After that, sign in at `/login`.
 
 For a production run: `npm run build && npm start`.
 
+### Cloudflare deployment
+
+The app deploys to Cloudflare Workers with OpenNext (`wrangler.toml` + D1):
+
+```bash
+npm run deploy:check    # build + `wrangler deploy --dry-run` (no upload, no credentials needed)
+npm run deploy:cf       # build + real deploy (runs scripts/prepare-d1.mjs first)
+```
+
+`deploy:check` verifies the Worker bundle compiles exactly the way the Cloudflare build does — it
+catches missing standalone assets (Prisma WASM query compiler, `@libsql/client` workerd entry)
+before they reach a deploy. The condition-specific files these packages need are listed in
+`next.config.mjs` under `experimental.outputFileTracingIncludes`.
+
 ### Interface
 
 The application uses the **Forest & Stone** design system: a dark collapsible navigation rail, warm
@@ -228,6 +242,7 @@ All suites pass on a freshly seeded database:
 | first-run `/setup` flow | 5 / 5 |
 | `npx tsc --noEmit` | clean |
 | `npm run build` | succeeds |
+| `npm run deploy:check` (Cloudflare bundle dry run) | succeeds |
 
 `scripts/reset-demo.mjs` clears operational tables but keeps users and masters. It does **not**
 reseed demo data; use the fresh-database commands above when you need a repeatable test run.

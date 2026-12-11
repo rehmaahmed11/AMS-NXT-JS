@@ -57,14 +57,22 @@ async function sourceChoices(
   if (!issues.length) return [];
   const sales = await tx.directSale.findMany({
     where: { id: { in: issues.map((issue) => issue.sourceId) }, isVoid: false, ...(clientId ? { clientId } : {}) },
-    include: { items: true },
     orderBy: [{ date: "desc" }, { id: "desc" }],
   });
-  const itemIds = sales.flatMap((sale) => sale.items.map((item) => item.id));
+  const saleItems = sales.length
+    ? await tx.directSaleItem.findMany({ where: { saleId: { in: sales.map((sale) => sale.id) } } })
+    : [];
+  const itemsBySale = new Map<number, typeof saleItems>();
+  for (const item of saleItems) {
+    const bucket = itemsBySale.get(item.saleId) ?? [];
+    bucket.push(item);
+    itemsBySale.set(item.saleId, bucket);
+  }
+  const itemIds = saleItems.map((item) => item.id);
   const alreadyReturned = await returnedQtyByItem(tx, itemIds);
   const choices: SourceChoice[] = [];
   for (const sale of sales) {
-    for (const item of sale.items.filter((line) => line.materialId === materialId)) {
+    for (const item of (itemsBySale.get(sale.id) ?? []).filter((line) => line.materialId === materialId)) {
       const remaining = item.qtyMicro - (alreadyReturned.get(item.id) ?? 0);
       if (remaining <= 0) continue;
       if (convertQty(qtyMicro, unit, item.unit, material.kgPerBag) > 0) choices.push({ saleId: sale.id, item });

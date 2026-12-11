@@ -129,7 +129,10 @@ async function main() {
   check("booking advance is capped by unfulfilled value", bookingAdvanceAvailable({ totalPaisa: P(1000), advancePaisa: P(1200), deliveredPaisa: P(250) }) === P(750));
   check("earned advance is not offered again", bookingAdvanceAvailable({ totalPaisa: P(1000), advancePaisa: P(1200), deliveredPaisa: P(900) }) === P(100));
   const legacyBooking = await prisma.booking.create({
-    data: { bookingNo: "ZZ-LEGACY", date: day, clientId: 1, totalPaisa: P(1000), advancePaisa: P(100), status: "PARTIAL", deliveredPaisa: P(500), items: { create: { materialId: 1, qtyMicro: 10000000, allocatedMicro: 5000000, unit: "BAGS", ratePaisa: P(100), amountPaisa: P(1000) } } },
+    data: { bookingNo: "ZZ-LEGACY", date: day, clientId: 1, totalPaisa: P(1000), advancePaisa: P(100), status: "PARTIAL", deliveredPaisa: P(500) },
+  });
+  await prisma.bookingItem.create({
+    data: { bookingId: legacyBooking.id, materialId: 1, qtyMicro: 10000000, allocatedMicro: 5000000, unit: "BAGS", ratePaisa: P(100), amountPaisa: P(1000) },
   });
   await refreshBookingStatus(prisma, legacyBooking.id);
   const preservedLegacy = await prisma.booking.findUnique({ where: { id: legacyBooking.id } });

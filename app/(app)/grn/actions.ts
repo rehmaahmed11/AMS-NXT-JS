@@ -322,9 +322,13 @@ export async function paySupplier(fd: FormData) {
           notes: str(fd, "notes"),
           isAdvance: isAdvance || remaining > 0,
           createdBy: user.username,
-          allocations: { create: allocations },
         },
       });
+      for (const allocation of allocations) {
+        await tx.supplierPaymentAllocation.create({
+          data: { paymentId: p.id, grnId: allocation.grnId, amountPaisa: allocation.amountPaisa },
+        });
+      }
       const txId = await postMoney(tx, {
         accountId,
         date,

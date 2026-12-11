@@ -143,7 +143,7 @@ export default function LineEditor({
               const amt = mulPaisa(toPaisa(r.rate), toMicro(r.qty));
               return (
                 <tr key={r.key}>
-                  <td className="min-w-[220px]">
+                  <td className="min-w-[176px]">
                     {allowService && r.isService && !r.serviceId ? (
                       <input
                         className="input"

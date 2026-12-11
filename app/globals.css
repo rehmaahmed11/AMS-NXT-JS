@@ -141,6 +141,12 @@ button:not(:disabled), [role="button"]:not([aria-disabled="true"]) { cursor: poi
 .table tbody tr { transition: background-color 120ms; }
 .table tbody tr:hover { background: #f8faf7; }
 .table .num { text-align: right; font-variant-numeric: tabular-nums; }
+/* Table form inputs keep a usable floor: auto table layout shrinks a column to
+   its content's min-width, and width:100% inputs contribute almost nothing —
+   qty/rate cells would otherwise crush to ~26px and clip typed values ("2",
+   "18.00"). The scroll-x wrapper absorbs the extra table width. */
+.table .input.num { min-width: 84px; }
+.table .select { min-width: 72px; }
 
 .badge {
   display: inline-flex;

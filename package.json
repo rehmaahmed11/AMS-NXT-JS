@@ -15,6 +15,7 @@
     "db:d1:migrate:local": "wrangler d1 migrations apply ams-nxt-js --local",
     "postinstall": "prisma generate",
     "preview:cf": "opennextjs-cloudflare && wrangler dev",
+    "deploy:check": "opennextjs-cloudflare && wrangler deploy --dry-run",
     "deploy:cf": "npm run build && wrangler deploy",
     "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts"
   },

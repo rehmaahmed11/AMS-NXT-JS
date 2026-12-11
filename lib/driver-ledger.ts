@@ -38,21 +38,34 @@ type DriverObligation = {
 export async function driverObligationsTx(tx: Prisma.TransactionClient, deliveryPersonId: number, excludePaymentId?: number): Promise<DriverObligation[]> {
   const driver = await tx.deliveryPerson.findUnique({ where: { id: deliveryPersonId } });
   if (!driver) return [];
-  const [rents, paymentAllocations, waiveAllocations, legacyPayments] = await Promise.all([
+  // Relation filters (payment: {...}, allocations: {none}) are resolved with
+  // explicit lookups so the query stays usable inside atomic transactions.
+  const [rents, payments, waiveOffs] = await Promise.all([
     tx.deliveryRent.findMany({ where: { deliveryPersonId, isVoid: false }, orderBy: [{ date: "asc" }, { id: "asc" }] }),
-    tx.driverPaymentAllocation.findMany({
-      where: { payment: { deliveryPersonId, isVoid: false } },
-      select: { rentId: true, amountPaisa: true },
-    }),
-    tx.driverWaiveAllocation.findMany({
-      where: { waiveOff: { deliveryPersonId, isVoid: false } },
-      select: { rentId: true, amountPaisa: true },
-    }),
-    tx.deliveryPersonPayment.aggregate({
-      where: { deliveryPersonId, isVoid: false, allocations: { none: {} }, ...(excludePaymentId ? { id: { not: excludePaymentId } } : {}) },
-      _sum: { amountPaisa: true },
-    }),
+    tx.deliveryPersonPayment.findMany({ where: { deliveryPersonId, isVoid: false }, select: { id: true, amountPaisa: true } }),
+    tx.driverWaiveOff.findMany({ where: { deliveryPersonId, isVoid: false }, select: { id: true } }),
   ]);
+  const [paymentAllocations, waiveAllocations] = await Promise.all([
+    payments.length
+      ? tx.driverPaymentAllocation.findMany({
+          where: { paymentId: { in: payments.map((payment) => payment.id) } },
+          select: { paymentId: true, rentId: true, amountPaisa: true },
+        })
+      : Promise.resolve([]),
+    waiveOffs.length
+      ? tx.driverWaiveAllocation.findMany({
+          where: { waiveOffId: { in: waiveOffs.map((waiveOff) => waiveOff.id) } },
+          select: { rentId: true, amountPaisa: true },
+        })
+      : Promise.resolve([]),
+  ]);
+  const allocatedPaymentIds = new Set(paymentAllocations.map((allocation) => allocation.paymentId));
+  let legacyRemaining = payments
+    .filter(
+      (payment) =>
+        payment.id !== excludePaymentId && !allocatedPaymentIds.has(payment.id),
+    )
+    .reduce((sum, payment) => sum + payment.amountPaisa, 0);
   const allocated = new Map<number | null, number>();
   for (const row of [...paymentAllocations, ...waiveAllocations]) {
     const key = row.rentId ?? null;
@@ -76,7 +89,6 @@ export async function driverObligationsTx(tx: Prisma.TransactionClient, delivery
     });
   }
   obligations.sort((a, b) => a.date.getTime() - b.date.getTime() || (a.rentId ?? 0) - (b.rentId ?? 0));
-  let legacyRemaining = legacyPayments._sum.amountPaisa ?? 0;
   for (const obligation of obligations) {
     const take = Math.min(obligation.openPaisa, legacyRemaining);
     obligation.openPaisa -= take;

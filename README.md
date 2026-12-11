@@ -165,6 +165,7 @@ npx tsx prisma/seed.ts
 npx tsx scripts/verify.mjs        # 19 checks: arithmetic, ledgers, statements, stock, bookings, audit
 npx tsx scripts/fifo-test.mjs     # 12 checks: FIFO ordering, shortfalls, conversion, guards
 npx tsx scripts/accounting-test.mjs # 29 checks: reconciliation, replay, advances, driver FIFO, P&L
+node scripts/d1-atomic-test.mjs   # 40 checks: atomic batch transactions on libsql and fake D1
 
 # 3. Start the app against the same test database
 DATABASE_URL="file:$PWD/prisma/ams-test.db" npm run dev
@@ -239,6 +240,7 @@ All suites pass on a freshly seeded database:
 | `full-chain.mjs` — real UI actions, end to end | 53 / 53 |
 | `ui-flow.mjs` — auth gates + all 48 screens + deep links | 14 / 14 |
 | `perms-test.mjs` — restricted-user enforcement | 11 / 11 |
+| `d1-atomic-test.mjs` — atomic batch transactions (libsql + fake D1) | 40 / 40 |
 | first-run `/setup` flow | 5 / 5 |
 | `npx tsc --noEmit` | clean |
 | `npm run build` | succeeds |

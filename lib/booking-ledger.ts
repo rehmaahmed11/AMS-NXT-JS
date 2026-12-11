@@ -12,19 +12,23 @@ export function bookingAdvanceAvailable(booking: {
 
 /** Recompute booking progress from its allocation ledger, never from mixed units. */
 export async function refreshBookingStatus(tx: Prisma.TransactionClient, bookingId: number) {
-  const booking = await tx.booking.findUnique({
-    where: { id: bookingId },
-    include: { items: true, allocations: true, advances: true },
-  });
+  // Related rows are fetched explicitly (no relation `include`) so the query
+  // works inside atomic transactions.
+  const booking = await tx.booking.findUnique({ where: { id: bookingId } });
   if (!booking || booking.status === "CANCELLED") return;
+  const [items, allocations, advances] = await Promise.all([
+    tx.bookingItem.findMany({ where: { bookingId } }),
+    tx.bookingAllocation.findMany({ where: { bookingId } }),
+    tx.bookingAdvanceAllocation.findMany({ where: { bookingId } }),
+  ]);
   // Legacy bookings have no allocation ledger. Leave their existing progress intact
   // until a real delivery is posted, rather than resetting it to an empty booking.
-  const hasAllocationLedger = booking.allocations.length > 0 || booking.advances.length > 0;
+  const hasAllocationLedger = allocations.length > 0 || advances.length > 0;
   if (!hasAllocationLedger) return;
-  const complete = booking.items.every((item) => item.allocatedMicro >= item.qtyMicro);
-  const anyDelivered = booking.items.some((item) => item.allocatedMicro > 0);
+  const complete = items.every((item) => item.allocatedMicro >= item.qtyMicro);
+  const anyDelivered = items.some((item) => item.allocatedMicro > 0);
   const status = complete ? "CLOSED" : anyDelivered ? "PARTIAL" : "OPEN";
-  const deliveredValue = booking.allocations.reduce((sum, allocation) => sum + allocation.revenuePaisa, 0);
+  const deliveredValue = allocations.reduce((sum, allocation) => sum + allocation.revenuePaisa, 0);
   await tx.booking.update({ where: { id: bookingId }, data: { status, deliveredPaisa: Math.max(0, deliveredValue) } });
 }
 

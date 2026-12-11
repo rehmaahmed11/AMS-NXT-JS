@@ -176,12 +176,29 @@ At 1440px, 768px, and 390px viewport widths—and once at an ultra-wide/zoomed-o
 The permissions harness accepts either an HTTP redirect or a streamed `no-access` page because the
 loading boundary can send the shell before the server guard redirects.
 
-## 6. Cloudflare D1 limitation
+## 6. Cloudflare D1 transactions
 
-The D1 runtime guard intentionally rejects interactive Prisma transactions. The accounting write
-paths currently depend on transactions, so the full business chain must be tested on local SQLite
-until those writes are refactored to atomic D1 batches or the app is moved to a
-transaction-capable database.
+Cloudflare D1 has no interactive `BEGIN`/`COMMIT`. The app runs every `prisma.$transaction`
+callback through an atomic transaction layer instead:
 
-Local D1 smoke tests may cover page rendering, login, sessions, and simple reads/writes. They do
-not replace the SQLite accounting suites above.
+- `lib/batch-adapter.ts` buffers the write SQL Prisma compiles and commits the whole group with
+  one D1 `batch()` — all statements succeed or none do.
+- `lib/synthetic-tx.ts` gives the callback a transaction client that reads committed state with
+  the buffered writes overlaid in memory (read-your-writes), and allocates primary keys up front
+  so child rows can reference parents before the batch runs.
+
+The same layer runs on local SQLite (via a libsql batch), so the accounting suites exercise the
+production code path everywhere. `scripts/d1-atomic-test.mjs` (40 checks) covers the layer itself
+against both a libsql backend and a fake D1 binding.
+
+To run the full business chain against the real D1 runtime:
+
+```bash
+npx wrangler d1 migrations apply ams-nxt-js --local
+DATABASE_URL="file:$(find .wrangler/state -name '*.sqlite' | head -1)" npx tsx prisma/seed.ts
+npm run build && npx wrangler dev --port 3000   # terminal 1
+DATABASE_URL="file:$(find .wrangler/state -name '*.sqlite' | head -1)" npx tsx scripts/full-chain.mjs  # terminal 2
+```
+
+Nested relation writes (`create` with `items: { create: ... }`) are not supported by the batch
+model — create related rows as separate statements inside the transaction callback.

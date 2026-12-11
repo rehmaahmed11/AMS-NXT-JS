@@ -1,6 +1,7 @@
 import { PrismaClient } from "@prisma/client";
-import { PrismaD1 } from "@prisma/adapter-d1";
+import { createAtomicAdapterFactory } from "./batch-adapter";
 import { createLocalClient } from "./prisma-client";
+import { wrapAtomicClient } from "./synthetic-tx";
 
 declare global {
   interface CloudflareEnv {
@@ -33,10 +34,12 @@ async function createD1Prisma() {
     );
   }
 
-  return new PrismaClient({
-    adapter: new PrismaD1(env.DB),
-    log: ["error"],
-  });
+  return wrapAtomicClient(
+    new PrismaClient({
+      adapter: createAtomicAdapterFactory({ kind: "d1", db: env.DB }) as never,
+      log: ["error"],
+    }),
+  );
 }
 
 async function getPrismaClient() {
@@ -81,13 +84,9 @@ const prismaProxy = new Proxy({} as PrismaClient, {
     if (property === "then") return undefined;
 
     if (property === "$transaction") {
+      // Both runtimes use the atomic transaction layer (synthetic client over
+      // a batch-atomic adapter), so interactive callbacks are safe everywhere.
       return async (...args: unknown[]) => {
-        if (isCloudflareRuntime()) {
-          throw new Error(
-            "Cloudflare D1 does not support interactive transactions. This accounting write was blocked to preserve data integrity; migrate the write path to an atomic D1 batch or use a transaction-capable database.",
-          );
-        }
-
         const client = await getPrismaClient();
         const transaction = client.$transaction as unknown as (...args: unknown[]) => unknown;
         return transaction.apply(client, args);

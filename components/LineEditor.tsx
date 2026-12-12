@@ -188,6 +188,7 @@ export default function LineEditor({
                       inputMode="decimal"
                       value={r.qty}
                       onChange={(e) => update(r.key, { qty: e.target.value })}
+                      onFocus={(e) => e.currentTarget.select()}
                       placeholder="0"
                     />
                   </td>
@@ -222,6 +223,7 @@ export default function LineEditor({
                       inputMode="decimal"
                       value={r.rate}
                       onChange={(e) => update(r.key, { rate: e.target.value })}
+                      onFocus={(e) => e.currentTarget.select()}
                       placeholder="0.00"
                     />
                   </td>

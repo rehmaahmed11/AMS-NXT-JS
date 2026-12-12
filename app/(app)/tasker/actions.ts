@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/db";
 import { writeUser } from "@/lib/guard";
-import { parseDate, str, int } from "@/lib/helpers";
+import { parseDate, str, int, isNextRedirect } from "@/lib/helpers";
 import { toMicro } from "@/lib/units";
 import { nextDocNo } from "@/lib/seq";
 
@@ -28,7 +28,7 @@ const FLOW: Record<string, string[]> = {
 export async function createTask(fd: FormData) {
   let user;
   try { user = await writeUser("tasker", fd); }
-  catch (e) { back("/tasker", "error", (e as Error).message); }
+  catch (e) { if (isNextRedirect(e)) throw e; back("/tasker", "error", (e as Error).message); }
   if (user.role !== "ADMIN" && user.role !== "ROOT")
     back("/tasker", "error", "Only administrators can create tasks.");
 
@@ -72,6 +72,7 @@ export async function createTask(fd: FormData) {
       });
     });
   } catch (e) {
+    if (isNextRedirect(e)) throw e;
     back("/tasker", "error", (e as Error).message);
   }
   revalidatePath("/tasker");
@@ -81,7 +82,7 @@ export async function createTask(fd: FormData) {
 export async function advanceTask(fd: FormData) {
   let user;
   try { user = await writeUser("tasker", fd); }
-  catch (e) { back("/tasker", "error", (e as Error).message); }
+  catch (e) { if (isNextRedirect(e)) throw e; back("/tasker", "error", (e as Error).message); }
 
   const id = int(fd, "id");
   const to = str(fd, "to");
@@ -107,6 +108,7 @@ export async function advanceTask(fd: FormData) {
       });
     });
   } catch (e) {
+    if (isNextRedirect(e)) throw e;
     back("/tasker", "error", (e as Error).message);
   }
   revalidatePath("/tasker");
@@ -116,7 +118,7 @@ export async function advanceTask(fd: FormData) {
 export async function cancelTask(fd: FormData) {
   let user;
   try { user = await writeUser("tasker", fd); }
-  catch (e) { back("/tasker", "error", (e as Error).message); }
+  catch (e) { if (isNextRedirect(e)) throw e; back("/tasker", "error", (e as Error).message); }
   if (user.role !== "ADMIN" && user.role !== "ROOT")
     back("/tasker", "error", "Only administrators can cancel tasks.");
 
@@ -141,7 +143,7 @@ export async function cancelTask(fd: FormData) {
 export async function deleteTask(fd: FormData) {
   let user;
   try { user = await writeUser("tasker", fd); }
-  catch (e) { back("/tasker", "error", (e as Error).message); }
+  catch (e) { if (isNextRedirect(e)) throw e; back("/tasker", "error", (e as Error).message); }
   if (user.role !== "ADMIN" && user.role !== "ROOT")
     back("/tasker", "error", "Only administrators can delete tasks.");
 
@@ -167,7 +169,7 @@ export async function deleteTask(fd: FormData) {
 export async function resetDeadline(fd: FormData) {
   let user;
   try { user = await writeUser("tasker", fd); }
-  catch (e) { back("/tasker", "error", (e as Error).message); }
+  catch (e) { if (isNextRedirect(e)) throw e; back("/tasker", "error", (e as Error).message); }
   const id = int(fd, "id");
   const t = await prisma.taskerTask.findUnique({ where: { id } });
   if (!t) back("/tasker", "error", "Task not found.");

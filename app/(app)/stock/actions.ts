@@ -6,7 +6,7 @@ import { prisma } from "@/lib/db";
 import { writeUser } from "@/lib/guard";
 import { toPaisa, mulPaisa } from "@/lib/money";
 import { toMicro } from "@/lib/units";
-import { parseDate, str, int } from "@/lib/helpers";
+import { parseDate, str, int, isNextRedirect } from "@/lib/helpers";
 import { consumeFifo, receiveStock } from "@/lib/stock";
 
 function back(p: string, k: "ok" | "error", m: string): never {
@@ -17,7 +17,7 @@ function back(p: string, k: "ok" | "error", m: string): never {
 export async function createAdjustment(fd: FormData) {
   let user;
   try { user = await writeUser("stock", fd); }
-  catch (e) { back("/stock/adjustments", "error", (e as Error).message); }
+  catch (e) { if (isNextRedirect(e)) throw e; back("/stock/adjustments", "error", (e as Error).message); }
 
   const materialId = int(fd, "materialId");
   const qtyMicro = toMicro(str(fd, "qty"));
@@ -87,6 +87,7 @@ export async function createAdjustment(fd: FormData) {
       });
     });
   } catch (e) {
+    if (isNextRedirect(e)) throw e;
     back("/stock/adjustments", "error", (e as Error).message);
   }
   revalidatePath("/stock");
@@ -102,7 +103,7 @@ export async function createAdjustment(fd: FormData) {
 export async function convertBagsToKg(fd: FormData) {
   let user;
   try { user = await writeUser("stock", fd); }
-  catch (e) { back("/stock/conversion", "error", (e as Error).message); }
+  catch (e) { if (isNextRedirect(e)) throw e; back("/stock/conversion", "error", (e as Error).message); }
 
   const materialId = int(fd, "materialId");
   const bags = toMicro(str(fd, "bags"));
@@ -180,6 +181,7 @@ export async function convertBagsToKg(fd: FormData) {
       });
     });
   } catch (e) {
+    if (isNextRedirect(e)) throw e;
     back("/stock/conversion", "error", (e as Error).message);
   }
   revalidatePath("/stock");

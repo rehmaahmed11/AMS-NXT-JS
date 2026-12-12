@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/db";
 import { writeUser } from "@/lib/guard";
 import { toPaisa } from "@/lib/money";
-import { parseDate, str, int } from "@/lib/helpers";
+import { parseDate, str, int, isNextRedirect } from "@/lib/helpers";
 import { clientBalanceTx, postMoney } from "@/lib/ledger";
 
 function back(p: string, k: "ok" | "error", m: string): never {
@@ -19,7 +19,7 @@ function back(p: string, k: "ok" | "error", m: string): never {
 export async function createPromise(fd: FormData) {
   let user;
   try { user = await writeUser("collections", fd); }
-  catch (e) { back("/collections/promises", "error", (e as Error).message); }
+  catch (e) { if (isNextRedirect(e)) throw e; back("/collections/promises", "error", (e as Error).message); }
 
   const clientId = int(fd, "clientId");
   const amount = toPaisa(str(fd, "amount"));
@@ -42,6 +42,7 @@ export async function createPromise(fd: FormData) {
       });
     });
   } catch (e) {
+    if (isNextRedirect(e)) throw e;
     back("/collections/promises", "error", (e as Error).message);
   }
   revalidatePath("/collections/promises");
@@ -51,7 +52,7 @@ export async function createPromise(fd: FormData) {
 export async function resolvePromise(fd: FormData) {
   let user;
   try { user = await writeUser("collections", fd); }
-  catch (e) { back("/collections/promises", "error", (e as Error).message); }
+  catch (e) { if (isNextRedirect(e)) throw e; back("/collections/promises", "error", (e as Error).message); }
 
   const id = int(fd, "id");
   const status = str(fd, "status", "KEPT");
@@ -78,6 +79,7 @@ export async function resolvePromise(fd: FormData) {
       });
     });
   } catch (e) {
+    if (isNextRedirect(e)) throw e;
     back("/collections/promises", "error", (e as Error).message);
   }
   revalidatePath("/collections/promises");
@@ -91,7 +93,7 @@ export async function resolvePromise(fd: FormData) {
 export async function waiveOff(fd: FormData) {
   let user;
   try { user = await writeUser("collections", fd); }
-  catch (e) { back("/collections/receivables", "error", (e as Error).message); }
+  catch (e) { if (isNextRedirect(e)) throw e; back("/collections/receivables", "error", (e as Error).message); }
 
   const clientId = int(fd, "clientId");
   const amount = toPaisa(str(fd, "amount"));
@@ -116,6 +118,7 @@ export async function waiveOff(fd: FormData) {
       });
     });
   } catch (e) {
+    if (isNextRedirect(e)) throw e;
     back("/collections/receivables", "error", (e as Error).message);
   }
   revalidatePath("/collections/receivables");
@@ -127,7 +130,7 @@ export async function waiveOff(fd: FormData) {
 export async function createFollowupTab(fd: FormData) {
   let user;
   try { user = await writeUser("collections", fd); }
-  catch (e) { back("/collections/followup", "error", (e as Error).message); }
+  catch (e) { if (isNextRedirect(e)) throw e; back("/collections/followup", "error", (e as Error).message); }
 
   const name = str(fd, "name");
   if (!name) back("/collections/followup", "error", "Tab name is required.");
@@ -152,7 +155,7 @@ export async function createFollowupTab(fd: FormData) {
 export async function addFollowupNote(fd: FormData) {
   let user;
   try { user = await writeUser("collections", fd); }
-  catch (e) { back("/collections/followup", "error", (e as Error).message); }
+  catch (e) { if (isNextRedirect(e)) throw e; back("/collections/followup", "error", (e as Error).message); }
 
   const body = str(fd, "body");
   if (!body) back("/collections/followup", "error", "Write the note first.");
@@ -185,6 +188,7 @@ export async function addFollowupNote(fd: FormData) {
       });
     });
   } catch (e) {
+    if (isNextRedirect(e)) throw e;
     back("/collections/followup", "error", (e as Error).message);
   }
   revalidatePath("/collections/followup");
@@ -194,7 +198,7 @@ export async function addFollowupNote(fd: FormData) {
 export async function deleteFollowupNote(fd: FormData) {
   let user;
   try { user = await writeUser("collections", fd); }
-  catch (e) { back("/collections/followup", "error", (e as Error).message); }
+  catch (e) { if (isNextRedirect(e)) throw e; back("/collections/followup", "error", (e as Error).message); }
   const id = int(fd, "id");
   const note = await prisma.clientFollowupNote.findUnique({ where: { id } });
   if (!note) back("/collections/followup", "error", "Note not found.");

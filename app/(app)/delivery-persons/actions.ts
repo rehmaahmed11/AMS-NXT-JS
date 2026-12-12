@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/db";
 import { writeUser } from "@/lib/guard";
 import { toPaisa } from "@/lib/money";
-import { str, bool, parseDate, int } from "@/lib/helpers";
+import { str, bool, parseDate, int, isNextRedirect } from "@/lib/helpers";
 import { postMoney, voidMoney } from "@/lib/ledger";
 import { allocateDriverSettlementTx, driverBalanceTx } from "@/lib/driver-ledger";
 import { payloadHash, priorReplay } from "@/lib/replay";
@@ -14,10 +14,16 @@ function back(path: string, kind: "ok" | "error", msg: string): never {
   redirect(`${path}${path.includes("?") ? "&" : "?"}${kind}=${encodeURIComponent(msg)}`);
 }
 
+/** Optional return path for forms posted from other pages (must stay internal). */
+function nextPath(fd: FormData): string {
+  const raw = str(fd, "next");
+  return raw.startsWith("/") && !raw.startsWith("//") ? raw : "/delivery-persons";
+}
+
 export async function saveDriver(fd: FormData) {
   let user;
   try { user = await writeUser("delivery_persons", fd); }
-  catch (e) { back("/delivery-persons", "error", (e as Error).message); }
+  catch (e) { if (isNextRedirect(e)) throw e; back("/delivery-persons", "error", (e as Error).message); }
 
   const id = Number(fd.get("id") || 0);
   const name = str(fd, "name");
@@ -46,23 +52,24 @@ export async function saveDriver(fd: FormData) {
 
 /** Record rent owed to a driver for a trip. */
 export async function saveDriverRent(fd: FormData) {
+  const to = nextPath(fd);
   let user;
   try { user = await writeUser("delivery_persons", fd); }
-  catch (e) { back("/delivery-persons", "error", (e as Error).message); }
+  catch (e) { if (isNextRedirect(e)) throw e; back(to, "error", (e as Error).message); }
   const deliveryPersonId = int(fd, "deliveryPersonId");
   const rentPaisa = toPaisa(str(fd, "rent"));
   const hirePaisa = toPaisa(str(fd, "hire"));
-  if (!deliveryPersonId) back("/delivery-persons", "error", "Pick a driver.");
-  if (rentPaisa <= 0) back("/delivery-persons", "error", "Rent must be more than zero.");
-  if (hirePaisa < 0) back("/delivery-persons", "error", "Hire charged to a client cannot be negative.");
+  if (!deliveryPersonId) back(to, "error", "Pick a driver.");
+  if (rentPaisa <= 0) back(to, "error", "Rent must be more than zero.");
+  if (hirePaisa < 0) back(to, "error", "Hire charged to a client cannot be negative.");
   const driver = await prisma.deliveryPerson.findUnique({ where: { id: deliveryPersonId } });
-  if (!driver?.isActive) back("/delivery-persons", "error", "Choose an active driver.");
+  if (!driver?.isActive) back(to, "error", "Choose an active driver.");
   const date = parseDate(fd.get("date"));
   const hash = payloadHash(fd);
   try {
     await prisma.$transaction(async (tx) => {
       const replay = await priorReplay(tx, user.username, "driver_rent", hash);
-      if (replay) back("/delivery-persons", "ok", "Duplicate rent ignored; the original trip rent is already recorded.");
+      if (replay) back(to, "ok", "Duplicate rent ignored; the original trip rent is already recorded.");
       const rent = await tx.deliveryRent.create({
         data: { date, deliveryPersonId, clientId: int(fd, "clientId") || null, rentPaisa, hirePaisa, notes: str(fd, "notes"), createdBy: user.username },
       });
@@ -70,40 +77,43 @@ export async function saveDriverRent(fd: FormData) {
       await tx.auditLog.create({ data: { username: user.username, module: "delivery_persons", action: "RENT", entityType: "DeliveryRent", entityId: rent.id, detail: JSON.stringify({ deliveryPersonId, rentPaisa, hirePaisa }) } });
     });
   } catch (e) {
-    back("/delivery-persons", "error", (e as Error).message);
+    if (isNextRedirect(e)) throw e;
+    back(to, "error", (e as Error).message);
   }
   revalidatePath("/delivery-persons");
-  back("/delivery-persons", "ok", "Rent recorded.");
+  back(to, "ok", "Rent recorded.");
 }
 
 export async function voidDriverRent(fd: FormData) {
+  const to = nextPath(fd);
   let user;
   try { user = await writeUser("delivery_persons", fd); }
-  catch (e) { back("/delivery-persons", "error", (e as Error).message); }
+  catch (e) { if (isNextRedirect(e)) throw e; back(to, "error", (e as Error).message); }
   const id = int(fd, "id");
   const rent = await prisma.deliveryRent.findUnique({ where: { id } });
-  if (!rent) back("/delivery-persons", "error", "Rent row not found.");
-  if (rent.isVoid) back("/delivery-persons", "error", "That rent is already void.");
+  if (!rent) back(to, "error", "Rent row not found.");
+  if (rent.isVoid) back(to, "error", "That rent is already void.");
   if (await prisma.driverPaymentAllocation.count({ where: { rentId: id, payment: { isVoid: false } } }) ||
       await prisma.driverWaiveAllocation.count({ where: { rentId: id, waiveOff: { isVoid: false } } }))
-    back("/delivery-persons", "error", "This rent has settlements or waive-offs. Reverse those first.");
+    back(to, "error", "This rent has settlements or waive-offs. Reverse those first.");
   try {
     await prisma.$transaction(async (tx) => {
       await tx.deliveryRent.update({ where: { id }, data: { isVoid: true, voidedAt: new Date() } });
       await tx.auditLog.create({ data: { username: user.username, module: "delivery_persons", action: "VOID_RENT", entityType: "DeliveryRent", entityId: id, detail: JSON.stringify({ rentPaisa: rent.rentPaisa }) } });
     });
   } catch (e) {
-    back("/delivery-persons", "error", (e as Error).message);
+    if (isNextRedirect(e)) throw e;
+    back(to, "error", (e as Error).message);
   }
   revalidatePath("/delivery-persons");
-  back("/delivery-persons", "ok", "Trip rent voided. No cash moved.");
+  back(to, "ok", "Trip rent voided. No cash moved.");
 }
 
 /** Pay a driver, or revise an existing payment by voiding and reposting it. */
 export async function payDriver(fd: FormData) {
   let user;
   try { user = await writeUser("payments", fd); }
-  catch (e) { back("/delivery-persons", "error", (e as Error).message); }
+  catch (e) { if (isNextRedirect(e)) throw e; back("/delivery-persons", "error", (e as Error).message); }
 
   const id = int(fd, "id");
   const deliveryPersonId = int(fd, "deliveryPersonId");
@@ -147,6 +157,7 @@ export async function payDriver(fd: FormData) {
       await tx.auditLog.create({ data: { username: user.username, module: "payments", action: id ? "DRIVER_PAYMENT_REVISE" : "DRIVER_PAYMENT", entityType: "DeliveryPersonPayment", entityId: payment.id, detail: JSON.stringify({ deliveryPersonId, amount, replaces: id || null }) } });
     });
   } catch (e) {
+    if (isNextRedirect(e)) throw e;
     back("/delivery-persons", "error", (e as Error).message);
   }
   revalidatePath("/delivery-persons");
@@ -156,7 +167,7 @@ export async function payDriver(fd: FormData) {
 export async function voidDriverPayment(fd: FormData) {
   let user;
   try { user = await writeUser("payments", fd); }
-  catch (e) { back("/delivery-persons", "error", (e as Error).message); }
+  catch (e) { if (isNextRedirect(e)) throw e; back("/delivery-persons", "error", (e as Error).message); }
   const id = int(fd, "id");
   const payment = await prisma.deliveryPersonPayment.findUnique({ where: { id } });
   if (!payment) back("/delivery-persons", "error", "Payment not found.");
@@ -169,6 +180,7 @@ export async function voidDriverPayment(fd: FormData) {
       await tx.auditLog.create({ data: { username: user.username, module: "payments", action: "VOID_DRIVER_PAYMENT", entityType: "DeliveryPersonPayment", entityId: id, detail: JSON.stringify({ amountPaisa: payment.amountPaisa }) } });
     });
   } catch (e) {
+    if (isNextRedirect(e)) throw e;
     back("/delivery-persons", "error", (e as Error).message);
   }
   revalidatePath("/delivery-persons");
@@ -179,7 +191,7 @@ export async function voidDriverPayment(fd: FormData) {
 export async function waiveDriver(fd: FormData) {
   let user;
   try { user = await writeUser("delivery_persons", fd); }
-  catch (e) { back("/delivery-persons", "error", (e as Error).message); }
+  catch (e) { if (isNextRedirect(e)) throw e; back("/delivery-persons", "error", (e as Error).message); }
   const deliveryPersonId = int(fd, "deliveryPersonId");
   const amount = toPaisa(str(fd, "amount"));
   const reason = str(fd, "reason");
@@ -202,6 +214,7 @@ export async function waiveDriver(fd: FormData) {
       await tx.auditLog.create({ data: { username: user.username, module: "delivery_persons", action: "WAIVE_DRIVER", entityType: "DriverWaiveOff", entityId: waive.id, detail: JSON.stringify({ deliveryPersonId, amount, reason }) } });
     });
   } catch (e) {
+    if (isNextRedirect(e)) throw e;
     back("/delivery-persons", "error", (e as Error).message);
   }
   revalidatePath("/delivery-persons");
@@ -211,7 +224,7 @@ export async function waiveDriver(fd: FormData) {
 export async function voidDriverWaive(fd: FormData) {
   let user;
   try { user = await writeUser("delivery_persons", fd); }
-  catch (e) { back("/delivery-persons", "error", (e as Error).message); }
+  catch (e) { if (isNextRedirect(e)) throw e; back("/delivery-persons", "error", (e as Error).message); }
   const id = int(fd, "id");
   const waive = await prisma.driverWaiveOff.findUnique({ where: { id } });
   if (!waive) back("/delivery-persons", "error", "Waive-off not found.");
@@ -223,6 +236,7 @@ export async function voidDriverWaive(fd: FormData) {
       await tx.auditLog.create({ data: { username: user.username, module: "delivery_persons", action: "VOID_DRIVER_WAIVE", entityType: "DriverWaiveOff", entityId: id, detail: JSON.stringify({ amountPaisa: waive.amountPaisa }) } });
     });
   } catch (e) {
+    if (isNextRedirect(e)) throw e;
     back("/delivery-persons", "error", (e as Error).message);
   }
   revalidatePath("/delivery-persons");

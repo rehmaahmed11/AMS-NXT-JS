@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/db";
 import { adminUser, writeUser } from "@/lib/guard";
 import { hashPassword } from "@/lib/auth";
-import { parseDate, str, int, bool } from "@/lib/helpers";
+import { parseDate, str, int, bool, isNextRedirect } from "@/lib/helpers";
 import { toPaisa } from "@/lib/money";
 import { MODULES } from "@/lib/perms";
 
@@ -16,7 +16,7 @@ function back(p: string, k: "ok" | "error", m: string): never {
 export async function saveUser(fd: FormData) {
   let user;
   try { user = await adminUser(undefined, fd); }
-  catch (e) { back("/admin/users", "error", (e as Error).message); }
+  catch (e) { if (isNextRedirect(e)) throw e; back("/admin/users", "error", (e as Error).message); }
 
   const id = int(fd, "id");
   const username = str(fd, "username").toLowerCase();
@@ -76,7 +76,7 @@ export async function saveUser(fd: FormData) {
 export async function toggleUser(fd: FormData) {
   let user;
   try { user = await adminUser(undefined, fd); }
-  catch (e) { back("/admin/users", "error", (e as Error).message); }
+  catch (e) { if (isNextRedirect(e)) throw e; back("/admin/users", "error", (e as Error).message); }
   const id = int(fd, "id");
   const u = await prisma.user.findUnique({ where: { id } });
   if (!u) back("/admin/users", "error", "User not found.");
@@ -94,7 +94,7 @@ export async function toggleUser(fd: FormData) {
 export async function toggleReadOnly(fd: FormData) {
   let user;
   try { user = await adminUser(undefined, fd); }
-  catch (e) { back("/admin/users", "error", (e as Error).message); }
+  catch (e) { if (isNextRedirect(e)) throw e; back("/admin/users", "error", (e as Error).message); }
   const id = int(fd, "id");
   const u = await prisma.user.findUnique({ where: { id } });
   if (!u) back("/admin/users", "error", "User not found.");
@@ -109,7 +109,7 @@ export async function toggleReadOnly(fd: FormData) {
 export async function saveSettings(fd: FormData) {
   let user;
   try { user = await adminUser(undefined, fd); }
-  catch (e) { back("/admin/settings", "error", (e as Error).message); }
+  catch (e) { if (isNextRedirect(e)) throw e; back("/admin/settings", "error", (e as Error).message); }
 
   await prisma.settings.upsert({
     where: { id: 1 },
@@ -149,7 +149,7 @@ export async function saveSettings(fd: FormData) {
 export async function saveMasters(fd: FormData) {
   let user;
   try { user = await writeUser("admin", fd); }
-  catch (e) { back("/admin/masters", "error", (e as Error).message); }
+  catch (e) { if (isNextRedirect(e)) throw e; back("/admin/masters", "error", (e as Error).message); }
 
   const kind = str(fd, "kind");
   const name = str(fd, "name");
@@ -173,6 +173,7 @@ export async function saveMasters(fd: FormData) {
       data: { username: user.username, module: "admin", action: "MASTER_CREATE", entityType: kind, detail: JSON.stringify({ name }) },
     });
   } catch (e) {
+    if (isNextRedirect(e)) throw e;
     back("/admin/masters", "error", "Could not add the entry (it may already exist). " + (e as Error).message.slice(0, 80));
   }
   revalidatePath("/admin/masters");
@@ -183,7 +184,7 @@ export async function saveMasters(fd: FormData) {
 export async function takeSnapshot(fd: FormData) {
   let user;
   try { user = await adminUser(undefined, fd); }
-  catch (e) { back("/admin/governance", "error", (e as Error).message); }
+  catch (e) { if (isNextRedirect(e)) throw e; back("/admin/governance", "error", (e as Error).message); }
 
   const label = str(fd, "label") || "manual";
   const backupSettings = await prisma.dailyDbBackupSettings.findUnique({ where: { id: 1 } });
@@ -204,6 +205,7 @@ export async function takeSnapshot(fd: FormData) {
       data: { username: user.username, module: "admin", action: "BACKUP", entityType: "Database", detail: JSON.stringify(info) },
     });
   } catch (e) {
+    if (isNextRedirect(e)) throw e;
     await prisma.dailyDbBackupHistory.create({
       data: { status: "FAILED", triggerType: "MANUAL", finishedAt: new Date(), message: (e as Error).message.slice(0, 200) },
     });
@@ -217,7 +219,7 @@ export async function takeSnapshot(fd: FormData) {
 export async function wipeOperationalData(fd: FormData) {
   let user;
   try { user = await adminUser(undefined, fd); }
-  catch (e) { back("/admin/governance", "error", (e as Error).message); }
+  catch (e) { if (isNextRedirect(e)) throw e; back("/admin/governance", "error", (e as Error).message); }
   if (user.role !== "ROOT") back("/admin/governance", "error", "Only a root user can wipe data.");
 
   const confirm = str(fd, "confirm");
@@ -228,6 +230,7 @@ export async function wipeOperationalData(fd: FormData) {
   try {
     info = await createBackup("pre-wipe");
   } catch (e) {
+    if (isNextRedirect(e)) throw e;
     back("/admin/governance", "error", "Wipe blocked because a verified backup could not be created: " + (e as Error).message);
   }
 

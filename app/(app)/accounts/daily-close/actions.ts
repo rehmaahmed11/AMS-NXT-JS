@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/db";
 import { writeUser } from "@/lib/guard";
 import { toPaisa } from "@/lib/money";
-import { parseDate, str, int } from "@/lib/helpers";
+import { parseDate, str, int, isNextRedirect } from "@/lib/helpers";
 import { accountBalance } from "@/lib/ledger";
 import { postCounterAdjustment, reverseDailyDifference, synchronizeAccountPositions } from "@/lib/reconciliation";
 
@@ -17,7 +17,7 @@ function back(p: string, k: "ok" | "error", m: string): never {
 export async function closeDay(fd: FormData) {
   let user;
   try { user = await writeUser("accounts", fd); }
-  catch (e) { back("/accounts/daily-close", "error", (e as Error).message); }
+  catch (e) { if (isNextRedirect(e)) throw e; back("/accounts/daily-close", "error", (e as Error).message); }
 
   const date = parseDate(fd.get("date"));
   const accountId = int(fd, "accountId");
@@ -103,6 +103,7 @@ export async function closeDay(fd: FormData) {
       await synchronizeAccountPositions(tx, accountId, new Date(date.getTime() + 864e5));
     });
   } catch (e) {
+    if (isNextRedirect(e)) throw e;
     back("/accounts/daily-close", "error", (e as Error).message);
   }
   revalidatePath("/accounts/daily-close");
@@ -113,7 +114,7 @@ export async function closeDay(fd: FormData) {
 export async function resolveDifference(fd: FormData) {
   let user;
   try { user = await writeUser("accounts", fd); }
-  catch (e) { back("/accounts/daily-close", "error", (e as Error).message); }
+  catch (e) { if (isNextRedirect(e)) throw e; back("/accounts/daily-close", "error", (e as Error).message); }
   const id = int(fd, "id");
   const accountId = int(fd, "accountId");
   const difference = await prisma.cashDayDifference.findUnique({ where: { id } });
@@ -146,6 +147,7 @@ export async function resolveDifference(fd: FormData) {
       });
     });
   } catch (e) {
+    if (isNextRedirect(e)) throw e;
     back("/accounts/daily-close", "error", (e as Error).message);
   }
   revalidatePath("/accounts/daily-close");
@@ -155,7 +157,7 @@ export async function resolveDifference(fd: FormData) {
 export async function lockDay(fd: FormData) {
   let user;
   try { user = await writeUser("accounts", fd); }
-  catch (e) { back("/accounts/daily-close", "error", (e as Error).message); }
+  catch (e) { if (isNextRedirect(e)) throw e; back("/accounts/daily-close", "error", (e as Error).message); }
   const date = parseDate(fd.get("date"));
   try {
     await prisma.$transaction(async (tx) => {
@@ -164,6 +166,7 @@ export async function lockDay(fd: FormData) {
       await tx.cashDayAccountPosition.updateMany({ where: { positionDate: date }, data: { isLocked: true } });
     });
   } catch (e) {
+    if (isNextRedirect(e)) throw e;
     back("/accounts/daily-close", "error", (e as Error).message);
   }
   revalidatePath("/accounts/daily-close");
@@ -174,7 +177,7 @@ export async function lockDay(fd: FormData) {
 export async function unlockDay(fd: FormData) {
   let user;
   try { user = await writeUser("accounts", fd); }
-  catch (e) { back("/accounts/daily-close", "error", (e as Error).message); }
+  catch (e) { if (isNextRedirect(e)) throw e; back("/accounts/daily-close", "error", (e as Error).message); }
   const date = parseDate(fd.get("date"));
   try {
     await prisma.$transaction(async (tx) => {
@@ -183,6 +186,7 @@ export async function unlockDay(fd: FormData) {
       await tx.auditLog.create({ data: { username: user.username, module: "accounts", action: "DAY_UNLOCK", entityType: "CashDayLock", detail: JSON.stringify({ date: date.toISOString().slice(0, 10) }) } });
     });
   } catch (e) {
+    if (isNextRedirect(e)) throw e;
     back("/accounts/daily-close", "error", (e as Error).message);
   }
   revalidatePath("/accounts/daily-close");

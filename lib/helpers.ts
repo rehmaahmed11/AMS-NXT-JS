@@ -61,3 +61,8 @@ export function paginate<T>(rows: T[], page: number, per = 25) {
     per,
   };
 }
+
+/** Next.js redirect() errors must escape catch blocks — otherwise back() redirects are swallowed and turned into error messages. */
+export function isNextRedirect(e: unknown): boolean {
+  return typeof e === "object" && e !== null && String((e as { digest?: unknown }).digest ?? "").startsWith("NEXT_REDIRECT");
+}

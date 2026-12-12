@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/db";
 import { writeUser } from "@/lib/guard";
 import { toPaisa } from "@/lib/money";
-import { parseDate, str, bool } from "@/lib/helpers";
+import { parseDate, str, bool, isNextRedirect } from "@/lib/helpers";
 
 function back(path: string, kind: "ok" | "error", msg: string): never {
   redirect(`${path}${path.includes("?") ? "&" : "?"}${kind}=${encodeURIComponent(msg)}`);
@@ -16,6 +16,7 @@ export async function saveClient(fd: FormData) {
   try {
     user = await writeUser("clients", fd);
   } catch (e) {
+    if (isNextRedirect(e)) throw e;
     back("/clients", "error", (e as Error).message);
   }
 
@@ -64,6 +65,7 @@ export async function toggleClient(fd: FormData) {
   try {
     user = await writeUser("clients", fd);
   } catch (e) {
+    if (isNextRedirect(e)) throw e;
     back("/clients", "error", (e as Error).message);
   }
   const id = Number(fd.get("id"));
@@ -82,6 +84,7 @@ export async function saveClientCategory(fd: FormData) {
   try {
     user = await writeUser("clients", fd);
   } catch (e) {
+    if (isNextRedirect(e)) throw e;
     back("/clients/categories", "error", (e as Error).message);
   }
   const name = str(fd, "name");

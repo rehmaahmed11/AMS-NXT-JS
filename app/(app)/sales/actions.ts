@@ -6,7 +6,7 @@ import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/db";
 import { writeUser } from "@/lib/guard";
 import { toPaisa, mulPaisa, allocateProportionally, proratePaisa } from "@/lib/money";
-import { parseDate, str, int } from "@/lib/helpers";
+import { parseDate, str, int, isNextRedirect } from "@/lib/helpers";
 import { parseLines, type ParsedLine } from "@/lib/lines";
 import { convertQty } from "@/lib/stock";
 import { nextDocNo } from "@/lib/seq";
@@ -68,6 +68,7 @@ export async function createSale(fd: FormData) {
   try {
     user = await writeUser("sales", fd);
   } catch (e) {
+    if (isNextRedirect(e)) throw e;
     back("/sales/new", "error", (e as Error).message);
   }
 
@@ -79,6 +80,7 @@ export async function createSale(fd: FormData) {
   try {
     lines = parseLines(fd.get("lines"));
   } catch (e) {
+    if (isNextRedirect(e)) throw e;
     back("/sales/new", "error", (e as Error).message);
   }
   if (!lines.length) back("/sales/new", "error", "Add at least one item line.");
@@ -346,6 +348,7 @@ export async function createSale(fd: FormData) {
       });
     });
   } catch (e) {
+    if (isNextRedirect(e)) throw e;
     back("/sales/new", "error", (e as Error).message);
   }
 
@@ -361,6 +364,7 @@ export async function voidSale(fd: FormData) {
   try {
     user = await writeUser("sales", fd);
   } catch (e) {
+    if (isNextRedirect(e)) throw e;
     back("/sales", "error", (e as Error).message);
   }
   const id = int(fd, "id");
@@ -453,6 +457,7 @@ export async function voidSale(fd: FormData) {
       });
     });
   } catch (e) {
+    if (isNextRedirect(e)) throw e;
     back(`/sales/${id}`, "error", (e as Error).message);
   }
   revalidatePath("/sales");
@@ -467,6 +472,7 @@ export async function receiveOnSale(fd: FormData) {
   try {
     user = await writeUser("payments", fd);
   } catch (e) {
+    if (isNextRedirect(e)) throw e;
     back("/sales", "error", (e as Error).message);
   }
   const id = int(fd, "id");
@@ -510,6 +516,7 @@ export async function receiveOnSale(fd: FormData) {
       });
     });
   } catch (e) {
+    if (isNextRedirect(e)) throw e;
     back(`/sales/${id}`, "error", (e as Error).message);
   }
   revalidatePath(`/sales/${id}`);
@@ -521,6 +528,7 @@ export async function saveDraft(fd: FormData) {
   try {
     user = await writeUser("sales", fd);
   } catch (e) {
+    if (isNextRedirect(e)) throw e;
     back("/sales/new", "error", (e as Error).message);
   }
   const key = str(fd, "draftKey") || `draft-${Date.now()}`;
@@ -539,7 +547,7 @@ export async function saveDraft(fd: FormData) {
 
 export async function deleteDraft(fd: FormData) {
   let user;
-  try { user = await writeUser("sales", fd); } catch (e) { back("/sales", "error", (e as Error).message); }
+  try { user = await writeUser("sales", fd); } catch (e) { if (isNextRedirect(e)) throw e; back("/sales", "error", (e as Error).message); }
   await prisma.directSaleDraft.deleteMany({ where: { id: int(fd, "id"), createdBy: user.username } });
   revalidatePath("/sales");
   back("/sales", "ok", "Draft discarded.");

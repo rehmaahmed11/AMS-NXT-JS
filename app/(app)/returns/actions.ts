@@ -6,7 +6,7 @@ import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/db";
 import { writeUser } from "@/lib/guard";
 import { toPaisa, proratePaisa } from "@/lib/money";
-import { parseDate, str, int } from "@/lib/helpers";
+import { parseDate, str, int, isNextRedirect } from "@/lib/helpers";
 import { parseLines, type ParsedLine } from "@/lib/lines";
 import { convertQty } from "@/lib/stock";
 import { nextDocNo } from "@/lib/seq";
@@ -119,6 +119,7 @@ export async function createReturn(fd: FormData) {
   try {
     user = await writeUser("returns", fd);
   } catch (e) {
+    if (isNextRedirect(e)) throw e;
     back("/returns/new", "error", (e as Error).message);
   }
 
@@ -128,6 +129,7 @@ export async function createReturn(fd: FormData) {
   try {
     lines = parseLines(fd.get("lines"));
   } catch (e) {
+    if (isNextRedirect(e)) throw e;
     back("/returns/new", "error", (e as Error).message);
   }
   if (!lines.length) back("/returns/new", "error", "Add at least one returned item.");
@@ -352,6 +354,7 @@ export async function createReturn(fd: FormData) {
       });
     });
   } catch (e) {
+    if (isNextRedirect(e)) throw e;
     back("/returns/new", "error", (e as Error).message);
   }
   revalidatePath("/returns");

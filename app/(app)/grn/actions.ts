@@ -6,7 +6,7 @@ import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/db";
 import { writeUser } from "@/lib/guard";
 import { toPaisa, mulPaisa } from "@/lib/money";
-import { parseDate, str, int } from "@/lib/helpers";
+import { parseDate, str, int, isNextRedirect } from "@/lib/helpers";
 import { parseLines } from "@/lib/lines";
 import { nextDocNo } from "@/lib/seq";
 import { postMoney } from "@/lib/ledger";
@@ -36,6 +36,7 @@ export async function createGrn(fd: FormData) {
   try {
     user = await writeUser("grn", fd);
   } catch (e) {
+    if (isNextRedirect(e)) throw e;
     back("/grn/new", "error", (e as Error).message);
   }
 
@@ -46,6 +47,7 @@ export async function createGrn(fd: FormData) {
   try {
     lines = parseLines(fd.get("lines"));
   } catch (e) {
+    if (isNextRedirect(e)) throw e;
     back("/grn/new", "error", (e as Error).message);
   }
   if (!lines.length) back("/grn/new", "error", "Add at least one material line with quantity and rate.");
@@ -176,6 +178,7 @@ export async function createGrn(fd: FormData) {
       });
     });
   } catch (e) {
+    if (isNextRedirect(e)) throw e;
     back("/grn/new", "error", (e as Error).message);
   }
 
@@ -190,6 +193,7 @@ export async function voidGrn(fd: FormData) {
   try {
     user = await writeUser("grn", fd);
   } catch (e) {
+    if (isNextRedirect(e)) throw e;
     back("/grn", "error", (e as Error).message);
   }
   const id = int(fd, "id");
@@ -253,6 +257,7 @@ export async function voidGrn(fd: FormData) {
       });
     });
   } catch (e) {
+    if (isNextRedirect(e)) throw e;
     back(`/grn/${id}`, "error", (e as Error).message);
   }
 
@@ -267,6 +272,7 @@ export async function paySupplier(fd: FormData) {
   try {
     user = await writeUser("payments", fd);
   } catch (e) {
+    if (isNextRedirect(e)) throw e;
     back("/grn/payables", "error", (e as Error).message);
   }
 
@@ -352,6 +358,7 @@ export async function paySupplier(fd: FormData) {
       });
     });
   } catch (e) {
+    if (isNextRedirect(e)) throw e;
     back("/grn/payables", "error", (e as Error).message);
   }
   revalidatePath("/grn/payables");
@@ -363,6 +370,7 @@ export async function voidSupplierPayment(fd: FormData) {
   try {
     user = await writeUser("payments", fd);
   } catch (e) {
+    if (isNextRedirect(e)) throw e;
     back("/grn/payables", "error", (e as Error).message);
   }
   const id = int(fd, "id");
@@ -382,6 +390,7 @@ export async function voidSupplierPayment(fd: FormData) {
       });
     });
   } catch (e) {
+    if (isNextRedirect(e)) throw e;
     back("/grn/payables", "error", (e as Error).message);
   }
   revalidatePath("/grn/payables");

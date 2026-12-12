@@ -6,7 +6,7 @@ import { prisma } from "@/lib/db";
 import { writeUser } from "@/lib/guard";
 import { toPaisa } from "@/lib/money";
 import { toMicro } from "@/lib/units";
-import { str, bool, int } from "@/lib/helpers";
+import { str, bool, int, isNextRedirect } from "@/lib/helpers";
 
 function back(path: string, kind: "ok" | "error", msg: string): never {
   redirect(`${path}${path.includes("?") ? "&" : "?"}${kind}=${encodeURIComponent(msg)}`);
@@ -15,7 +15,7 @@ function back(path: string, kind: "ok" | "error", msg: string): never {
 export async function saveMaterial(fd: FormData) {
   let user;
   try { user = await writeUser("materials", fd); }
-  catch (e) { back("/materials", "error", (e as Error).message); }
+  catch (e) { if (isNextRedirect(e)) throw e; back("/materials", "error", (e as Error).message); }
 
   const id = Number(fd.get("id") || 0);
   const name = str(fd, "name");
@@ -63,7 +63,7 @@ export async function saveMaterial(fd: FormData) {
 export async function toggleMaterial(fd: FormData) {
   let user;
   try { user = await writeUser("materials", fd); }
-  catch (e) { back("/materials", "error", (e as Error).message); }
+  catch (e) { if (isNextRedirect(e)) throw e; back("/materials", "error", (e as Error).message); }
   const id = Number(fd.get("id"));
   const m = await prisma.material.findUnique({ where: { id } });
   if (!m) back("/materials", "error", "Material not found.");
@@ -76,7 +76,7 @@ export async function toggleMaterial(fd: FormData) {
 export async function saveMaterialCategory(fd: FormData) {
   let user;
   try { user = await writeUser("materials", fd); }
-  catch (e) { back("/materials/categories", "error", (e as Error).message); }
+  catch (e) { if (isNextRedirect(e)) throw e; back("/materials/categories", "error", (e as Error).message); }
   const name = str(fd, "name");
   if (!name) back("/materials/categories", "error", "Category name is required.");
   if (await prisma.materialCategory.findFirst({ where: { name } }))
@@ -89,7 +89,7 @@ export async function saveMaterialCategory(fd: FormData) {
 export async function saveService(fd: FormData) {
   let user;
   try { user = await writeUser("materials", fd); }
-  catch (e) { back("/materials/services", "error", (e as Error).message); }
+  catch (e) { if (isNextRedirect(e)) throw e; back("/materials/services", "error", (e as Error).message); }
   const id = Number(fd.get("id") || 0);
   const name = str(fd, "name");
   if (!name) back("/materials/services", "error", "Service name is required.");
@@ -101,7 +101,7 @@ export async function saveService(fd: FormData) {
 }
 
 export async function toggleService(fd: FormData) {
-  try { await writeUser("materials", fd); } catch (e) { back("/materials/services", "error", (e as Error).message); }
+  try { await writeUser("materials", fd); } catch (e) { if (isNextRedirect(e)) throw e; back("/materials/services", "error", (e as Error).message); }
   const id = Number(fd.get("id"));
   const s = await prisma.service.findUnique({ where: { id } });
   if (!s) back("/materials/services", "error", "Service not found.");

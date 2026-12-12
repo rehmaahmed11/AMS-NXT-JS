@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/db";
 import { writeUser } from "@/lib/guard";
 import { toPaisa, allocateProportionally } from "@/lib/money";
-import { parseDate, str, int } from "@/lib/helpers";
+import { parseDate, str, int, isNextRedirect } from "@/lib/helpers";
 import { parseLines, type ParsedLine } from "@/lib/lines";
 import { nextDocNo } from "@/lib/seq";
 import { postMoney } from "@/lib/ledger";
@@ -31,6 +31,7 @@ export async function createBooking(fd: FormData) {
   try {
     user = await writeUser("bookings", fd);
   } catch (e) {
+    if (isNextRedirect(e)) throw e;
     back("/bookings/new", "error", (e as Error).message);
   }
 
@@ -44,6 +45,7 @@ export async function createBooking(fd: FormData) {
   try {
     lines = parseLines(fd.get("lines"));
   } catch (e) {
+    if (isNextRedirect(e)) throw e;
     back("/bookings/new", "error", (e as Error).message);
   }
   if (!lines.length) back("/bookings/new", "error", "Add at least one material or service line.");
@@ -139,6 +141,7 @@ export async function createBooking(fd: FormData) {
       });
     });
   } catch (e) {
+    if (isNextRedirect(e)) throw e;
     back("/bookings/new", "error", (e as Error).message);
   }
   revalidatePath("/bookings");
@@ -151,6 +154,7 @@ export async function cancelBooking(fd: FormData) {
   try {
     user = await writeUser("bookings", fd);
   } catch (e) {
+    if (isNextRedirect(e)) throw e;
     back("/bookings", "error", (e as Error).message);
   }
   const id = int(fd, "id");
@@ -184,6 +188,7 @@ export async function cancelBooking(fd: FormData) {
       });
     });
   } catch (e) {
+    if (isNextRedirect(e)) throw e;
     back(`/bookings/${id}`, "error", (e as Error).message);
   }
   revalidatePath("/bookings");

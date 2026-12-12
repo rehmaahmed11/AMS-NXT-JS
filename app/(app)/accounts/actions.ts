@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/db";
 import { adminUser, writeUser } from "@/lib/guard";
 import { toPaisa } from "@/lib/money";
-import { parseDate, str, int, bool } from "@/lib/helpers";
+import { parseDate, str, int, bool, isNextRedirect } from "@/lib/helpers";
 import { postMoney, voidMoney } from "@/lib/ledger";
 import { postCounterAdjustment, synchronizeAccountPositions } from "@/lib/reconciliation";
 import { payloadHash, priorReplay } from "@/lib/replay";
@@ -17,7 +17,7 @@ function back(path: string, kind: "ok" | "error", msg: string): never {
 export async function saveAccount(fd: FormData) {
   let user;
   try { user = await writeUser("accounts", fd); }
-  catch (e) { back("/accounts", "error", (e as Error).message); }
+  catch (e) { if (isNextRedirect(e)) throw e; back("/accounts", "error", (e as Error).message); }
 
   const id = int(fd, "id");
   const name = str(fd, "name");
@@ -55,7 +55,7 @@ export async function saveAccount(fd: FormData) {
 export async function toggleAccount(fd: FormData) {
   let user;
   try { user = await writeUser("accounts", fd); }
-  catch (e) { back("/accounts", "error", (e as Error).message); }
+  catch (e) { if (isNextRedirect(e)) throw e; back("/accounts", "error", (e as Error).message); }
   const id = int(fd, "id");
   const a = await prisma.account.findUnique({ where: { id } });
   if (!a) back("/accounts", "error", "Account not found.");
@@ -70,7 +70,7 @@ export async function toggleAccount(fd: FormData) {
 export async function transferMoney(fd: FormData) {
   let user;
   try { user = await writeUser("accounts", fd); }
-  catch (e) { back("/accounts/transfers", "error", (e as Error).message); }
+  catch (e) { if (isNextRedirect(e)) throw e; back("/accounts/transfers", "error", (e as Error).message); }
 
   const fromId = int(fd, "fromId");
   const toId = int(fd, "toId");
@@ -110,6 +110,7 @@ export async function transferMoney(fd: FormData) {
       });
     });
   } catch (e) {
+    if (isNextRedirect(e)) throw e;
     back("/accounts/transfers", "error", (e as Error).message);
   }
   revalidatePath("/accounts/transfers");
@@ -121,7 +122,7 @@ export async function transferMoney(fd: FormData) {
 export async function voidTransfer(fd: FormData) {
   let user;
   try { user = await writeUser("accounts", fd); }
-  catch (e) { back("/accounts/transfers", "error", (e as Error).message); }
+  catch (e) { if (isNextRedirect(e)) throw e; back("/accounts/transfers", "error", (e as Error).message); }
   const id = int(fd, "id");
   try {
     await prisma.$transaction(async (tx) => {
@@ -138,6 +139,7 @@ export async function voidTransfer(fd: FormData) {
       await tx.auditLog.create({ data: { username: user.username, module: "accounts", action: "VOID_TRANSFER", entityType: "AccountTransfer", entityId: id, detail: "{}" } });
     });
   } catch (e) {
+    if (isNextRedirect(e)) throw e;
     back("/accounts/transfers", "error", (e as Error).message);
   }
   revalidatePath("/accounts/transfers");
@@ -149,7 +151,7 @@ export async function voidTransfer(fd: FormData) {
 export async function manualPosting(fd: FormData) {
   let user;
   try { user = await writeUser("payments", fd); }
-  catch (e) { back("/accounts/payments", "error", (e as Error).message); }
+  catch (e) { if (isNextRedirect(e)) throw e; back("/accounts/payments", "error", (e as Error).message); }
 
   const accountId = int(fd, "accountId");
   const amount = toPaisa(str(fd, "amount"));
@@ -191,6 +193,7 @@ export async function manualPosting(fd: FormData) {
       });
     });
   } catch (e) {
+    if (isNextRedirect(e)) throw e;
     back("/accounts/payments", "error", (e as Error).message);
   }
   revalidatePath("/accounts/payments");
@@ -201,7 +204,7 @@ export async function manualPosting(fd: FormData) {
 export async function voidPosting(fd: FormData) {
   let user;
   try { user = await writeUser("accounts", fd); }
-  catch (e) { back("/accounts/payments", "error", (e as Error).message); }
+  catch (e) { if (isNextRedirect(e)) throw e; back("/accounts/payments", "error", (e as Error).message); }
   try {
     await prisma.$transaction(async (tx) => {
       const row = await tx.accountTransaction.findUnique({ where: { id: int(fd, "id") } });
@@ -210,6 +213,7 @@ export async function voidPosting(fd: FormData) {
       await voidMoney(tx, row.id, user.username);
     });
   } catch (e) {
+    if (isNextRedirect(e)) throw e;
     back("/accounts/payments", "error", (e as Error).message);
   }
   revalidatePath("/accounts/payments");
@@ -221,7 +225,7 @@ export async function voidPosting(fd: FormData) {
 export async function reconcileAccount(fd: FormData) {
   let user;
   try { user = await writeUser("accounts", fd); }
-  catch (e) { back("/accounts", "error", (e as Error).message); }
+  catch (e) { if (isNextRedirect(e)) throw e; back("/accounts", "error", (e as Error).message); }
 
   const accountId = int(fd, "accountId");
   const actual = toPaisa(str(fd, "actual"));
@@ -256,6 +260,7 @@ export async function reconcileAccount(fd: FormData) {
       });
     });
   } catch (e) {
+    if (isNextRedirect(e)) throw e;
     back("/accounts", "error", (e as Error).message);
   }
   revalidatePath("/accounts");
@@ -263,7 +268,7 @@ export async function reconcileAccount(fd: FormData) {
 }
 
 export async function saveCashFlowCategory(fd: FormData) {
-  try { await writeUser("cashflow", fd); } catch (e) { back("/accounts/cashflow", "error", (e as Error).message); }
+  try { await writeUser("cashflow", fd); } catch (e) { if (isNextRedirect(e)) throw e; back("/accounts/cashflow", "error", (e as Error).message); }
   const name = str(fd, "name");
   const direction = str(fd, "direction", "OUT");
   if (!name) back("/accounts/cashflow", "error", "Category name is required.");
@@ -277,7 +282,7 @@ export async function saveCashFlowCategory(fd: FormData) {
 export async function postCashFlow(fd: FormData) {
   let user;
   try { user = await writeUser("cashflow", fd); }
-  catch (e) { back("/accounts/cashflow", "error", (e as Error).message); }
+  catch (e) { if (isNextRedirect(e)) throw e; back("/accounts/cashflow", "error", (e as Error).message); }
 
   const accountId = int(fd, "accountId");
   const categoryId = int(fd, "categoryId");
@@ -330,6 +335,7 @@ export async function postCashFlow(fd: FormData) {
       await tx.requestReplay.create({ data: { username: user.username, scope: "cashflow", payloadHash: hash, resultType: "CashFlowEntry", resultId: entry.id, response: "{}" } });
     });
   } catch (e) {
+    if (isNextRedirect(e)) throw e;
     back("/accounts/cashflow", "error", (e as Error).message);
   }
   revalidatePath("/accounts/cashflow");
@@ -339,7 +345,7 @@ export async function postCashFlow(fd: FormData) {
 export async function voidCashFlow(fd: FormData) {
   let user;
   try { user = await writeUser("cashflow", fd); }
-  catch (e) { back("/accounts/cashflow", "error", (e as Error).message); }
+  catch (e) { if (isNextRedirect(e)) throw e; back("/accounts/cashflow", "error", (e as Error).message); }
   const id = int(fd, "id");
   try {
     await prisma.$transaction(async (tx) => {
@@ -356,6 +362,7 @@ export async function voidCashFlow(fd: FormData) {
       });
     });
   } catch (e) {
+    if (isNextRedirect(e)) throw e;
     back("/accounts/cashflow", "error", (e as Error).message);
   }
   revalidatePath("/accounts/cashflow");
@@ -364,7 +371,7 @@ export async function voidCashFlow(fd: FormData) {
 
 /** Loan movements: money borrowed or repaid, tracked against a loan party. */
 export async function saveLoanParty(fd: FormData) {
-  try { await writeUser("loans", fd); } catch (e) { back("/accounts/loans", "error", (e as Error).message); }
+  try { await writeUser("loans", fd); } catch (e) { if (isNextRedirect(e)) throw e; back("/accounts/loans", "error", (e as Error).message); }
   const name = str(fd, "name");
   if (!name) back("/accounts/loans", "error", "Party name is required.");
   await prisma.loanParty.create({
@@ -377,7 +384,7 @@ export async function saveLoanParty(fd: FormData) {
 export async function addLoanMovement(fd: FormData) {
   let user;
   try { user = await writeUser("loans", fd); }
-  catch (e) { back("/accounts/loans", "error", (e as Error).message); }
+  catch (e) { if (isNextRedirect(e)) throw e; back("/accounts/loans", "error", (e as Error).message); }
 
   const partyId = int(fd, "partyId");
   const accountId = int(fd, "accountId");
@@ -410,6 +417,7 @@ export async function addLoanMovement(fd: FormData) {
       await tx.loanMovement.update({ where: { id: m.id }, data: { txId } });
     });
   } catch (e) {
+    if (isNextRedirect(e)) throw e;
     back("/accounts/loans", "error", (e as Error).message);
   }
   revalidatePath("/accounts/loans");

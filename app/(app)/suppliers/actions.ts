@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/db";
 import { writeUser } from "@/lib/guard";
 import { toPaisa } from "@/lib/money";
-import { parseDate, str, bool } from "@/lib/helpers";
+import { parseDate, str, bool, isNextRedirect } from "@/lib/helpers";
 
 function back(path: string, kind: "ok" | "error", msg: string): never {
   redirect(`${path}${path.includes("?") ? "&" : "?"}${kind}=${encodeURIComponent(msg)}`);
@@ -14,7 +14,7 @@ function back(path: string, kind: "ok" | "error", msg: string): never {
 export async function saveSupplier(fd: FormData) {
   let user;
   try { user = await writeUser("suppliers", fd); }
-  catch (e) { back("/suppliers", "error", (e as Error).message); }
+  catch (e) { if (isNextRedirect(e)) throw e; back("/suppliers", "error", (e as Error).message); }
 
   const id = Number(fd.get("id") || 0);
   const name = str(fd, "name");
@@ -45,7 +45,7 @@ export async function saveSupplier(fd: FormData) {
 export async function toggleSupplier(fd: FormData) {
   let user;
   try { user = await writeUser("suppliers", fd); }
-  catch (e) { back("/suppliers", "error", (e as Error).message); }
+  catch (e) { if (isNextRedirect(e)) throw e; back("/suppliers", "error", (e as Error).message); }
   const id = Number(fd.get("id"));
   const s = await prisma.supplier.findUnique({ where: { id } });
   if (!s) back("/suppliers", "error", "Supplier not found.");

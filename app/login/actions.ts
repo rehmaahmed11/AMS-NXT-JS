@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { isNextRedirect } from "@/lib/helpers";
 import { cookies } from "next/headers";
 import { prisma } from "@/lib/db";
 import { hashPassword, verifyPassword, newSid, SESSION_COOKIE, CSRF_COOKIE, signCsrf, sessionTtlSeconds, authCookieOptions } from "@/lib/auth";
@@ -18,6 +19,7 @@ export async function loginAction(fd: FormData) {
   try {
     await assertLoginAllowed(throttleKey);
   } catch (e) {
+    if (isNextRedirect(e)) throw e;
     redirect("/login?error=" + encodeURIComponent((e as Error).message));
   }
   const user = await prisma.user.findUnique({ where: { username } });

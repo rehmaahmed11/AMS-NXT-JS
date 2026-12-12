@@ -112,9 +112,11 @@ export default function LineEditor({
         serviceId: r.serviceId ? Number(r.serviceId) : null,
         description: r.description || "",
         isService: !!r.isService,
-        qty: toMicro(r.qty),
+        // Raw as typed — parseLines() on the server owns unit conversion.
+        // (Pre-converting here multiplied qty by 1e6 and rate by 100 twice.)
+        qty: r.qty,
         unit: r.unit,
-        rate: toPaisa(r.rate),
+        rate: r.rate,
       }))
   );
 
